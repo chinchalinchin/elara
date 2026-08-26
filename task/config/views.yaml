@@ -275,6 +275,16 @@ views:
             src/app/game/logic/mechanics/intentional/player.py: python
             src/app/game/logic/mechanics/intentional/speech.py: python
             src/app/game/logic/mechanics/intentional/transition.py: python
+        ontology/app/game/menus:
+          title: "Ontology: Menus"
+          files:
+            src/app/game/menus/core.py: python
+        ontology/app/game/menus/controllers:
+          title: "Ontology: Menu Controllers"
+          files:
+            src/app/game/menus/controllers/base.py: python
+            src/app/game/menus/controllers/display.py: python
+            src/app/game/menus/controllers/scroll.py: python
         ontology/app/hooks:
           title: "Ontology: Hooks"
           files:
@@ -308,8 +318,8 @@ views:
             # src/data/config/compositions/main.yaml: yaml
             # src/data/config/actions/main.yaml: yaml
             # src/data/config/intentions/main.yaml: yaml
-            src/data/config/mappings/main.yaml: yaml
-            # src/data/config/menus/main.yaml: yaml
+            # src/data/config/mappings/main.yaml: yaml
+            src/data/config/menus/main.yaml: yaml
             # src/data/config/recipes/main.yaml: yaml
         ontology/data/state:
           title: "Ontology: State Data"
@@ -360,12 +370,12 @@ views:
             # tests/unit/test_app_game_board.py: python
             # tests/unit/test_app_game_cradle.py: python
             # tests/unit/test_app_game_devices.py: python
-            tests/unit/test_app_game_engine.py: python
-            tests/unit/test_app_game_mechanics_core.py: python
+            # tests/unit/test_app_game_engine.py: python
+            # tests/unit/test_app_game_mechanics_core.py: python
             # tests/unit/test_app_game_screen.py: python
             # tests/unit/test_app_hooks_decomposer.py: python
             # tests/unit/test_app_hooks_factory.py: python
-            # tests/unit/test_app_hooks_orchestrator.py: python
+            tests/unit/test_app_hooks_orchestrator.py: python
         ontology/tests/unit/libs:
           title: "Ontology: Library Tests"
           files:
