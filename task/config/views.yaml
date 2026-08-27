@@ -242,7 +242,6 @@ views:
           title: "Ontology: Game"
           files:
             src/app/game/board.py: python
-            src/app/game/cradle.py: python
             src/app/game/devices.py: python
             src/app/game/engine.py: python
             src/app/game/screen.py: python
@@ -288,8 +287,10 @@ views:
         ontology/app/hooks:
           title: "Ontology: Hooks"
           files:
+            src/app/hooks/cradle.py: python
             src/app/hooks/decomposer.py: python
             src/app/hooks/orchestrator.py: python
+            src/app/hooks/provider.py: python
             src/app/hooks/factory.py: python
         ontology/app/models:
           title: "Ontology: Models"
@@ -318,7 +319,7 @@ views:
             # src/data/config/compositions/main.yaml: yaml
             # src/data/config/actions/main.yaml: yaml
             # src/data/config/intentions/main.yaml: yaml
-            # src/data/config/mappings/main.yaml: yaml
+            src/data/config/mappings/main.yaml: yaml
             src/data/config/menus/main.yaml: yaml
             # src/data/config/recipes/main.yaml: yaml
         ontology/data/state:

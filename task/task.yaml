@@ -51,7 +51,7 @@ task:
           ontology/main: false
           # ---- APPLICATION LIBRARIES
           ontology/app/assets: true
-          ontology/app/config: false
+          ontology/app/config: true
           ontology/app/game: true
           ontology/app/game/logic/maps: false
           ontology/app/game/logic/mechanics: true
@@ -64,7 +64,7 @@ task:
           ontology/app/models: true
           # ---- CYTHON LIBRARIES
           ontology/libs/core: false
-          ontology/libs/graphics: false
+          ontology/libs/graphics: true
           # ---- DATA & CONFIGURATION
           ontology/data/properties: false
           ontology/data/configuration: true
