@@ -25,7 +25,7 @@ task:
         views:
           # ------------------------------
           # ----------------- GITHUB VIEWS
-          actions: true
+          actions: false
           directory: true
           board: true
           docs: true
@@ -38,7 +38,7 @@ task:
           ontology/app/config: false
           ontology/app/game: true
           ontology/app/game/logic/maps: false
-          ontology/app/game/logic/mechanics: true
+          ontology/app/game/logic/mechanics: false
           ontology/app/game/logic/mechanics/motion: false
           ontology/app/game/logic/mechanics/spatial: false
           ontology/app/game/logic/mechanics/intentional: false
@@ -53,7 +53,8 @@ task:
           ontology/data/properties: false
           ontology/data/configuration: true
           ontology/data/state: false
+          ontology/data/templates: false
           # ----- UNIT TESTS
-          ontology/tests/unit: false
-          ontology/tests/unit/app: false
-          ontology/tests/unit/libs: false
+          ontology/tests/unit: true
+          ontology/tests/unit/app: true
+          ontology/tests/unit/libs: true

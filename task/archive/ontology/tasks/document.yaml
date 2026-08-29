@@ -11,9 +11,10 @@ task:
     content: |
       The documentation and codebase have grown out of sync as phases have been implemented and refactored. Identify all areas where drift has occurred. Determine if the documentation is lagging behind the implementation, or visa versa. If the former, suggest updates to the documentation to bring it up to date. If the latter and there are no future phases on the docket to address these discrepancies, suggest tasks or phases for [Task Board](#view-ontology-task-board).
     # -------------------------------------------
-    shell: []
-      # - python /home/grant/Projects/ontology/src/cli.py start world-01
-# ------------------------------------------------
+    shell: 
+      - pytest /home/grant/Projects/ontology/
+
+  # ------------------------------------------------
   tools:
     # -------------------------------------------
     github: 
@@ -49,12 +50,13 @@ task:
           ontology/app/models: true
           # ---- CYTHON LIBRARIES
           ontology/libs/core: false
-          ontology/libs/graphics: false
+          ontology/libs/graphics: true
           # ---- DATA & CONFIGURATION
           ontology/data/properties: false
           ontology/data/configuration: false
           ontology/data/state: false
+          ontology/data/templates: false
           # ----- UNIT TESTS
-          ontology/tests/unit: false
+          ontology/tests/unit: true
           ontology/tests/unit/app: false
           ontology/tests/unit/libs: false

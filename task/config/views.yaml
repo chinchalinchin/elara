@@ -304,6 +304,16 @@ views:
             src/app/models/properties.py: python
             src/app/models/state.py: python
         # ---- DATA & CONFIGURATION
+        ontology/data/configuration:
+          title: "Ontology: Configuration Data"
+          files:
+            # src/data/config/compositions/main.yaml: yaml
+            # src/data/config/actions/main.yaml: yaml
+            # src/data/config/intentions/main.yaml: yaml
+            src/data/config/mappings/main.yaml: yaml
+            src/data/config/menus/main.yaml: yaml
+            src/data/config/recipes/main.yaml: yaml
+            # src/data/config/library/main.yaml: yaml
         ontology/data/properties:
           title: "Ontology: Properties Data"
           files:
@@ -316,16 +326,6 @@ views:
             src/assets/sounds/main.yaml: yaml
             src/assets/tiles/main.yaml: yaml
             src/assets/widgets/main.yaml: yaml
-        ontology/data/configuration:
-          title: "Ontology: Configuration Data"
-          files:
-            # src/data/config/compositions/main.yaml: yaml
-            # src/data/config/actions/main.yaml: yaml
-            # src/data/config/intentions/main.yaml: yaml
-            src/data/config/mappings/main.yaml: yaml
-            src/data/config/menus/main.yaml: yaml
-            # src/data/config/recipes/main.yaml: yaml
-            # src/data/config/library/main.yaml: yaml
         ontology/data/state:
           title: "Ontology: State Data"
           files:
@@ -333,6 +333,11 @@ views:
             src/data/state/world-01/player.yaml: yaml
             src/data/state/world-01/objects.yaml: yaml
             src/data/state/world-01/compositions.yaml: yaml
+        ontology/data/templates:
+          title: "Ontology: Templates"
+          files:
+            src/data/templates/.sdl-dump.md.j2: jinja2
+            src/data/templates/.state-dump.md.j2: jinja2
         # ---- CYTHON LIBRARIES
         ontology/libs/core:
           title: "Ontology: Cython Core"
@@ -373,14 +378,14 @@ views:
           title: "Ontology: Application Tests"
           files:
             # tests/unit/test_app_game_board.py: python
-            # tests/unit/test_app_game_devices.py: python
+            tests/unit/test_app_game_devices.py: python
             # tests/unit/test_app_game_engine.py: python
             # tests/unit/test_app_game_mechanics_core.py: python
             # tests/unit/test_app_game_screen.py: python
             # tests/unit/test_app_hooks_cradle.py: python
             # tests/unit/test_app_hooks_decomposer.py: python
-            tests/unit/test_app_hooks_factory.py: python
-            tests/unit/test_app_hooks_provider.py: python
+            # tests/unit/test_app_hooks_factory.py: python
+            # tests/unit/test_app_hooks_provider.py: python
             # tests/unit/test_app_hooks_orchestrator.py: python
         ontology/tests/unit/libs:
           title: "Ontology: Library Tests"

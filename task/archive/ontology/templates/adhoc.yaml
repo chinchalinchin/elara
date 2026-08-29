@@ -1,0 +1,56 @@
+task:
+# ------------------------------------------------
+  context: true
+# ------------------------------------------------
+  system: null
+# ------------------------------------------------
+  ticket: 
+    # -------------------------------------------
+    title: "Ontology: <title>"
+    # -------------------------------------------
+    content: |
+      <content>
+    # -------------------------------------------
+    shell: [ ]
+# ------------------------------------------------
+  tools:
+    # -------------------------------------------
+    github: 
+      - parameters:
+          repo: ontology
+          group: chinchalinchin
+        views:
+          # ------------------------------
+          # ----------------- GITHUB VIEWS
+          actions: false
+          directory: true
+          board: false
+          docs: false
+          python: false
+          # ------------------------------
+          # ------------------ SOURCE CODE
+          ontology/main: true
+          # ---- APPLICATION LIBRARIES
+          ontology/app/assets: true
+          ontology/app/config: false
+          ontology/app/game: true
+          ontology/app/game/logic/maps: false
+          ontology/app/game/logic/mechanics: false
+          ontology/app/game/logic/mechanics/motion: false
+          ontology/app/game/logic/mechanics/spatial: false
+          ontology/app/game/logic/mechanics/intentional: false
+          ontology/app/game/menus: true
+          ontology/app/game/menus/controllers: false
+          ontology/app/hooks: true
+          ontology/app/models: true
+          # ---- CYTHON LIBRARIES
+          ontology/libs/core: false
+          ontology/libs/graphics: false
+          # ---- DATA & CONFIGURATION
+          ontology/data/properties: false
+          ontology/data/configuration: false
+          ontology/data/state: false
+          # ----- UNIT TESTS
+          ontology/tests/unit: false
+          ontology/tests/unit/app: false
+          ontology/tests/unit/libs: false

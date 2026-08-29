@@ -51,6 +51,7 @@ task:
           ontology/data/properties: true
           ontology/data/configuration: false
           ontology/data/state: false
+          ontology/data/templates: false
           # ----- UNIT TESTS
           ontology/tests/unit: true
           ontology/tests/unit/app: false
