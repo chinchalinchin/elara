@@ -41,7 +41,7 @@ task:
         views:
           # ------------------------------
           # ----------------- GITHUB VIEWS
-          actions: true
+          actions: false
           directory: true
           board: true
           docs: true
@@ -67,7 +67,7 @@ task:
           ontology/libs/graphics: false
           # ---- DATA & CONFIGURATION
           ontology/data/properties: false
-          ontology/data/configuration: true
+          ontology/data/configuration: false
           ontology/data/state: false
           # ----- UNIT TESTS
           ontology/tests/unit: false

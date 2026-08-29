@@ -1,0 +1,60 @@
+task:
+# ------------------------------------------------
+  context: true
+# ------------------------------------------------
+  system: null
+# ------------------------------------------------
+  ticket: 
+    # -------------------------------------------
+    title: "Ontology: Document"
+    # -------------------------------------------
+    content: |
+      The documentation and codebase have grown out of sync as phases have been implemented and refactored. Identify all areas where drift has occurred. Determine if the documentation is lagging behind the implementation, or visa versa. If the former, suggest updates to the documentation to bring it up to date. If the latter and there are no future phases on the docket to address these discrepancies, suggest tasks or phases for [Task Board](#view-ontology-task-board).
+    # -------------------------------------------
+    shell: []
+      # - python /home/grant/Projects/ontology/src/cli.py start world-01
+# ------------------------------------------------
+  tools:
+    # -------------------------------------------
+    github: 
+      - parameters:
+          repo: ontology
+          group: chinchalinchin
+          board: 
+            phase: '05'
+            action: implement
+        views:
+          # ------------------------------
+          # ----------------- GITHUB VIEWS
+          actions: false
+          directory: true
+          board: true
+          docs: true
+          python: false
+          # ------------------------------
+          # ------------------ SOURCE CODE
+          ontology/main: false
+          # ---- APPLICATION LIBRARIES
+          ontology/app/assets: true
+          ontology/app/config: false
+          ontology/app/game: true
+          ontology/app/game/logic/maps: false
+          ontology/app/game/logic/mechanics: true
+          ontology/app/game/logic/mechanics/motion: false
+          ontology/app/game/logic/mechanics/spatial: false
+          ontology/app/game/logic/mechanics/intentional: false
+          ontology/app/game/menus: true
+          ontology/app/game/menus/controllers: true
+          ontology/app/hooks: true
+          ontology/app/models: true
+          # ---- CYTHON LIBRARIES
+          ontology/libs/core: false
+          ontology/libs/graphics: false
+          # ---- DATA & CONFIGURATION
+          ontology/data/properties: false
+          ontology/data/configuration: false
+          ontology/data/state: false
+          # ----- UNIT TESTS
+          ontology/tests/unit: false
+          ontology/tests/unit/app: false
+          ontology/tests/unit/libs: false

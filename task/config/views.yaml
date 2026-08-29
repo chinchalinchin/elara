@@ -278,6 +278,8 @@ views:
           title: "Ontology: Menus"
           files:
             src/app/game/menus/core.py: python
+            src/app/game/menus/layout.py: python
+            src/app/game/menus/events.py: python
         ontology/app/game/menus/controllers:
           title: "Ontology: Menu Controllers"
           files:
@@ -289,9 +291,10 @@ views:
           files:
             src/app/hooks/cradle.py: python
             src/app/hooks/decomposer.py: python
+            src/app/hooks/factory.py: python
+            src/app/hooks/library.py: python
             src/app/hooks/orchestrator.py: python
             src/app/hooks/provider.py: python
-            src/app/hooks/factory.py: python
         ontology/app/models:
           title: "Ontology: Models"
           files:
@@ -322,6 +325,7 @@ views:
             src/data/config/mappings/main.yaml: yaml
             src/data/config/menus/main.yaml: yaml
             # src/data/config/recipes/main.yaml: yaml
+            # src/data/config/library/main.yaml: yaml
         ontology/data/state:
           title: "Ontology: State Data"
           files:
@@ -333,18 +337,18 @@ views:
         ontology/libs/core:
           title: "Ontology: Cython Core"
           files:
-            src/libs/core/models.pxd: python
-            src/libs/core/models.pyx: python
-            src/libs/core/input.pyx: python
-            src/libs/core/math.pxd: python
-            src/libs/core/math.pyx: python
+            src/libs/core/models.pxd: cython
+            src/libs/core/models.pyx: cython
+            src/libs/core/input.pyx: cython
+            src/libs/core/math.pxd: cython
+            src/libs/core/math.pyx: cython
         ontology/libs/graphics:
           title: "Ontology: Cython Graphics"
           files:
-            src/libs/graphics/render.pxd: python
-            src/libs/graphics/render.pyx: python
-            src/libs/graphics/registry.pxd: python
-            src/libs/graphics/registry.pyx: python
+            src/libs/graphics/render.pxd: cython
+            src/libs/graphics/render.pyx: cython
+            src/libs/graphics/registry.pxd: cython
+            src/libs/graphics/registry.pyx: cython
         # ---- SCHEMAS & EXAMPLES
         ontology/schemas/assets:
           title: "Ontology: Asset Schemas"
@@ -369,14 +373,15 @@ views:
           title: "Ontology: Application Tests"
           files:
             # tests/unit/test_app_game_board.py: python
-            # tests/unit/test_app_game_cradle.py: python
             # tests/unit/test_app_game_devices.py: python
             # tests/unit/test_app_game_engine.py: python
             # tests/unit/test_app_game_mechanics_core.py: python
             # tests/unit/test_app_game_screen.py: python
+            # tests/unit/test_app_hooks_cradle.py: python
             # tests/unit/test_app_hooks_decomposer.py: python
-            # tests/unit/test_app_hooks_factory.py: python
-            tests/unit/test_app_hooks_orchestrator.py: python
+            tests/unit/test_app_hooks_factory.py: python
+            tests/unit/test_app_hooks_provider.py: python
+            # tests/unit/test_app_hooks_orchestrator.py: python
         ontology/tests/unit/libs:
           title: "Ontology: Library Tests"
           files:
