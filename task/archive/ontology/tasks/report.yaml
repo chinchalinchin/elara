@@ -42,8 +42,9 @@ task:
           ontology/app/game/logic/mechanics/motion: false
           ontology/app/game/logic/mechanics/spatial: false
           ontology/app/game/logic/mechanics/intentional: false
-          ontology/app/hooks: true
           ontology/app/models: true
+          ontology/app/services: true
+          ontology/app/services/generators: true
           # ---- CYTHON LIBRARIES
           ontology/libs/core: false
           ontology/libs/graphics: true

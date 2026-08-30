@@ -36,8 +36,8 @@ task:
           repo: ontology
           group: chinchalinchin
           board: 
-            phase: '05'
-            action: implement
+            phase: '05-02'
+            action: refactor
         views:
           # ------------------------------
           # ----------------- GITHUB VIEWS
@@ -60,8 +60,9 @@ task:
           ontology/app/game/logic/mechanics/intentional: false
           ontology/app/game/menus: true
           ontology/app/game/menus/controllers: true
-          ontology/app/hooks: true
           ontology/app/models: true
+          ontology/app/services: true
+          ontology/app/services/generators: true
           # ---- CYTHON LIBRARIES
           ontology/libs/core: false
           ontology/libs/graphics: false

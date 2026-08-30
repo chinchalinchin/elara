@@ -286,14 +286,17 @@ views:
             src/app/game/menus/controllers/base.py: python
             src/app/game/menus/controllers/display.py: python
             src/app/game/menus/controllers/scroll.py: python
-        ontology/app/hooks:
-          title: "Ontology: Hooks"
+        ontology/app/services:
+          title: "Ontology: Services"
           files:
-            src/app/hooks/cradle.py: python
-            src/app/hooks/decomposer.py: python
             src/app/hooks/factory.py: python
             src/app/hooks/library.py: python
             src/app/hooks/orchestrator.py: python
+        ontology/app/services/generators:
+          title: "Ontology: Generators"
+          files:
+            src/app/hooks/cradle.py: python
+            src/app/hooks/decomposer.py: python
             src/app/hooks/provider.py: python
         ontology/app/models:
           title: "Ontology: Models"
@@ -378,14 +381,14 @@ views:
           title: "Ontology: Application Tests"
           files:
             # tests/unit/test_app_game_board.py: python
-            tests/unit/test_app_game_devices.py: python
+            # tests/unit/test_app_game_devices.py: python
             # tests/unit/test_app_game_engine.py: python
             # tests/unit/test_app_game_mechanics_core.py: python
             # tests/unit/test_app_game_screen.py: python
             # tests/unit/test_app_hooks_cradle.py: python
             # tests/unit/test_app_hooks_decomposer.py: python
             # tests/unit/test_app_hooks_factory.py: python
-            # tests/unit/test_app_hooks_provider.py: python
+            tests/unit/test_app_hooks_provider.py: python
             # tests/unit/test_app_hooks_orchestrator.py: python
         ontology/tests/unit/libs:
           title: "Ontology: Library Tests"
