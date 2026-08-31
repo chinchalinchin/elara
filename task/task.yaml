@@ -6,37 +6,39 @@ task:
 # ------------------------------------------------
   ticket: 
     # -------------------------------------------
-    title: "Ontology: <title>"
+    title: "Ontology: Coverage"
     # -------------------------------------------
-    content: |
-      <content>
+    content: | 
+      **Priorities**
+
+      - Add unit test coverage for any new functionality implemented.
+      - Add any unit tests for any areas of the code not already covered.
+      - (*If applicable*) Debug the current run of the test pipeline located in the [Shell](#tool-shell) section
+
+      **Guidelines**
+
+      - Add any fixtures to the `conftest.py`.
+
+      **Current Focus**
+      
+      - Spatial Mechanics, Animation Maps, Player Mechanics, Attack Worfklow In General
+
+      <explanation>
     # -------------------------------------------
-    shell: [ ]
+    shell:
+      ## -------- TESTING PIPELINE
+      ## ---- UNIT TESTS
+      # 1. Pytest
+      - pytest /home/grant/Projects/ontology/
 # ------------------------------------------------
   tools:
     # -------------------------------------------
-    github: 
-      - parameters:
-          repo: ontology
-          group: chinchalinchin
-          board:
-            phase: 'T0'
-            action: 'tangent'
-          docs:
-            exclude:
-              - index.md
-              - 06-widgets.md
-              - 07-sounds.md
-              - 08-plots.md
-              - 09-emergence.md
-        views:
-          # ------------------------------
-          # ----------------- GITHUB VIEWS
-          actions: false
-          directory: true
-          board: true
-          docs: true
-          python: false
-          # ------------------------------
-          # ------------------ SOURCE CODE
-          ontology/workflows/attack: true
+    github: []
+      # - parameters:
+      #     repo: ontology
+      #     group: chinchalinchin
+      #   views:
+      #     # ----- UNIT TESTS
+      #     ontology/tests/unit: true
+      #     ontology/tests/unit/app: true
+      #     ontology/tests/unit/libs: true

@@ -20,8 +20,8 @@ task:
           repo: ontology
           group: chinchalinchin
           board:
-            phase: 'T0'
-            action: 'tangent'
+            phase: 'b000'
+            action: 'patch'
           docs:
             exclude:
               - index.md

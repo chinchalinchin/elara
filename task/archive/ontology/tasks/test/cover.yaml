@@ -42,4 +42,4 @@ task:
           # ----- UNIT TESTS
           ontology/tests/unit: true
           ontology/tests/unit/app: true
-          ontology/tests/unit/libs: false
+          ontology/tests/unit/libs: TRUE

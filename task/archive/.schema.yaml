@@ -79,6 +79,9 @@ task:
     #       board: 
     #         phase: <phase>
     #         action: <action>
+    #       docs:
+    #         exclude:
+    #           - <filename>
     #     views:
     # # ------------------------ GENERAL VIEWS
     #       actions: false

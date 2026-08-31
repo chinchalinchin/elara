@@ -4,7 +4,13 @@
 {% set phase_path = properties.tools.github.phases.path %}
 {% set phase = task_data.parameters.board.phase | string %}
 {% set action = task_data.parameters.board.action %}
-{% set final_path = repo_path + "/" + phase_path + "/" + action + "/phase-" + phase + ".md" if action != "report" else repo_path + "/" + phase_path + "/" + action + "/" + phase + ".md"
+{% set prefix = "bug-" 
+                    if action == "patch" 
+                    else "phase-"
+%}
+{% set final_path = repo_path + "/" + phase_path + "/" + action + "/" + prefix + phase + ".md" 
+                     if action != "report" 
+                     else repo_path + "/" + phase_path + "/" + action + "/" + phase + ".md"
 %}
 ### View: {{ task_data.parameters.repo | capitalize }} Task Board
 
