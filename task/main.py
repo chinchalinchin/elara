@@ -92,18 +92,27 @@ def file(file_path: str) -> str:
         return f"Error reading file: {str(e)}"
 
 
-def markdown(path: str) -> list:
+def markdown(path: str, exclude: list | tuple | str | None = None) -> list:
     """
     Returns an alphabetized list of all Markdown (.md) files contained directly 
-    in the specified path, excluding 'index.md'. Ignores subdirectories.
+    in the specified path, excluding specified filenames. Ignores subdirectories.
 
     Args:
         path (str): The directory path to inspect. Supports `~` expansion.
+        exclude (list | tuple | str | None): File name(s) to exclude. Defaults to ['index.md'].
 
     Returns:
-        list: An alphabetized list of filenames ending in '.md' (excluding index.md). 
+        list: An alphabetized list of filenames ending in '.md' (excluding files in exclude). 
               Returns an empty list if the path is invalid, not a directory, or unreadable.
     """
+    if exclude is None:
+        exclude = ['index.md']
+    elif isinstance(exclude, str):
+        exclude = [exclude]
+
+    # Normalize exclusion targets to lowercase for case-insensitive matching
+    exclude_set = {name.lower() for name in exclude}
+
     full_path = os.path.expanduser(path)
     
     # Verify the path exists and is indeed a directory
@@ -111,11 +120,11 @@ def markdown(path: str) -> list:
         return []
 
     try:
-        # Iterate over directory entries and filter for files ending with .md, ignoring index.md
+        # Iterate over directory entries and filter for files ending with .md not in exclude_set
         md_files = [
             f for f in os.listdir(full_path)
             if f.lower().endswith('.md') 
-            and f.lower() != 'index.md' 
+            and f.lower() not in exclude_set
             and os.path.isfile(os.path.join(full_path, f))
         ]
         

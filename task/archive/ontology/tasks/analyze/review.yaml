@@ -6,13 +6,19 @@ task:
 # ------------------------------------------------
   ticket: 
     # -------------------------------------------
-    title: "Ontology: Root Cause Analysis"
+    title: "Ontology: Review"
     # -------------------------------------------
     content: |
-      Assist in debugging the incident and create an RCA. Suggest ways of approaching the problem. Provide concrete debugging steps. If information is not present, do not make inferences; implement ways of scraping and dumping the data. The goal is to perform an exhaustive forensic autopsy of the application and its environment to isolate the cause of the behavior. Do not alter code unless it is to inject debugging output.
+      The current Phase has been completed. Unit tests have passed. Complete a comprehensive review of the codebase for any bugs or errors too subtle for the unit tests. 
+      
+      This is not an architectural review. Do not suggest improvements or optimizations to the codebase. Instead, run through a simulation of the presented section of the codebase and look for type mismatches, runtime errors or crashes. The goal is to determine if the the application is execution-ready.
+
+      Look at the logical flow of the application, its abstractions and their implementations. Determine if the intended result of the phase has been accomplished, or if tasking still needs to be complete. If tasks are required, open them on the [Task Board](#view-ontology-task-board). 
     # -------------------------------------------
-    shell: []
-# ------------------------------------------------
+    shell: [] 
+      # - pytest /home/grant/Projects/ontology/
+
+  # ------------------------------------------------
   tools:
     # -------------------------------------------
     github: 
@@ -20,12 +26,14 @@ task:
           repo: ontology
           group: chinchalinchin
           board: 
-            phase: 2026-08-09
-            action: report
+            phase: '05'
+            action: implement
+          docs:
+            exclude: [ "index.md" ]
         views:
           # ------------------------------
           # ----------------- GITHUB VIEWS
-          actions: true
+          actions: false
           directory: true
           board: true
           docs: true
@@ -36,24 +44,26 @@ task:
           # ---- APPLICATION LIBRARIES
           ontology/app/assets: true
           ontology/app/config: false
-          ontology/app/game: false
+          ontology/app/game: true
           ontology/app/game/logic/maps: false
-          ontology/app/game/logic/mechanics: false
+          ontology/app/game/logic/mechanics: true
           ontology/app/game/logic/mechanics/motion: false
           ontology/app/game/logic/mechanics/spatial: false
           ontology/app/game/logic/mechanics/intentional: false
+          ontology/app/game/menus: true
+          ontology/app/game/menus/controllers: true
           ontology/app/models: true
           ontology/app/services: true
           ontology/app/services/generators: true
           # ---- CYTHON LIBRARIES
           ontology/libs/core: false
-          ontology/libs/graphics: true
+          ontology/libs/graphics: false
           # ---- DATA & CONFIGURATION
-          ontology/data/properties: true
+          ontology/data/properties: false
           ontology/data/configuration: false
           ontology/data/state: false
           ontology/data/templates: false
           # ----- UNIT TESTS
-          ontology/tests/unit: true
+          ontology/tests/unit: false
           ontology/tests/unit/app: false
-          ontology/tests/unit/libs: true
+          ontology/tests/unit/libs: false

@@ -2,23 +2,24 @@ task:
 # ------------------------------------------------
   context: true
 # ------------------------------------------------
-  system: null
+  system: 
+    guidelines: 
+      coding: true
 # ------------------------------------------------
   ticket: 
     # -------------------------------------------
-    title: "Ontology: Review"
+    title: "Ontology - Implement"
     # -------------------------------------------
     content: |
-      The current Phase has been completed. Unit tests have passed. Complete a comprehensive review of the codebase for any bugs or errors too subtle for the unit tests. 
-      
-      This is not an architectural review. Do not suggest improvements or optimizations to the codebase. Instead, run through a simulation of the presented section of the codebase and look for type mismatches, runtime errors or crashes. The goal is to determine if the the application is execution-ready.
+      **Priorities**
 
-      Look at the logical flow of the application, its abstractions and their implementations. Determine if the intended result of the phase has been accomplished, or if tasking still needs to be complete. If tasks are required, open them on the [Task Board](#view-ontology-task-board). 
+      - Implement the next task(s) on the [Task Board](#view-ontology-task-board).
     # -------------------------------------------
-    shell: [] 
-      # - pytest /home/grant/Projects/ontology/
+    shell: 
+      - pytest /home/grant/Projects/ontology/
 
-  # ------------------------------------------------
+
+# ------------------------------------------------
   tools:
     # -------------------------------------------
     github: 
@@ -28,6 +29,8 @@ task:
           board: 
             phase: '05'
             action: implement
+          docs:
+            exclude: [ "index.md" ]
         views:
           # ------------------------------
           # ----------------- GITHUB VIEWS
@@ -49,9 +52,9 @@ task:
           ontology/app/game/logic/mechanics/spatial: false
           ontology/app/game/logic/mechanics/intentional: false
           ontology/app/game/menus: true
-          ontology/app/game/menus/controllers: true
+          ontology/app/game/menus/controllers: false
           ontology/app/models: true
-          ontology/app/services: true
+          ontology/app/services: false
           ontology/app/services/generators: true
           # ---- CYTHON LIBRARIES
           ontology/libs/core: false

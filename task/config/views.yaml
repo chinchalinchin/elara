@@ -22,7 +22,7 @@ views:
         memory: free
         processes: top -b -n 1 | head -n 17
     # --- 2. K8S VIEWS
-      k8s:
+    k8s:
         pods: {}
   # ----------------------------- DATA VIEWS
   data: 
@@ -225,6 +225,7 @@ views:
             setup.py: python
             src/main.py: python
             src/cli.py: python
+            src/cli.v2.py: python
         # ---- APPLICATION PACKAGES
         ontology/app/assets:
           title: "Ontology: Assets"
@@ -238,6 +239,7 @@ views:
             src/app/config/enums.py: python
             src/app/config/loader.py: python
             src/app/config/settings.py: python
+        # --- GANE MOUDLE
         ontology/app/game:
           title: "Ontology: Game"
           files:
@@ -263,10 +265,11 @@ views:
           title: "Ontology: Spatial Mechanics"
           files:
             src/app/game/logic/mechanics/spatial/base.py: python
-            src/app/game/logic/mechanics/spatial/collision.py: python
-            src/app/game/logic/mechanics/spatial/combat.py: python
-            src/app/game/logic/mechanics/spatial/projectile.py: python 
-            src/app/game/logic/mechanics/spatial/switch.py: python
+            # src/app/game/logic/mechanics/spatial/collision.py: python
+            # src/app/game/logic/mechanics/spatial/combat.py: python
+            src/app/game/logic/mechanics/spatial/interaction.py: python
+            # src/app/game/logic/mechanics/spatial/projectile.py: python 
+            # src/app/game/logic/mechanics/spatial/switch.py: python
         ontology/app/game/logic/mechanics/intentional:
           title: "Ontology: Intentional Mechanics"
           files:
@@ -278,7 +281,7 @@ views:
           title: "Ontology: Menus"
           files:
             src/app/game/menus/core.py: python
-            src/app/game/menus/layout.py: python
+            # src/app/game/menus/layout.py: python
             src/app/game/menus/events.py: python
         ontology/app/game/menus/controllers:
           title: "Ontology: Menu Controllers"
@@ -286,22 +289,23 @@ views:
             src/app/game/menus/controllers/base.py: python
             src/app/game/menus/controllers/display.py: python
             src/app/game/menus/controllers/scroll.py: python
+        # --- SERVICE MODULE
         ontology/app/services:
           title: "Ontology: Services"
           files:
-            src/app/hooks/factory.py: python
-            src/app/hooks/library.py: python
-            src/app/hooks/orchestrator.py: python
+            src/app/services/factory.py: python
+            src/app/services/library.py: python
+            src/app/services/constructors.py: python
         ontology/app/services/generators:
           title: "Ontology: Generators"
           files:
-            src/app/hooks/cradle.py: python
-            src/app/hooks/decomposer.py: python
-            src/app/hooks/provider.py: python
+            # src/app/services/generators/cradle.py: python
+            # src/app/services/generators/decomposer.py: python
+            src/app/services/generators/provider.py: pythom
         ontology/app/models:
           title: "Ontology: Models"
           files:
-            src/app/models/adapters.py: python
+            # src/app/models/adapters.py: python
             src/app/models/config.py: python
             src/app/models/groups.py: python
             src/app/models/properties.py: python
@@ -353,9 +357,9 @@ views:
         ontology/libs/graphics:
           title: "Ontology: Cython Graphics"
           files:
-            src/libs/graphics/render.pxd: cython
+            # src/libs/graphics/render.pxd: cython
             src/libs/graphics/render.pyx: cython
-            src/libs/graphics/registry.pxd: cython
+            # src/libs/graphics/registry.pxd: cython
             src/libs/graphics/registry.pyx: cython
         # ---- SCHEMAS & EXAMPLES
         ontology/schemas/assets:
@@ -384,16 +388,26 @@ views:
             # tests/unit/test_app_game_devices.py: python
             # tests/unit/test_app_game_engine.py: python
             # tests/unit/test_app_game_mechanics_core.py: python
+            tests/unit/test_app_game_menus_layout.py: python
             # tests/unit/test_app_game_screen.py: python
-            # tests/unit/test_app_hooks_cradle.py: python
-            # tests/unit/test_app_hooks_decomposer.py: python
-            # tests/unit/test_app_hooks_factory.py: python
-            tests/unit/test_app_hooks_provider.py: python
-            # tests/unit/test_app_hooks_orchestrator.py: python
+            # tests/unit/test_app_services_generators_decomposer.py: python
+            # tests/unit/test_app_services_factory.py: python
+            tests/unit/test_app_services_generators_provider.py: python
+            tests/unit/test_app_services_constructors.py: python
         ontology/tests/unit/libs:
           title: "Ontology: Library Tests"
           files:
             tests/unit/test_libs_graphics_registry.py: python
+        # ---- WORKFLOWS
+        ontology/workflows/attack:
+          title: "Ontology: Attack Workflow"
+          files:
+            src/data/config/mappings/main.yaml: yaml
+            src/app/game/engines.py: python
+            src/app/game/devices.py: python
+            src/app/game/logic/mechanics/intentional/player.py: python
+            src/app/game/logic/mechanics/spatial/base.py: python
+            src/app/game/logic/mechanics/spatial/combat.py: python
         # -------------------- SCRILLA
         # ----------------------------
         scrilla/build:

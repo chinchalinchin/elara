@@ -36,8 +36,10 @@ task:
           repo: ontology
           group: chinchalinchin
           board: 
-            phase: '05-02'
+            phase: '05-03'
             action: refactor
+          docs:
+            exclude: [ "index.md" ]
         views:
           # ------------------------------
           # ----------------- GITHUB VIEWS
@@ -56,10 +58,10 @@ task:
           ontology/app/game/logic/maps: false
           ontology/app/game/logic/mechanics: true
           ontology/app/game/logic/mechanics/motion: false
-          ontology/app/game/logic/mechanics/spatial: false
+          ontology/app/game/logic/mechanics/spatial: true
           ontology/app/game/logic/mechanics/intentional: false
           ontology/app/game/menus: true
-          ontology/app/game/menus/controllers: true
+          ontology/app/game/menus/controllers: false
           ontology/app/models: true
           ontology/app/services: true
           ontology/app/services/generators: true

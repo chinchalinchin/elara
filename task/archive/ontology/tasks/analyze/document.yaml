@@ -24,6 +24,8 @@ task:
           board: 
             phase: '05'
             action: implement
+          docs:
+            exclude: [ "index.md" ]
         views:
           # ------------------------------
           # ----------------- GITHUB VIEWS

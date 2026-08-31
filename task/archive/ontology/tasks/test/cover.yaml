@@ -6,10 +6,24 @@ task:
 # ------------------------------------------------
   ticket: 
     # -------------------------------------------
-    title: "Ontology: Test"
+    title: "Ontology: Coverage"
     # -------------------------------------------
-    content: 
-      Debug the test pipeline located in the [Shell](#tool-shell) section.
+    content: | 
+      **Priorities**
+
+      - Add unit test coverage for any new functionality implemented.
+      - Add any unit tests for any areas of the code not already covered.
+      - (*If applicable*) Debug the current run of the test pipeline located in the [Shell](#tool-shell) section
+
+      **Guidelines**
+
+      - Add any fixtures to the `conftest.py`.
+
+      **Current Focus**
+      
+      - <focus>
+
+      <explanation>
     # -------------------------------------------
     shell:
       ## -------- TESTING PIPELINE
@@ -24,7 +38,8 @@ task:
           repo: ontology
           group: chinchalinchin
         views:
+          ontology/libs/graphics: true
           # ----- UNIT TESTS
           ontology/tests/unit: true
           ontology/tests/unit/app: true
-          ontology/tests/unit/libs: true
+          ontology/tests/unit/libs: false

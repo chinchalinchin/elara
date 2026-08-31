@@ -29,7 +29,7 @@ properties:
         ## MACOS
         # chinchalinchin: /Users/gmoore/Home/Projects/
         # cumberland-cloud: /Users/gmoore/Home/tf-modules/
-      directory: tree -L 3 --gitignore -I "build|*.so|*.png|__pycache__"
+      directory: tree -L 4 --gitignore -I "build|*.so|*.png|__pycache__|__init__.py"
       docs: 
         path: docs/
         index: index.md
