@@ -38,8 +38,7 @@ task:
           repo: ontology
           group: chinchalinchin
         views:
-          ontology/libs/graphics: true
           # ----- UNIT TESTS
           ontology/tests/unit: true
           ontology/tests/unit/app: true
-          ontology/tests/unit/libs: TRUE
+          ontology/tests/unit/libs: false

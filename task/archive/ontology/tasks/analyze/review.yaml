@@ -9,15 +9,14 @@ task:
     title: "Ontology: Review"
     # -------------------------------------------
     content: |
-      The current Phase has been completed. Unit tests have passed. Complete a comprehensive review of the codebase for any bugs or errors too subtle for the unit tests. 
+      The current Phase has been completed (or paused before completion). Unit tests are passing. Complete a comprehensive review of the codebase for any bugs or errors too subtle for the unit tests. 
       
-      This is not an architectural review. Do not suggest improvements or optimizations to the codebase. Instead, run through a simulation of the presented section of the codebase and look for type mismatches, runtime errors or crashes. The goal is to determine if the the application is execution-ready.
+      This is not an architectural review. Do not suggest improvements or optimizations to the codebase. Instead, run through a simulation of the presented section of the codebase and look for type mismatches, runtime errors or crashes. The goal is to determine if the the application is execution-ready and the phase has achieved its intended result.
 
       Look at the logical flow of the application, its abstractions and their implementations. Determine if the intended result of the phase has been accomplished, or if tasking still needs to be complete. If tasks are required, open them on the [Task Board](#view-ontology-task-board). 
     # -------------------------------------------
     shell: [] 
       # - pytest /home/grant/Projects/ontology/
-
   # ------------------------------------------------
   tools:
     # -------------------------------------------
@@ -26,10 +25,14 @@ task:
           repo: ontology
           group: chinchalinchin
           board: 
-            phase: '05'
+            phase: '07'
             action: implement
           docs:
-            exclude: [ "index.md" ]
+            exclude: 
+              - index.md
+              - 03-compositions.md
+              - 06-widgets.md
+              - 07-sounds.md
         views:
           # ------------------------------
           # ----------------- GITHUB VIEWS
@@ -40,30 +43,4 @@ task:
           python: false
           # ------------------------------
           # ------------------ SOURCE CODE
-          ontology/main: false
-          # ---- APPLICATION LIBRARIES
-          ontology/app/assets: true
-          ontology/app/config: false
-          ontology/app/game: true
-          ontology/app/game/logic/maps: false
-          ontology/app/game/logic/mechanics: true
-          ontology/app/game/logic/mechanics/motion: false
-          ontology/app/game/logic/mechanics/spatial: false
-          ontology/app/game/logic/mechanics/intentional: false
-          ontology/app/game/menus: true
-          ontology/app/game/menus/controllers: true
-          ontology/app/models: true
-          ontology/app/services: true
-          ontology/app/services/generators: true
-          # ---- CYTHON LIBRARIES
-          ontology/libs/core: false
-          ontology/libs/graphics: false
-          # ---- DATA & CONFIGURATION
-          ontology/data/properties: false
-          ontology/data/configuration: false
-          ontology/data/state: false
-          ontology/data/templates: false
-          # ----- UNIT TESTS
-          ontology/tests/unit: false
-          ontology/tests/unit/app: false
-          ontology/tests/unit/libs: false
+          ontology/workflows/intentions: true

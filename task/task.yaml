@@ -6,39 +6,41 @@ task:
 # ------------------------------------------------
   ticket: 
     # -------------------------------------------
-    title: "Ontology: Coverage"
+    title: "Ontology: Review"
     # -------------------------------------------
-    content: | 
-      **Priorities**
-
-      - Add unit test coverage for any new functionality implemented.
-      - Add any unit tests for any areas of the code not already covered.
-      - (*If applicable*) Debug the current run of the test pipeline located in the [Shell](#tool-shell) section
-
-      **Guidelines**
-
-      - Add any fixtures to the `conftest.py`.
-
-      **Current Focus**
+    content: |
+      The current Phase has been completed (or paused before completion). Unit tests are passing. Complete a comprehensive review of the codebase for any bugs or errors too subtle for the unit tests. 
       
-      - Spatial Mechanics, Animation Maps, Player Mechanics, Attack Worfklow In General
+      This is not an architectural review. Do not suggest improvements or optimizations to the codebase. Instead, run through a simulation of the presented section of the codebase and look for type mismatches, runtime errors or crashes. The goal is to determine if the the application is execution-ready and the phase has achieved its intended result.
 
-      <explanation>
+      Look at the logical flow of the application, its abstractions and their implementations. Determine if the intended result of the phase has been accomplished, or if tasking still needs to be complete. If tasks are required, open them on the [Task Board](#view-ontology-task-board). 
     # -------------------------------------------
-    shell:
-      ## -------- TESTING PIPELINE
-      ## ---- UNIT TESTS
-      # 1. Pytest
-      - pytest /home/grant/Projects/ontology/
-# ------------------------------------------------
+    shell: [] 
+      # - pytest /home/grant/Projects/ontology/
+  # ------------------------------------------------
   tools:
     # -------------------------------------------
-    github: []
-      # - parameters:
-      #     repo: ontology
-      #     group: chinchalinchin
-      #   views:
-      #     # ----- UNIT TESTS
-      #     ontology/tests/unit: true
-      #     ontology/tests/unit/app: true
-      #     ontology/tests/unit/libs: true
+    github: 
+      - parameters:
+          repo: ontology
+          group: chinchalinchin
+          board: 
+            phase: '07'
+            action: implement
+          docs:
+            exclude: 
+              - index.md
+              - 03-compositions.md
+              - 06-widgets.md
+              - 07-sounds.md
+        views:
+          # ------------------------------
+          # ----------------- GITHUB VIEWS
+          actions: false
+          directory: true
+          board: true
+          docs: true
+          python: false
+          # ------------------------------
+          # ------------------ SOURCE CODE
+          ontology/workflows/intentions: true
