@@ -9,11 +9,19 @@ task:
     title: "Ontology: Review"
     # -------------------------------------------
     content: |
-      The current Phase has been completed (or paused before completion). Unit tests are passing. Complete a comprehensive review of the codebase for any bugs or errors too subtle for the unit tests. 
+      The current Phase has been completed (or paused before completion). Unit tests are passing. 
+      
+      **PRIMARY FOCUS**
+
+      Complete a comprehensive review of the codebase for any bugs or errors too subtle for the unit tests. 
       
       This is not an architectural review. Do not suggest improvements or optimizations to the codebase. Instead, run through a simulation of the presented section of the codebase and look for type mismatches, runtime errors or crashes. The goal is to determine if the the application is execution-ready and the phase has achieved its intended result.
 
-      Look at the logical flow of the application, its abstractions and their implementations. Determine if the intended result of the phase has been accomplished, or if tasking still needs to be complete. If tasks are required, open them on the [Task Board](#view-ontology-task-board). 
+      Look at the logical flow of the application, its abstractions and their implementations. Determine if the intended result of the phase has been accomplished, or if tasking still needs to be completed. If tasks are required, open them on the [Task Board](#view-ontology-task-board). 
+      
+      **SECONDARY FOCUS**
+
+      Identify areas where the documentation and codebase have diverged during the course of implementation.
     # -------------------------------------------
     shell: [] 
       # - pytest /home/grant/Projects/ontology/
@@ -25,14 +33,17 @@ task:
           repo: ontology
           group: chinchalinchin
           board: 
-            phase: '07'
-            action: implement
+            phase: '05-05'
+            action: refactor
           docs:
             exclude: 
               - index.md
+              - 02-sprites.md
               - 03-compositions.md
-              - 06-widgets.md
+              - 04-intentions.md
               - 07-sounds.md
+              - 08-plots.md
+              - 09-emergence.md
         views:
           # ------------------------------
           # ----------------- GITHUB VIEWS
@@ -43,4 +54,4 @@ task:
           python: false
           # ------------------------------
           # ------------------ SOURCE CODE
-          ontology/workflows/intentions: true
+          ontology/workflows/menus: true

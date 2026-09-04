@@ -14,6 +14,10 @@ task:
       **Priorities**
 
       - Implement the next task(s) on the [Task Board](#view-ontology-task-board).
+
+      **Guidelines**
+
+      - Let the data model validators do their job. Everything in the `/src/data/**` must pass strict Pydantic validation before it is loaded into the game. Do not worry about excessively checking the existence of `getattr()` on objects to prevent RuntimeErrors. The models are there for a reason. 
     # -------------------------------------------
     shell: []
 # ------------------------------------------------
@@ -24,14 +28,17 @@ task:
           repo: ontology
           group: chinchalinchin
           board: 
-            phase: '07'
-            action: implement
+            phase: '05-05'
+            action: refactor
           docs:
             exclude: 
               - index.md
+              - 02-sprites.md
               - 03-compositions.md
-              - 06-widgets.md
+              - 04-intentions.md
               - 07-sounds.md
+              - 08-plots.md
+              - 09-emergence.md
         views:
           # ------------------------------
           # ----------------- GITHUB VIEWS
@@ -42,4 +49,4 @@ task:
           python: false
           # ------------------------------
           # ------------------ SOURCE CODE
-          ontology/workflows/intentions: true
+          ontology/workflows/menus: true

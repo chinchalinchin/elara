@@ -25,6 +25,7 @@ task:
       - Keep in mind, this is a 2D game engine that is cropping pre-rendered assets on the fly, not rendering fully-textured ray-traced 3D graphics from scratch. 
       - Do not suggest C-level optimizations at this stage of the application.
       - Do not worry about Python GIL locks yet, unless concerns are severe.
+      - Let the data model validators do their job. Everything in the /src/data/** must pass strict Pydantic validation before it is loaded into the game. Do not worry about excessively checking the existence of getattr() on objects to prevent RuntimeErrors. The models are there for a reason. 
     # -------------------------------------------
     shell: []
       # - python /home/grant/Projects/ontology/src/cli.py start world-01
@@ -36,14 +37,17 @@ task:
           repo: ontology
           group: chinchalinchin
           board: 
-            phase: '07'
-            action: implement
+            phase: '05-05'
+            action: refactor
           docs:
             exclude: 
               - index.md
               - 03-compositions.md
               - 06-widgets.md
               - 07-sounds.md
+              - 08-plots.md
+              - 09-emergence.md
+          spec: 00-speak
         views:
           # ------------------------------
           # ----------------- GITHUB VIEWS
@@ -51,6 +55,7 @@ task:
           directory: true
           board: true
           docs: true
+          specs: true
           python: false
           # ------------------------------
           # ------------------ SOURCE CODE

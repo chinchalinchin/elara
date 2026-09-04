@@ -22,11 +22,13 @@ task:
           repo: ontology
           group: chinchalinchin
           board:
-            phase: 'b000'
+            phase: 'b004'
             action: 'patch'
           docs:
             exclude:
               - index.md
+              - 03-compositions.md
+              - 04-intentions.md
               - 06-widgets.md
               - 07-sounds.md
               - 08-plots.md
@@ -39,4 +41,4 @@ task:
           docs: true
           # ------------------------------
           # ------------------ SOURCE CODE
-          ontology/workflows/attack: true
+          ontology/workflows/physics: true
