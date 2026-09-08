@@ -2,9 +2,7 @@ task:
 # ------------------------------------------------
   context: true
 # ------------------------------------------------
-  system: 
-    guidelines: 
-      coding: true
+  system: null
 # ------------------------------------------------
   ticket: 
     # -------------------------------------------
@@ -17,7 +15,14 @@ task:
 
       **Guidelines**
 
-      - Let the data model validators do their job. Everything in the `/src/data/**` must pass strict Pydantic validation before it is loaded into the game. Do not worry about excessively checking the existence of `getattr()` on objects to prevent RuntimeErrors. The models are there for a reason. 
+      - Let the data model validators do their job. Everything in the `/src/data/**` must passes through strict Pydantic TydeAdaptor validation before it is loaded into the game. Do not worry about excessively checking the existence of getattr() on objects to prevent RuntimeErrors. The models are there for a reason. 
+      - Do **NOT** go outside the specifications and implement functionality you *think* should be implemented. If you notice something that is not addressed by the current state of the [Task Board](#view-ontology-task-board), open a new [Task Phase](#phase-template) or file a [Bug Report](#bug-report-template).
+      - All implementations should be linted and commented. 
+      - Keep in mind: while generality and reusability is good, this should not come at the expense of readability. Do not implement a solution unless you think others can understand it.
+      - Avoid verbose string operations. Use templates instead.
+      - Always approach problems from a functional perspective, i.e. break the problem up into the smallest chunks and modularize as much as possible. 
+      - Do not be afraid to leave blocks of code unimplemented, or to add future TODOs, if the scope of their completion exceeds your current tasking. If leaving a TODO, add a task or bug to the Task Board to track it.
+      - Do not delete comments.
     # -------------------------------------------
     shell: []
 # ------------------------------------------------
@@ -28,16 +33,13 @@ task:
           repo: ontology
           group: chinchalinchin
           board: 
-            phase: '05-05'
+            phase: '05-03'
             action: refactor
           docs:
             exclude: 
               - index.md
-              - 02-sprites.md
               - 03-compositions.md
-              - 04-intentions.md
               - 07-sounds.md
-              - 08-plots.md
               - 09-emergence.md
         views:
           # ------------------------------
@@ -49,4 +51,4 @@ task:
           python: false
           # ------------------------------
           # ------------------ SOURCE CODE
-          ontology/workflows/menus: true
+          ontology/workflows/interaction/player: true

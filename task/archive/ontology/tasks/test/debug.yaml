@@ -30,43 +30,11 @@ task:
       - parameters:
           repo: ontology
           group: chinchalinchin
-          board: 
-            phase: '05'
-            action: implement
         views:
-          # ------------------------------
-          # ----------------- GITHUB VIEWS
-          actions: false
-          directory: true
-          board: true
-          docs: true
-          python: false
-          # ------------------------------
-          # ------------------ SOURCE CODE
-          ontology/main: false
-          # ---- APPLICATION LIBRARIES
-          ontology/app/assets: true
-          ontology/app/config: false
-          ontology/app/game: true
-          ontology/app/game/logic/maps: false
-          ontology/app/game/logic/mechanics: true
-          ontology/app/game/logic/mechanics/motion: false
-          ontology/app/game/logic/mechanics/spatial: false
-          ontology/app/game/logic/mechanics/intentional: false
+          ontology/main: true
           ontology/app/game/menus: true
           ontology/app/game/menus/controllers: true
-          ontology/app/models: true
-          ontology/app/services: true
-          ontology/app/services/generators: true
-          # ---- CYTHON LIBRARIES
-          ontology/libs/core: false
-          ontology/libs/graphics: false
-          # ---- DATA & CONFIGURATION
-          ontology/data/properties: false
-          ontology/data/configuration: false
-          ontology/data/state: false
-          ontology/data/templates: false
-          # ----- UNIT TESTS
-          ontology/tests/unit: false
-          ontology/tests/unit/app: false
-          ontology/tests/unit/libs: false
+          # ----
+          ontology/tests/unit: true
+          ontology/test/unit/app: true
+          ontology/test/unit/libs: true

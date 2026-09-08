@@ -88,6 +88,7 @@ task:
     #       directory: false
     #       docs: false
     #       board: false
+    #       specs: false
     #       python: false
     # # ------------------------ CUSTOM VIEWS
     #       app/main: false

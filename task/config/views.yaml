@@ -245,7 +245,6 @@ views:
             setup.py: python
             src/main.py: python
             src/cli.py: python
-            src/cli.v2.py: python
         # ----------------------------
         # ----------------------------
         # ------- APPLICATION PACKAGES
@@ -296,24 +295,23 @@ views:
           title: "Ontology: Motion"
           files:
             src/app/game/logic/mechanics/motion/frictive.py: python
-            src/app/game/logic/mechanics/motion/kinematics.py: python
+            src/app/game/logic/mechanics/motion/kinematic.py: python
             src/app/game/logic/mechanics/motion/motive.py: python
         ontology/app/game/logic/mechanics/spatial:
           title: "Ontology: Spatial Mechanics"
           files:
             src/app/game/logic/mechanics/spatial/base.py: python
-            src/app/game/logic/mechanics/spatial/collision.py: python
-            src/app/game/logic/mechanics/spatial/combat.py: python
+            # src/app/game/logic/mechanics/spatial/collision.py: python
+            # src/app/game/logic/mechanics/spatial/combat.py: python
             src/app/game/logic/mechanics/spatial/interaction.py: python
-            src/app/game/logic/mechanics/spatial/projectile.py: python 
-            src/app/game/logic/mechanics/spatial/switch.py: python
+            # src/app/game/logic/mechanics/spatial/projectile.py: python 
+            # src/app/game/logic/mechanics/spatial/switch.py: python
         ontology/app/game/logic/mechanics/intentional:
           title: "Ontology: Intentional Mechanics"
           files:
             src/app/game/logic/mechanics/intentional/cognition.py: python
-            src/app/game/logic/mechanics/intentional/commerce.py: python
             src/app/game/logic/mechanics/intentional/player.py: python
-            src/app/game/logic/mechanics/intentional/speech.py: python
+            src/app/game/logic/mechanics/intentional/social.py: python
             src/app/game/logic/mechanics/intentional/transition.py: python
         # ----------------------------
         # --------------- MENUS MODULE
@@ -331,14 +329,16 @@ views:
             src/app/game/menus/controllers/scroll.py: python
         # ----------------------------
         # ------------- SERVICE MODULE
-        ontology/app/services:
+        ontology/app/services/orchestration:
           title: "Ontology: Services"
           files:
-            src/app/services/factory.py: python
-            src/app/services/constructors.py: python
+            src/app/services/orchestration/factory.py: python
+            src/app/services/orchestration/constructors.py: python
+            src/app/services/orchestration/migrator.py: python
         ontology/app/services/generators:
           title: "Ontology: Generators"
           files:
+            src/app/services/generators/binder.py: python
             src/app/services/generators/cradle.py: python
             src/app/services/generators/decomposer.py: python
             src/app/services/generators/library.py: python
@@ -370,10 +370,11 @@ views:
           title: "Ontology: State Models"
           files:
             src/app/models/state/core.py: python
-            src/app/models/state/devices.py: python
-            src/app/models/state/schemas.py: python
+            # src/app/models/state/devices.py: python
+            # src/app/models/state/schemas.py: python
+            src/app/models/state/objects.py: python
             src/app/models/state/sprites.py: python
-            src/app/models/state/widgets.py: python
+            # src/app/models/state/widgets.py: python
         # ----------------------------
         # ------- DATA & CONFIGURATION
         ontology/data/configuration:
@@ -416,10 +417,10 @@ views:
         ontology/libs/core:
           title: "Ontology: Cython Core"
           files:
-            src/libs/core/models.pxd: cython
-            src/libs/core/models.pyx: cython
-            src/libs/core/input.pyx: cython
-            src/libs/core/math.pxd: cython
+            # src/libs/core/models.pxd: cython
+            # src/libs/core/models.pyx: cython
+            # src/libs/core/input.pyx: cython
+            # src/libs/core/math.pxd: cython
             src/libs/core/math.pyx: cython
         ontology/libs/graphics:
           title: "Ontology: Cython Graphics"
@@ -457,26 +458,34 @@ views:
             # tests/unit/test_app_game_devices.py: python
             # tests/unit/test_app_game_engine.py: python
             # tests/unit/test_app_game_logic_maps.py: python
-            # tests/unit/test_app_game_logic_mechanics_core.py: python
+            #tests/unit/test_app_game_logic_mechanics_core.py: python
             # tests/unit/test_app_game_logic_intentional_player.py: python
             # tests/unit/test_app_game_logic_intentional_transition.py: python
             # tests/unit/test_app_game_logic_intentional_cognition.py: python
             # tests/unit/test_app_game_logic_mechanics_spatial_base.py: python
+            # tests/unit/test_app_game_logic_mechanics_spatial_collision.py: python
             # tests/unit/test_app_game_logic_mechanics_spatial_combat.py: python
+            tests/unit/test_app_game_logic_mechanics_spatial_interaction.py: python
+            # tests/unit/test_app_game_logic_mechanics_motion_frictive.py: python
+            # tests/unit/test_app_game_logic_mechanics_motion_kinematic.py: python
+            # tests/unit/test_app_game_logic_mechanics_motion_motive.py: python
             # tests/unit/test_app_game_menus_layout.py: python
             tests/unit/test_app_game_menus_controllers.py: python
             # tests/unit/test_app_game_screen.py: python
+            # tests/unit/test_app_services_translators_compiler.py: python
+            # tests/unit/test_app_services_translators_lamb.py: python
             # tests/unit/test_app_services_generators_decomposer.py: python
-            # tests/unit/test_app_services_factory.py: python
-            # tests/unit/test_app_services_generators_provider.py: python
-            # tests/unit/test_app_services_constructors.py: python
-            # tests/unit/test_app_services_migrator.py: python
-            # tests/unit/test_cli.py: python
+            tests/unit/test_app_services_generators_provider.py: python
+            tests/unit/test_app_services_generators_binder.py: python
+            # tests/unit/test_app_services_orchestration_constructors.py: python
+            # tests/unit/test_app_services_orchestration_factory.py: python
+            # tests/unit/test_app_services_orchestration_migrator.py: python
+            tests/unit/test_cli.py: python
         ontology/tests/unit/libs:
           title: "Ontology: Library Tests"
           files:
-            tests/unit/test_libs_graphics_registry.py: python
-            # tests/unit/test_libs_core_math.py: python
+            # tests/unit/test_libs_graphics_registry.py: python
+            tests/unit/test_libs_core_math.py: python
         # ----------------------------
         # ------------ VERTICAL SLICES
         # ----------------------------
@@ -484,13 +493,21 @@ views:
         ontology/workflows/attack:
           title: "Ontology: Attack Workflow"
           files:
+            # ---
             src/data/config/mappings/main.yaml: yaml
             src/data/config/actions/main.yaml: yaml
             src/assets/sheets/main.yaml: yaml
             src/assets/sheets/equipment/main.yaml: yaml
+            # ---
             src/app/assets/base.py: python
             src/app/assets/frames/core.py: python
             src/app/assets/animations/core.py: python
+            src/app/models/config/core.py: python
+            src/app/models/config/mappings.py: python
+            src/app/models/properties.py: python
+            src/app/models/state/core.py: python
+            src/app/models/state/devices.py: python
+            src/app/models/state/sprites.py: python
             src/app/game/engine.py: python
             src/app/game/devices.py: python
             src/app/game/logic/maps.py: python
@@ -498,25 +515,20 @@ views:
             src/app/game/logic/mechanics/intentional/player.py: python
             src/app/game/logic/mechanics/spatial/base.py: python
             src/app/game/logic/mechanics/spatial/combat.py: python
-            src/app/models/config.py: python
-            src/app/models/properties.py: python
-            src/app/models/state.py: python
             src/libs/core/math.pyx: cython
         ontology/workflows/intentions:
           title: "Ontology: Intentions Workflow"
           files:
             src/data/config/intentions/main.yaml: yaml
-            # src/data/config/actions/main.yaml: yaml
-            src/data/config/mechanics/main.yaml: yaml
             src/app/assets/base.py: python
+            src/app/assets/frames/core.py: python
             src/app/models/config/core.py: python
             src/app/models/properties.py: python
             src/app/models/state/core.py: python
             src/app/models/state/sprites.py: python
-            # src/app/services/constructors.py: python
+            src/app/services/generators/cradle.py: python
             src/app/services/translators/base.py: python
             src/app/services/translators/environ.py: python
-            # src/app/services/translators/lamb.py: python
             src/app/game/board.py: python
             src/app/game/engine.py: python
             src/app/game/logic/maps.py: python
@@ -524,34 +536,59 @@ views:
             src/app/game/logic/mechanics/motion/motive.py: python
             src/app/game/logic/mechanics/intentional/cognition.py: python
             src/app/game/logic/mechanics/intentional/transition.py: python
+            src/app/game/logic/mechanics/intentional/social.py: python
             src/app/game/logic/mechanics/spatial/base.py: python
             src/app/game/logic/mechanics/spatial/interaction.py: python
-            # src/app/game/logic/mechanics/spatial/combat.py: python
-        ontology/workflows/interaction:
+        ontology/workflows/interaction/player:
           title: "Ontology: Interaction Workflow"
           files:
-            # src/data/config/mappings/main.yaml: yaml
+            src/app/models/config/core.py: python
+            src/app/models/config/menus.py: python
+            src/app/models/state/core.py: python
+            src/app/models/state/sprites.py: python
+            src/app/models/state/widgets.py: python
+            src/app/assets/base.py: python
+            src/app/game/board.py: python
+            src/app/game/engine.py: python
+            src/app/game/screen.py: python
+            src/app/services/orchestration/constructors.py: python
+            src/app/services/generators/library.py: python
+            src/app/services/generators/provider.py: python
+            src/app/services/generators/binder.py: python
+            src/app/services/translators/base.py: python
+            src/app/services/translators/environ.py: python
+            src/app/game/logic/mechanics/intentional/player.py: pytho
+            src/app/game/logic/mechanics/world/plot.py: python
+            src/app/game/logic/mechanics/spatial/interaction.py: python
+            src/app/game/menus/core.py: python
+            src/app/game/menus/events.py: python
+            src/app/game/menus/bindings/base.py: python
+            src/app/game/menus/bindings/text.py: python
+            src/app/game/menus/controllers/base.py: python
+            src/app/game/menus/controllers/scroll.py: python
+        ontology/workflows/interaction/sprite:
+          title: "Ontology: Sprite Interaction Workflow"
+          files:
+            src/app/models/config/core.py: python
+            src/app/models/state/core.py: python
+            src/app/models/state/objects.py: python
+            src/app/models/state/sprites.py: python
+            src/app/services/generators/cradle.py: python
+            src/app/services/translators/base.py: python
+            src/app/services/translators/environ.py: python
             src/app/assets/base.py: python
             src/app/game/board.py: python
             src/app/game/engine.py: python
             src/app/game/devices.py: python
-            src/app/game/logic/mechanics/core.py: python
-            src/app/game/logic/mechanics/intentional/player.py: python
+            src/app/game/logic/mechanics/intentional/cognition.py: python
+            src/app/game/logic/mechanics/intentional/transition.py: python
             src/app/game/logic/mechanics/spatial/base.py: python
             src/app/game/logic/mechanics/spatial/interaction.py: python
-            src/app/game/logic/menus/core.py: python
-            src/app/game/logic/menus/events.py: python
-            src/app/game/logic/menus/controllers/base.py: python
-            src/app/game/logic/menus/controllers/scroll.py: python
-            src/app/models/config.py: python
-            src/app/models/properties.py: python
-            src/app/models/state.py: python
             src/libs/core/math.pyx: cython
         ontology/workflows/main:
           title: "Ontology: Main Workflow"
           files:
             src/data/config/menus/main.yaml: yaml
-            src/data/config/mappings/main.yaml: yaml
             src/app/assets/base.py: python
             src/app/assets/animations/widgets.py: python
             src/app/assets/frames/widgets.py: python
@@ -560,8 +597,8 @@ views:
             src/app/models/state/core.py: python
             src/app/models/state/devices.py: python
             src/app/models/state/widgets.py: python
-            src/app/services/constructors.py: python
-            src/app/services/migrator.py: python
+            src/app/services/orchestration/constructors.py: python
+            src/app/services/orchestration/migrator.py: python
             src/app/services/generators/provider.py: python
             src/app/game/board.py: python
             src/app/game/engine.py: python
@@ -574,6 +611,65 @@ views:
             src/app/game/menus/controllers/main.py: python
             src/app/game/menus/controllers/load.py: python
             src/libs/graphics/registry.pyx: cython
+        ontology/workflows/menus:
+          title: "Ontology: Menu Workflow"
+          files:
+            src/assets/fonts/main.yaml: yaml
+            src/data/config/menus/text.yaml: yaml
+            # src/data/config/menus/dialogue.yaml: yaml
+            src/app/assets/base.py: python
+            src/app/assets/animations/widgets.py: python
+            src/app/assets/frames/widgets.py: python
+            src/app/models/config/menus.py: python
+            src/app/models/state/core.py: python
+            src/app/models/state/widgets.py: python
+            src/app/models/properties.py: python
+            src/app/services/generators/provider.py: python
+            src/app/services/generators/binder.py: python
+            src/app/services/generators/library.py: python
+            src/app/game/board.py: python
+            src/app/game/engine.py: python
+            src/app/game/screen.py: python
+            src/app/game/logic/mechanics/core.py: python
+            src/app/game/menus/core.py: python
+            src/app/game/menus/contexts.py: python
+            src/app/game/menus/events.py: python
+            src/app/game/menus/layout.py: python
+            src/app/game/menus/bindings/base.py: python
+            src/app/game/menus/bindings/text.py: python
+            src/app/game/menus/handlers/menu.py: python
+            src/app/game/menus/contexts.py: python
+            src/app/game/menus/controllers/base.py: python
+            src/app/game/menus/controllers/scroll.py: python
+        ontology/workflows/editor:
+          title: "Ontology: Editor Workflow"
+          files:
+            src/app/assets/base.py: python
+            src/app/assets/animations/widgets.py: python
+            src/app/assets/frames/core.py: python
+            src/app/assets/frames/widgets.py: python
+            src/app/models/config/menus.py: python
+            src/app/models/config/mappings.py: python
+            src/app/models/state/core.py: python
+            src/app/models/state/objects.py: python
+            src/app/models/state/devices.py: python
+            src/app/models/state/widgets.py: python
+            src/app/models/properties.py: python
+            src/app/services/orchestration/constructors.py: python
+            src/app/services/generators/provider.py: python
+            src/app/services/generators/binder.py: python
+            src/app/game/board.py: python
+            src/app/game/engine.py: python
+            src/app/game/devices.py: python
+            src/app/game/screen.py: python
+            src/app/game/logic/mechanics/core.py: python
+            src/app/game/menus/core.py: python
+            src/app/game/menus/events.py: python
+            src/app/game/menus/bindings.py: python
+            src/app/game/menus/layout.py: python
+            src/app/game/menus/controllers/base.py: python
+            src/libs/graphics/registry.pyx: cython
+            src/libs/graphics/render.pyx: cython
         ontology/workflows/physics:
           title: "Ontology: Physics Workflow"
           files:

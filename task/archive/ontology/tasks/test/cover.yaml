@@ -18,12 +18,6 @@ task:
       **Guidelines**
 
       - Add any fixtures to the `conftest.py`.
-
-      **Current Focus**
-      
-      - <focus>
-
-      <explanation>
     # -------------------------------------------
     shell:
       ## -------- TESTING PIPELINE
@@ -41,4 +35,3 @@ task:
           # ----- UNIT TESTS
           ontology/tests/unit: true
           ontology/tests/unit/app: true
-          ontology/tests/unit/libs: false

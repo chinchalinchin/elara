@@ -23,25 +23,28 @@ properties:
       url: artifactory.chinchalinchin.com
     github:
       url: github.com/chinchalinchin
+      # ------- LOCAL GITHUB PATHS
       groups: 
-        ## LINUXMINT
+        # ----- LINUXMINT
         chinchalinchin: /home/grant/Projects/
-        ## MACOS
+        # ----- MACOS
         # chinchalinchin: /Users/gmoore/Home/Projects/
         # cumberland-cloud: /Users/gmoore/Home/tf-modules/
       directory: tree -L 3 --gitignore -I "build|*.so|*.png|__pycache__|__init__.py"
+      # ------ GITHUB DIRECTORIES
+      actions:
+        path: .github/workflows
       docs: 
         path: docs/
-        index: index.md
-      board: 
-        path: docs/.board/
         index: index.md
       specs:
         path: docs/specs/
         index: index.md
+      # ------ AI DIRECTORIES
+      board: 
+        path: .prompts/board/
+        index: index.md
       phases: 
-        path: docs/.board/phases
-      actions:
-        path: .github/workflows
+        path: .prompts/board/phases
     jenkins:
       url: jenkins.chinchalinchin.com
