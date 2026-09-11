@@ -82,6 +82,8 @@ task:
     #       docs:
     #         exclude:
     #           - <filename>
+    #       specs:
+    #         - <spec>
     #     views:
     # # ------------------------ GENERAL VIEWS
     #       actions: false

@@ -1,17 +1,19 @@
+{% set prefixes = {
+    "patch": "bug",
+    "achieve": "goal",
+    "implement": "phase",
+    "refactor": "refactor"
+}%}
+{# -------------------------------------------------------    #}
 {% for task_data in task.tools.github if task_data.views.board %}
 {% set repo_path = properties.tools.github.groups[task_data.parameters.group] + task_data.parameters.repo %}
 {% set board_index = properties.tools.github.board.path + properties.tools.github.board.index %}
 {% set phase_path = properties.tools.github.phases.path %}
+{# -------------------------------------------------------    #}
 {% set phase = task_data.parameters.board.phase | string %}
 {% set action = task_data.parameters.board.action %}
-{% set prefix = "bug-" 
-                    if action == "patch" 
-                    else "phase-"
-%}
-{% set final_path = repo_path + "/" + phase_path + "/" + action + "/" + prefix + phase + ".md" 
-                     if action != "report" 
-                     else repo_path + "/" + phase_path + "/" + action + "/" + phase + ".md"
-%}
+{% set prefix = prefixes[action]%}
+{% set final_path = repo_path + "/" + phase_path + "/" + action + "/" + prefix + "-" + phase + ".md" %}
 ### View: {{ task_data.parameters.repo | capitalize }} Task Board
 
 - **Current Phase**: Phase {{ phase | upper }}

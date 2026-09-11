@@ -16,13 +16,6 @@ task:
       ## ---- UNIT TESTS
       # 1. Pytest
       - pytest /home/grant/Projects/ontology/
-      ## ---- FUNCTIONAL TESTS 
-      # 1. Render Background
-      # - python /home/grant/Projects/ontology/src/cli.py prerender world-01 --layer '0' --out /home/grant/Projects/ontology/build
-      # 2. Render Stateful Assets
-      # - python /home/grant/Projects/ontology/src/cli.py render world-01 --layer '0' --out /home/grant/Projects/ontology/build/ 
-      # 3. Start Engine
-      # - python /home/grant/Projects/ontology/src/cli.py start world-01
 # ------------------------------------------------
   tools:
     # -------------------------------------------
@@ -31,10 +24,5 @@ task:
           repo: ontology
           group: chinchalinchin
         views:
-          ontology/main: true
-          ontology/app/game/menus: true
-          ontology/app/game/menus/controllers: true
-          # ----
           ontology/tests/unit: true
           ontology/test/unit/app: true
-          ontology/test/unit/libs: true

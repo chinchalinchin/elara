@@ -12,6 +12,12 @@ task:
       Analyze the bug reported on the [Task Board](#view-ontology-task-board). Determine the root cause and propose a solution.
 
       If a solution has already been proposed, analyze the efficacy of said solution and determine if its implementation will result in the removal of the reported bug.
+
+      **Guidelines**
+
+      - All enums are `class Test(str, Enum)`. Do not raise issues related to enum str comparisons. 
+      - Let the data model validators do their job. Everything in the /src/data/** must passes through strict Pydantic TydeAdaptor validation before it is loaded into the game. Do not worry about excessively checking the existence of getattr() on objects to prevent RuntimeErrors. The models are there for a reason. 
+    # -------------------------------------------
     # -------------------------------------------
     shell: [ ]
 # ------------------------------------------------
@@ -22,23 +28,26 @@ task:
           repo: ontology
           group: chinchalinchin
           board:
-            phase: 'b004'
+            phase: 'b005'
             action: 'patch'
           docs:
             exclude:
               - index.md
               - 03-compositions.md
-              - 04-intentions.md
               - 06-widgets.md
               - 07-sounds.md
               - 08-plots.md
               - 09-emergence.md
+          specs:
+            - 00-dialogue
+            - 01-interaction
         views:
           # ------------------------------
           # ----------------- GITHUB VIEWS
           directory: true
           board: true
           docs: true
+          specs: true
           # ------------------------------
           # ------------------ SOURCE CODE
-          ontology/workflows/physics: true
+          ontology/workflows/intentions: true

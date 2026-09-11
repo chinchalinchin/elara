@@ -44,22 +44,22 @@ task:
           repo: ontology
           group: chinchalinchin
           board: 
-            phase: '05-03'
-            action: refactor
+            phase: '08'
+            action: implement
           docs:
             exclude: 
               - index.md
               - 03-compositions.md
+              - 06-widgets.md
               - 07-sounds.md
+              - 08-plots.md
               - 09-emergence.md
         views:
           # ------------------------------
           # ----------------- GITHUB VIEWS
-          actions: false
           directory: true
           board: true
           docs: true
-          python: false
           # ------------------------------
           # ------------------ SOURCE CODE
-          ontology/workflows/interaction/player: true
+          ontology/workflows/intentions: true

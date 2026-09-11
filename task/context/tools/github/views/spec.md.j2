@@ -2,7 +2,7 @@
 {% set repo_path = properties.tools.github.groups[task_data.parameters.group] + task_data.parameters.repo %}
 {% set spec_index = properties.tools.github.specs.path + properties.tools.github.specs.index %}
 
-### View: {{ task_data.parameters.repo | capitalize }} Spec
+### View: {{ task_data.parameters.repo | capitalize }} Specs
 
 {{ file(repo_path +  "/" + spec_index) }}
 
@@ -10,5 +10,6 @@
 {% set spec = spec_data | string %}
 {% set spec_path = properties.tools.github.specs.path + spec + ".md" %}
 {{ file(repo_path + "/" + spec_path) }}
+
 {% endfor %}
 {% endfor %}
