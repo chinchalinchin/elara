@@ -39,12 +39,13 @@ task:
           repo: ontology
           group: chinchalinchin
           board: 
-            phase: '08'
-            action: implement
+            phase: '02-06'
+            action: refactor
           docs:
             exclude: 
               - index.md
               - 03-compositions.md
+              - 04-intentions.md
               - 06-widgets.md
               - 07-sounds.md
               - 08-plots.md
@@ -57,4 +58,4 @@ task:
           docs: true
           # ------------------------------
           # ------------------ SOURCE CODE
-          ontology/workflows/intentions: true
+          ontology/workflows/hydration: true

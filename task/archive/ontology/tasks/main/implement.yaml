@@ -35,8 +35,8 @@ task:
           repo: ontology
           group: chinchalinchin
           board: 
-            phase: '08'
-            action: implement
+            phase: '08-03'
+            action: refactor
           docs:
             exclude: 
               - index.md
@@ -45,6 +45,10 @@ task:
               - 07-sounds.md
               - 08-plots.md
               - 09-emergence.md
+          specs:
+            - 00-dialogue
+            - 01-interaction
+            - 02-wander
         views:
           # ------------------------------
           # ----------------- GITHUB VIEWS

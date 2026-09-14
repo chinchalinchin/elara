@@ -15,7 +15,7 @@ task:
 
       Complete a comprehensive review of the codebase for any bugs or errors too subtle for the unit tests. 
       
-      This is not an architectural review. Do not suggest improvements or optimizations to the codebase. Instead, run through a simulation of the presented section of the codebase and look for type mismatches, runtime errors or crashes. The goal is to determine if the the application is execution-ready and the phase has achieved its intended result.
+      This is not an architectural review. Do not suggest improvements or optimizations to the codebase. Instead, run through a simulation of the presented section of the codebase and look for runtime errors or crashes. The goal is to determine if the the application is execution-ready and the phase has achieved its intended result.
 
       Look at the logical flow of the application, its abstractions and their implementations. Determine if the intended result of the phase has been accomplished, or if tasking still needs to be completed. 
       
@@ -33,10 +33,14 @@ task:
 
       - All enums are `class Test(str, Enum)`. Do not raise issues related to enum str comparisons. 
       - Let the data model validators do their job. Everything in the /src/data/** must passes through strict Pydantic TydeAdaptor validation before it is loaded into the game. Do not worry about excessively checking the existence of getattr() on objects to prevent RuntimeErrors. The models are there for a reason. 
+      - The only code that should alter a Sprite's Intention is TransitionMechanics. Changes that violate this constraint will be rejected.
+      - The only code that should alter a Sprite's Goal is CognitionMechanics. Changes that violate this constraint will be rejected.
     # -------------------------------------------
     shell: [] 
       # - pytest /home/grant/Projects/ontology/
   # ------------------------------------------------
+  tools:
+    # -------------------------------------------
   tools:
     # -------------------------------------------
     github: 
@@ -54,12 +58,17 @@ task:
               - 07-sounds.md
               - 08-plots.md
               - 09-emergence.md
+          specs:
+            - 00-dialogue
+            - 01-interaction
+            - 02-wander
         views:
           # ------------------------------
           # ----------------- GITHUB VIEWS
           directory: true
           board: true
           docs: true
+          specs: true
           # ------------------------------
           # ------------------ SOURCE CODE
           ontology/workflows/intentions: true

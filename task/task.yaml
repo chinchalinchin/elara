@@ -6,54 +6,18 @@ task:
 # ------------------------------------------------
   ticket: 
     # -------------------------------------------
-    title: "Ontology: Patch"
+    title: "Ontology: Coverage"
     # -------------------------------------------
-    content: |
-      Implement fixes for Bug B010 and B011. Do not implement a fix for Bug B009. Instead, consider the USER NOTES and then propose a solution based on those notes.
-
+    content: | 
       **Priorities**
 
-      - Implement fixes for Bug B010 and B011.
-      - Create or modify tasks in the [Task Board](#view-ontology-task-board) to propose a solution to Bug B009. Lay out, step-by-step, what must be done. Follow the [Phase Template](#phase-template).
-      - (*Optional*) Suggest updates to the [Documentation](#view-ontology-documentation) to solidify the architecture and design of the application.
-      - (*Optional*) Be on the lookout for bugs. Use the [Bug Report Template](#bug-report-template) to raise any issues you find.
+      - Debug the current run of the test pipeline located in the [Shell](#tool-shell) section
 
-      **Guidelines**
-
-      - All enums are `class Test(str, Enum)`. Do not raise issues related to enum str comparisons. 
-      - Let the data model validators do their job. Everything in the /src/data/** must passes through strict Pydantic TydeAdaptor validation before it is loaded into the game. Do not worry about excessively checking the existence of getattr() on objects to prevent RuntimeErrors. The models are there for a reason. 
     # -------------------------------------------
-    # -------------------------------------------
-    shell: [ ]
-      # - pytest /home/grant/Projects/ontology/
-  # ------------------------------------------------
+    shell:
+      ## -------- TESTING PIPELINE
+      ## ---- UNIT TESTS
+      # 1. Pytest
+      - pytest /home/grant/Projects/ontology/
+# ------------------------------------------------
   tools:
-    # -------------------------------------------
-    github: 
-      - parameters:
-          repo: ontology
-          group: chinchalinchin
-          board: 
-            phase: '08'
-            action: implement
-          docs:
-            exclude: 
-              - index.md
-              - 03-compositions.md
-              - 06-widgets.md
-              - 07-sounds.md
-              - 08-plots.md
-              - 09-emergence.md
-          specs:
-            - 00-dialogue
-            - 01-interaction
-        views:
-          # ------------------------------
-          # ----------------- GITHUB VIEWS
-          directory: true
-          board: true
-          docs: true
-          specs:
-          # ------------------------------
-          # ------------------ SOURCE CODE
-          ontology/workflows/intentions: true
