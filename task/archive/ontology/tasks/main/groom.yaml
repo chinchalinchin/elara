@@ -27,6 +27,7 @@ task:
       - Do not raise issues for tasks already added in the backlog if you have nothing add. There is no reason to reiterate what has already been groomed.
       - All enums are `class Test(str, Enum)`. Do not raise issues related to enum str comparisons. 
       - Let the data model validators do their job. Everything in the /src/data/** must passes through strict Pydantic TydeAdaptor validation before it is loaded into the game. Do not worry about excessively checking the existence of getattr() on objects to prevent RuntimeErrors. The models are there for a reason. 
+      - If a solution requires duck-typing, it is a probably a bad solution.
       - The only code that should alter a Sprite's Intention is TransitionMechanics. Changes that violate this constraint will be rejected.
       - The only code that should alter a Sprite's Goal is CognitionMechanics. Changes that violate this constraint will be rejected.
     # -------------------------------------------
@@ -39,14 +40,13 @@ task:
           repo: ontology
           group: chinchalinchin
           board: 
-            phase: '02-06'
+            phase: '04-05'
             action: refactor
           docs:
             exclude: 
               - index.md
-              - 03-compositions.md
+              - 02-sprites.md
               - 04-intentions.md
-              - 06-widgets.md
               - 07-sounds.md
               - 08-plots.md
               - 09-emergence.md
@@ -58,4 +58,4 @@ task:
           docs: true
           # ------------------------------
           # ------------------ SOURCE CODE
-          ontology/workflows/hydration: true
+          ontology/workflows/menus: true

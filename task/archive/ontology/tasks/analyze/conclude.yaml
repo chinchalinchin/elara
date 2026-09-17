@@ -18,15 +18,13 @@ task:
 
       What needs modified in the phase roadmap? What is the next logical step in the implementation of a simulation engine? 
 
-      **FOCUS**: Intention Transitions
-
       **Guidleines**
 
       - Identify areas where the documentation and codebase have diverged.
       - Use the [Report Template](#bug-report-template) to raise any issues you find.
     # -------------------------------------------
-    shell: [] 
-      # - pytest /home/grant/Projects/ontology/
+    shell:
+      - pytest /home/grant/Projects/ontology/
   # ------------------------------------------------
   tools:
     # -------------------------------------------
@@ -35,25 +33,22 @@ task:
           repo: ontology
           group: chinchalinchin
           board: 
-            phase: '07-01'
+            phase: '02-06'
             action: refactor
           docs:
             exclude: 
               - index.md
-              - 03-compositions.md
+              - 04-intentions.md
               - 06-widgets.md
               - 07-sounds.md
+              - 08-plots.md
               - 09-emergence.md
-          specs: 00-dialogue
         views:
           # ------------------------------
           # ----------------- GITHUB VIEWS
-          actions: false
           directory: true
           board: true
           docs: true
-          specs: true
-          python: false
           # ------------------------------
           # ------------------ SOURCE CODE
-          ontology/workflows/intentions: true
+          ontology/workflows/effects: true

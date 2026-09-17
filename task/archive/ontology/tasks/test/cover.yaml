@@ -31,9 +31,6 @@ task:
       - parameters:
           repo: ontology
           group: chinchalinchin
-          board: 
-            phase: '08-03'
-            action: refactor
         views:
           # ------------------------------
           # ----------------- GITHUB VIEWS
@@ -41,7 +38,6 @@ task:
           board: true
           # ------------------------------
           # ------------------ SOURCE CODE
-          ontology/workflows/intentions: true
           ontology/tests/unit: true
           ontology/tests/unit/app: true
           ontology/tests/unit/libs: true

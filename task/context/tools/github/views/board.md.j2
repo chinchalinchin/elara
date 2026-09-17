@@ -16,7 +16,7 @@
 {% set final_path = repo_path + "/" + phase_path + "/" + action + "/" + prefix + "-" + phase + ".md" %}
 ### View: {{ task_data.parameters.repo | capitalize }} Task Board
 
-- **Current Phase**: Phase {{ phase | upper }}
+- **Current Phase**: {{ prefix | upper }} {{ phase | upper }}
 - **Current Phase Action**: {{ action | upper }}
 
 {{ file(repo_path +  "/" + board_index) }}

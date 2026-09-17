@@ -6,18 +6,56 @@ task:
 # ------------------------------------------------
   ticket: 
     # -------------------------------------------
-    title: "Ontology: Coverage"
+    title: "Ontology: Groom"
     # -------------------------------------------
-    content: | 
-      **Priorities**
+    content: |
+      Discuss the design and architecture of this application with respect to the current phase of the [Task Board](#view-ontology-task-board). Do not implement anything; instead step back and examine the big picture. Focus on the logical flow of the application. Suggest improvements, if applicable. Discuss what needs modified in the task backlog, if changes are required. Ensure tasking aligns with architecture. Break everything down, step-by-step.
+      
+      Treat code as ground truth, but recognize the application is in development and this ground truth will evolve over time. Documentation is an ideal that may not yet be implemented in the code (or it may have been modified to accomodate the realities of code execution); it serves as a design document. It should be respected and consulted for the general direction of the project, but not always enforced. Because the application is currently in development, the documentation may touch on areas that have not yet been implemented. Documentation is in flux while design occurs, so it is open for debate, if something is inconsistent or contradictory. Assist in elaborating the nebulous or vague concepts in the documentation.
 
-      - Debug the current run of the test pipeline located in the [Shell](#tool-shell) section
+      **Grooming Guidelines**
 
+      - Create or modify tasks in the [Task Board](#view-ontology-task-board) to achieve the next Phase of the application. Lay out, step-by-step, what must be done. Follow the [Phase Template](#phase-template).
+      - (*Optional*) Suggest updates to the [Documentation](#view-ontology-documentation) to solidify the architecture and design of the application.
+      - (*Optional*) Be on the lookout for bugs. Use the [Bug Report Template](#bug-report-template) to raise any issues you find.
+
+      **Other Notes**
+
+      - Keep in mind, this is a 2D game engine that is cropping pre-rendered assets on the fly, not rendering fully-textured ray-traced 3D graphics from scratch. 
+      - Do not suggest C-level optimizations at this stage of the application.
+      - Do not worry about Python GIL locks yet, unless concerns are severe.
+      - Do not raise issues for tasks already added in the backlog if you have nothing add. There is no reason to reiterate what has already been groomed.
+      - All enums are `class Test(str, Enum)`. Do not raise issues related to enum str comparisons. 
+      - Let the data model validators do their job. Everything in the /src/data/** must passes through strict Pydantic TydeAdaptor validation before it is loaded into the game. Do not worry about excessively checking the existence of getattr() on objects to prevent RuntimeErrors. The models are there for a reason. 
+      - If a solution requires duck-typing, it is a probably a bad solution.
+      - The only code that should alter a Sprite's Intention is TransitionMechanics. Changes that violate this constraint will be rejected.
+      - The only code that should alter a Sprite's Goal is CognitionMechanics. Changes that violate this constraint will be rejected.
     # -------------------------------------------
-    shell:
-      ## -------- TESTING PIPELINE
-      ## ---- UNIT TESTS
-      # 1. Pytest
-      - pytest /home/grant/Projects/ontology/
+    shell: []
 # ------------------------------------------------
   tools:
+    # -------------------------------------------
+    github: 
+      - parameters:
+          repo: ontology
+          group: chinchalinchin
+          board: 
+            phase: '04-05'
+            action: refactor
+          docs:
+            exclude: 
+              - index.md
+              - 02-sprites.md
+              - 04-intentions.md
+              - 07-sounds.md
+              - 08-plots.md
+              - 09-emergence.md
+        views:
+          # ------------------------------
+          # ----------------- GITHUB VIEWS
+          directory: true
+          board: true
+          docs: true
+          # ------------------------------
+          # ------------------ SOURCE CODE
+          ontology/workflows/menus: true
