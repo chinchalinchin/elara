@@ -15,9 +15,9 @@ task:
 
       **Grooming Guidelines**
 
-      - Create or modify tasks in the [Task Board](#view-ontology-task-board) to achieve the next Phase of the application. Lay out, step-by-step, what must be done. Follow the [Phase Template](#phase-template).
-      - (*Optional*) Suggest updates to the [Documentation](#view-ontology-documentation) to solidify the architecture and design of the application.
-      - (*Optional*) Be on the lookout for bugs. Use the [Bug Report Template](#bug-report-template) to raise any issues you find.
+      - Create or modify tasks in the [Task Board](#view-ontology-task-board) to achieve the next Phase of the application. Lay out, step-by-step, what must be done. Follow the [Backlog Template](#template-backlog).
+      - (*Optional*) Suggest updates to the [Documentation](#view-ontology-documentation) to solidify the architecture and design of the application. Use the [Documentation Template](#template-documentation) to propose changes.
+      - (*Optional*) Be on the lookout for bugs. Use the [Bug Report Template](#template-bug-report) to raise any issues you find.
 
       **Other Notes**
 
@@ -26,7 +26,7 @@ task:
       - Do not worry about Python GIL locks yet, unless concerns are severe.
       - Do not raise issues for tasks already added in the backlog if you have nothing add. There is no reason to reiterate what has already been groomed.
       - All enums are `class Test(str, Enum)`. Do not raise issues related to enum str comparisons. 
-      - Let the data model validators do their job. Everything in the /src/data/** must passes through strict Pydantic TydeAdaptor validation before it is loaded into the game. Do not worry about excessively checking the existence of getattr() on objects to prevent RuntimeErrors. The models are there for a reason. 
+      - Let the data model validators do their job. Everything in the `/src/data/**` must passes through strict Pydantic TydeAdaptor validation before it is loaded into the game. Do not worry about excessively checking the existence of attributes on objects to prevent RuntimeErrors. The models are there for a reason. 
       - If a solution requires duck-typing, it is a probably a bad solution.
       - The only code that should alter a Sprite's Intention is TransitionMechanics. Changes that violate this constraint will be rejected.
       - The only code that should alter a Sprite's Goal is CognitionMechanics. Changes that violate this constraint will be rejected.
@@ -40,13 +40,15 @@ task:
           repo: ontology
           group: chinchalinchin
           board: 
-            phase: '04-05'
-            action: refactor
+            phase: '09'
+            action: implement
           docs:
             exclude: 
               - index.md
               - 02-sprites.md
+              - 03-compositions.md
               - 04-intentions.md
+              - 06-widgets.md
               - 07-sounds.md
               - 08-plots.md
               - 09-emergence.md
@@ -58,4 +60,4 @@ task:
           docs: true
           # ------------------------------
           # ------------------ SOURCE CODE
-          ontology/workflows/menus: true
+          ontology/workflows/effects: true

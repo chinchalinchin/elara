@@ -18,6 +18,7 @@ task:
       **Guidelines**
 
       - Add any fixtures to the `conftest.py`.
+      - Do not test code you haven't seen.
     # -------------------------------------------
     shell:
       ## -------- TESTING PIPELINE
@@ -34,8 +35,7 @@ task:
         views:
           # ------------------------------
           # ----------------- GITHUB VIEWS
-          directory: true
-          board: true
+          ontology/app/services/generators/game: true
           # ------------------------------
           # ------------------ SOURCE CODE
           ontology/tests/unit: true

@@ -18,13 +18,19 @@ task:
 
       What needs modified in the phase roadmap? What is the next logical step in the implementation of a simulation engine? 
 
-      **Guidleines**
+      **Priorities**
 
-      - Identify areas where the documentation and codebase have diverged.
-      - Use the [Report Template](#bug-report-template) to raise any issues you find.
+      - Use the [Documentation Template](#template-documentaton) to isolate any divergences in the documentation and codebase.
+      - (*Optional*) Use [Backlog Template](#template-backlog) to open backlog items.
+      - (*Optional*) Use the [Bug Report Template](#template-bug-report) to raise any issues you find.
+
+      **Guidelines**
+
+      - All enums are `class Test(str, Enum)`. Do not raise issues related to enum str comparisons. 
+      - Let the data model validators do their job. Everything in the `/src/data/**` must passes through strict Pydantic TydeAdaptor validation before it is loaded into the game. Do not worry about excessively checking the existence of attributes on objects to prevent RuntimeErrors. The models are there for a reason. 
+      - Do not raise issues for tasks already added in the backlog if you have nothing add. There is no reason to reiterate what has already been groomed.
     # -------------------------------------------
     shell: [] 
-      - pytest /home/grant/Projects/ontology/
   # ------------------------------------------------
   tools:
     # -------------------------------------------
@@ -33,13 +39,13 @@ task:
           repo: ontology
           group: chinchalinchin
           board: 
-            phase: '02-06'
+            phase: '04-05'
             action: refactor
           docs:
             exclude: 
               - index.md
+              - 02-sprites.md
               - 04-intentions.md
-              - 06-widgets.md
               - 07-sounds.md
               - 08-plots.md
               - 09-emergence.md
@@ -51,4 +57,4 @@ task:
           docs: true
           # ------------------------------
           # ------------------ SOURCE CODE
-          ontology/workflows/effects: true
+          ontology/workflows/menus: true
