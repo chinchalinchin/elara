@@ -25,10 +25,10 @@ properties:
       url: github.com/chinchalinchin
       groups: 
         ## LINUXMINT
-        chinchalinchin: /home/grant/Projects/
+        # chinchalinchin: /home/grant/Projects/
         ## MACOS
-        # chinchalinchin: /Users/gmoore/Home/Projects/
-        # cumberland-cloud: /Users/gmoore/Home/tf-modules/
+        chinchalinchin: /Users/gmoore/Home/Projects/
+        cumberland-cloud: /Users/gmoore/Home/tf-modules/
       docs: 
         path: docs/
         index: index.md
