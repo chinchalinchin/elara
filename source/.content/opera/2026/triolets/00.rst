@@ -34,7 +34,18 @@ Ontology
     - Pending
   * - July 1st, 2026
     - St. Katherine Review
-    - Pending
+    - Accepted
   * - July 1st, 2026
     - Oxford Review (#2)
     - Pending
+
+Responses
+~~~~~~~~~
+
+.. epigraph::
+
+  Dear Grant
+
+  Thank you for sending us "Ontology". We love it and would like to publish it in our online journal St. Katherine Review. If the work is still available, please respond by email to accept the publication agreement. Please include a short bio. All accepted works are considered as well for an annual printed/epub version of St. Katherine Review, so please also include your mailing address. Thanks again, and we look forward to hearing from you.
+
+  -- Sheila Marie Murray-Nellis, Poetry Editor
