@@ -1,0 +1,43 @@
+task:
+# ------------------------------------------------
+  context: true
+# ------------------------------------------------
+  system: null
+# ------------------------------------------------
+  ticket: 
+    # -------------------------------------------
+    title: "Ontology: Coverage"
+    # -------------------------------------------
+    content: | 
+      **Priorities**
+
+      - Add unit test coverage for any new functionality implemented.
+      - Add any unit tests for any areas of the code not already covered.
+      - (*If applicable*) Debug the current run of the test pipeline located in the [Shell](#tool-shell) section
+
+      **Guidelines**
+
+      - Add any fixtures to the `conftest.py`.
+      - Do not test code you haven't seen.
+    # -------------------------------------------
+    shell:
+      ## -------- TESTING PIPELINE
+      ## ---- UNIT TESTS
+      # 1. Pytest
+      - pytest /home/grant/Projects/ontology/
+# ------------------------------------------------
+  tools:
+    # -------------------------------------------
+    github: 
+      - parameters:
+          repo: ontology
+          group: chinchalinchin
+        views:
+          # ------------------------------
+          # ----------------- GITHUB VIEWS
+          ontology/app/services/generators/game: true
+          # ------------------------------
+          # ------------------ SOURCE CODE
+          ontology/tests/unit: true
+          ontology/tests/unit/app: true
+          ontology/tests/unit/libs: true

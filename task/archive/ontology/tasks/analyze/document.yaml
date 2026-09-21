@@ -1,0 +1,57 @@
+task:
+# ------------------------------------------------
+  context: true
+# ------------------------------------------------
+  system: null
+# ------------------------------------------------
+  ticket: 
+    # -------------------------------------------
+    title: "Ontology: Document"
+    # -------------------------------------------
+    content: |
+      The documentation and codebase have grown out of sync during the current phase implementation. Identify all areas where drift has occurred. Determine if the documentation is lagging behind the implementation, or visa versa. If the former, suggest updates to the documentation to bring it up to date. If the latter and there are no future phases on the docket to address these discrepancies, suggest tasks or phases for [Task Board](#view-ontology-task-board).
+
+      **Guidelines**
+
+      - Use the [Documentation Draft Template](#template-documentaton) to isolate any divergences in the documentation and codebase.
+      - (*Optional*) Be on the lookout for bugs. Use the [Report Template](#template-bug-report) to raise any issues you find.
+
+      **Other Notes**
+
+      - Do not raise issues for tasks already added in the backlog if you have nothing add. There is no reason to reiterate what has already been groomed.
+      - All enums are `class Test(str, Enum)`. Do not raise issues related to enum str comparisons. 
+      - Let the data model validators do their job. Everything in the `/src/data/**` must passes through strict Pydantic TydeAdaptor validation before it is loaded into the game. Do not worry about excessively checking the existence of getattr() on objects to prevent RuntimeErrors. The models are there for a reason. 
+    # -------------------------------------------
+    shell: 
+      - pytest /home/grant/Projects/ontology/
+
+  # ------------------------------------------------
+  tools:
+    # -------------------------------------------
+    github: 
+      - parameters:
+          repo: ontology
+          group: chinchalinchin
+          board: 
+            phase: '07-01'
+            action: refactor
+          docs:
+            exclude: 
+              - index.md
+              - 03-compositions.md
+              - 06-widgets.md
+              - 07-sounds.md
+              - 09-emergence.md
+          specs: 00-dialogue
+        views:
+          # ------------------------------
+          # ----------------- GITHUB VIEWS
+          actions: false
+          directory: true
+          board: true
+          docs: true
+          specs: true
+          python: false
+          # ------------------------------
+          # ------------------ SOURCE CODE
+          ontology/workflows/intentions: true

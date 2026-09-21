@@ -1,0 +1,42 @@
+task:
+# ------------------------------------------------
+  context: true
+# ------------------------------------------------
+  system: null
+# ------------------------------------------------
+  ticket: 
+    # -------------------------------------------
+    title: "Ontology: <title>"
+    # -------------------------------------------
+    content: |
+      <content>
+    # -------------------------------------------
+    shell: [ ]
+# ------------------------------------------------
+  tools:
+    # -------------------------------------------
+    github: 
+      - parameters:
+          repo: ontology
+          group: chinchalinchin
+          board:
+            phase: 'b000'
+            action: 'patch'
+          docs:
+            exclude:
+              - index.md
+              - 06-widgets.md
+              - 07-sounds.md
+              - 08-plots.md
+              - 09-emergence.md
+        views:
+          # ------------------------------
+          # ----------------- GITHUB VIEWS
+          actions: false
+          directory: true
+          board: true
+          docs: true
+          python: false
+          # ------------------------------
+          # ------------------ SOURCE CODE
+          ontology/workflows/attack: true

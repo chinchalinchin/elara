@@ -1,0 +1,28 @@
+task:
+# ------------------------------------------------
+  context: true
+# ------------------------------------------------
+  system: null
+# ------------------------------------------------
+  ticket: 
+    # -------------------------------------------
+    title: "Ontology: Test"
+    # -------------------------------------------
+    content: 
+      Debug the test pipeline located in the [Shell](#tool-shell) section.
+    # -------------------------------------------
+    shell:
+      ## -------- TESTING PIPELINE
+      ## ---- UNIT TESTS
+      # 1. Pytest
+      - pytest /home/grant/Projects/ontology/
+# ------------------------------------------------
+  tools:
+    # -------------------------------------------
+    github: 
+      - parameters:
+          repo: ontology
+          group: chinchalinchin
+        views:
+          ontology/tests/unit: true
+          ontology/test/unit/app: true

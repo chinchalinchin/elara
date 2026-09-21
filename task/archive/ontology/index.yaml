@@ -2,9 +2,7 @@ task:
 # ------------------------------------------------
   context: true
 # ------------------------------------------------
-  system: 
-    guidelines: 
-      coding: true
+  system: null
 # ------------------------------------------------
   ticket: 
     # -------------------------------------------
@@ -13,7 +11,7 @@ task:
     content: |
       <content>
     # -------------------------------------------
-    shell: []
+    shell: [ ]
 # ------------------------------------------------
   tools:
     # -------------------------------------------
@@ -22,22 +20,42 @@ task:
           repo: ontology
           group: chinchalinchin
           board: 
-            phase: i
+            phase: 04-01
             action: refactor
         views:
+          # ------------------------------
+          # ----------------- GITHUB VIEWS
+          actions: false
           directory: true
           board: true
           docs: true
-          python: true
-          ontology/app/main: false
-          ontology/app/config: true
-          ontology/app/models: true
-          ontology/app/hooks: true
-          ontology/app/game: true
+          python: false
+          # ------------------------------
+          # ------------------ SOURCE CODE
+          ontology/main: false
+          # ---- APPLICATION LIBRARIES
           ontology/app/assets: true
-          ontology/cython/core: false
-          ontology/cython/graphics: false
-          ontology/schemas/assets: false
-          ontology/schemas/intents: false
-          ontology/schemas/items: false
-          ontology/schemas/player: false
+          ontology/app/config: false
+          ontology/app/game: true
+          ontology/app/game/logic/maps: false
+          ontology/app/game/logic/mechanics: false
+          ontology/app/game/logic/mechanics/motion: false
+          ontology/app/game/logic/mechanics/spatial: false
+          ontology/app/game/logic/mechanics/intentional: false
+          ontology/app/game/menus: true
+          ontology/app/game/menus/controllers: true
+          ontology/app/models: true
+          ontology/app/services: true
+          ontology/app/services/generators: true
+          # ---- CYTHON LIBRARIES
+          ontology/libs/core: false
+          ontology/libs/graphics: false
+          # ---- DATA & CONFIGURATION
+          ontology/data/properties: false
+          ontology/data/configuration: true
+          ontology/data/state: false
+          ontology/data/templates: false
+          # ----- UNIT TESTS
+          ontology/tests/unit: true
+          ontology/tests/unit/app: true
+          ontology/tests/unit/libs: true
