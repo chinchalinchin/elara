@@ -42,9 +42,9 @@ properties:
         index: index.md
       # ------ AI DIRECTORIES
       board: 
-        path: .prompts/board/
+        path: prompts/board/
         index: index.md
       phases: 
-        path: .prompts/board/phases
+        path: prompts/board/phases
     jenkins:
       url: jenkins.chinchalinchin.com

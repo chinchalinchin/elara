@@ -29,6 +29,7 @@
 .. _Christmas: https://www.ultramarinereview.com/post/three-poems-by-grant-a-moore
 .. _Anniversary: https://www.ultramarinereview.com/post/three-poems-by-grant-a-moore
 .. _Paradise Revealed: https://www.infocalypse.press/paradise-revealed/
+.. _Ontology:  https://www.stkatherinereview.com/post/ontology
 
 .. ## EXTERNAL
 ..

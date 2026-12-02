@@ -3,7 +3,7 @@
 {% set actions_path = repo_path + "/" + properties.tools.github.actions.path %}
 ### View: {{ task_data.parameters.repo | capitalize }} Github Actions
 
-{% for action in yaml(actions_path) %}
+{% for action in yamls(actions_path) %}
 **{{ actions_path }}/{{action}}**
 
 ```yaml

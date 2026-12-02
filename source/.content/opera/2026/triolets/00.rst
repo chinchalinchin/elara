@@ -31,13 +31,19 @@ Ontology
     - Rejected
   * - July 1st, 2026
     - Anglican Theological Review
-    - Pending
+    - Rejected
   * - July 1st, 2026
     - St. Katherine Review
     - Accepted
   * - July 1st, 2026
     - Oxford Review (#2)
-    - Pending
+    - Rejected
+
+
+Links
+~~~~~
+
+- `Ontology`_, St. Katherine Review
 
 Responses
 ~~~~~~~~~
