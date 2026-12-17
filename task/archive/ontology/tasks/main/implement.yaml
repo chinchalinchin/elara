@@ -13,18 +13,28 @@ task:
 
       - Implement the next task(s) on the [Task Board](#view-ontology-task-board).
 
-      **Guidelines**
+      **Implementation Guidelines**
 
-      - Let the data model validators do their job. Everything in the `/src/data/**` must passes through strict Pydantic TydeAdaptor validation before it is loaded into the game. Do not worry about excessively checking the existence of attributes on objects to prevent RuntimeErrors. The models are there for a reason. 
+      - Let the data model validators do their job. All data must pass through strict Pydantic TydeAdaptor validation before it is loaded into the game. Do not worry about excessively checking the existence of attributes on objects to prevent RuntimeErrors. The models are there for a reason. 
       - If a solution requires duck-typing, it is a probably a bad solution.
       - Do **NOT** go outside the specifications and implement functionality you *think* should be implemented. If you notice something that is not addressed by the current state of the [Task Board](#view-ontology-task-board), open a new [Task Phase](#template-backlog) or file a [Bug Report](#template-bug-report).
-      - All implementations should be linted and commented. 
       - Keep in mind: while generality and reusability is good, this should not come at the expense of readability. Do not implement a solution unless you think others can understand it.
-      - Avoid verbose string operations and f-strings. Use templates and join operations instead.
       - Always approach problems from a functional perspective, i.e. break the problem up into the smallest chunks and modularize as much as possible. 
+
+      **Code Quality**
+
       - Do not delete comments.
-      - The only code that should alter a Sprite's Intention is TransitionMechanics. Changes that violate this constraint will be rejected.
-      - The only code that should alter a Sprite's Goal is CognitionMechanics. Changes that violate this constraint will be rejected.
+      - All implementations should be linted and commented. 
+      - Avoid verbose string operations and f-strings. Use templates and join operations instead
+        - Note: f-strings are fine for logging, **not** for application data structures!
+
+      **Application Constraints**
+
+      Changes that violate these constraints will be rejected.
+      
+      - Code should never alter Asset Properties. Asset Properties are static and never change.
+      - The only code that should alter a Sprite's Intention is TransitionMechanics. 
+      - The only code that should alter a Sprite's Goal is CognitionMechanics. 
 
       **EXPLICIT WARNING**
 
@@ -39,11 +49,10 @@ task:
           repo: ontology
           group: chinchalinchin
           board: 
-            phase: '09'
-            action: implement
+            phase: '09-02'
+            action: refactor
           docs:
             exclude: 
-              - index.md
               - 02-sprites.md
               - 03-compositions.md
               - 04-intentions.md
@@ -54,9 +63,8 @@ task:
         views:
           # ------------------------------
           # ----------------- GITHUB VIEWS
-          directory: true
           board: true
           docs: true
           # ------------------------------
           # ------------------ SOURCE CODE
-          ontology/workflows/effects: true
+          ontology/workflows/fluids: true

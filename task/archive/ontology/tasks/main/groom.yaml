@@ -19,17 +19,23 @@ task:
       - (*Optional*) Suggest updates to the [Documentation](#view-ontology-documentation) to solidify the architecture and design of the application. Use the [Documentation Template](#template-documentation) to propose changes.
       - (*Optional*) Be on the lookout for bugs. Use the [Bug Report Template](#template-bug-report) to raise any issues you find.
 
+      **Application Constraints**
+
+      Changes that violate these constraints will be rejected.
+      
+      - Code should never alter Asset Properties. Asset Properties are static and never change.
+      - The only code that should alter a Sprite's Intention is TransitionMechanics. 
+      - The only code that should alter a Sprite's Goal is CognitionMechanics. 
+
       **Other Notes**
 
       - Keep in mind, this is a 2D game engine that is cropping pre-rendered assets on the fly, not rendering fully-textured ray-traced 3D graphics from scratch. 
       - Do not suggest C-level optimizations at this stage of the application.
       - Do not worry about Python GIL locks yet, unless concerns are severe.
       - Do not raise issues for tasks already added in the backlog if you have nothing add. There is no reason to reiterate what has already been groomed.
-      - All enums are `class Test(str, Enum)`. Do not raise issues related to enum str comparisons. 
-      - Let the data model validators do their job. Everything in the `/src/data/**` must passes through strict Pydantic TydeAdaptor validation before it is loaded into the game. Do not worry about excessively checking the existence of attributes on objects to prevent RuntimeErrors. The models are there for a reason. 
+      - Let the data model validators do their job. All data must pass through strict Pydantic TydeAdaptor validation before it is loaded into the game. Do not worry about excessively checking the existence of attributes on objects to prevent RuntimeErrors. The models are there for a reason.
       - If a solution requires duck-typing, it is a probably a bad solution.
-      - The only code that should alter a Sprite's Intention is TransitionMechanics. Changes that violate this constraint will be rejected.
-      - The only code that should alter a Sprite's Goal is CognitionMechanics. Changes that violate this constraint will be rejected.
+
     # -------------------------------------------
     shell: []
 # ------------------------------------------------
@@ -40,11 +46,10 @@ task:
           repo: ontology
           group: chinchalinchin
           board: 
-            phase: '09'
-            action: implement
+            phase: '09-02'
+            action: refactor
           docs:
             exclude: 
-              - index.md
               - 02-sprites.md
               - 03-compositions.md
               - 04-intentions.md
@@ -55,9 +60,8 @@ task:
         views:
           # ------------------------------
           # ----------------- GITHUB VIEWS
-          directory: true
           board: true
           docs: true
           # ------------------------------
           # ------------------ SOURCE CODE
-          ontology/workflows/effects: true
+          ontology/workflows/fluids: true

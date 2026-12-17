@@ -39,8 +39,8 @@ task:
           repo: ontology
           group: chinchalinchin
           board: 
-            phase: '09'
-            action: implement
+            phase: '09-01'
+            action: refactor
           docs:
             exclude: 
               - index.md
@@ -59,4 +59,4 @@ task:
           docs: true
           # ------------------------------
           # ------------------ SOURCE CODE
-          ontology/workflows/effects: true
+          ontology/workflows/fluids: true

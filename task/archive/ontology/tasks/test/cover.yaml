@@ -34,10 +34,6 @@ task:
           group: chinchalinchin
         views:
           # ------------------------------
-          # ----------------- GITHUB VIEWS
-          ontology/app/services/generators/game: true
-          # ------------------------------
           # ------------------ SOURCE CODE
           ontology/tests/unit: true
           ontology/tests/unit/app: true
-          ontology/tests/unit/libs: true
