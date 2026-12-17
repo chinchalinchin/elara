@@ -9,7 +9,7 @@ task:
     title: "Ontology: Document"
     # -------------------------------------------
     content: |
-      The documentation and codebase have grown out of sync during the current phase implementation. Identify all areas where drift has occurred. Determine if the documentation is lagging behind the implementation, or visa versa. If the former, suggest updates to the documentation to bring it up to date. If the latter and there are no future phases on the docket to address these discrepancies, suggest tasks or phases for [Task Board](#view-ontology-task-board).
+      The documentation and codebase have grown out of sync during the current phase implementation. Identify all areas where drift has occurred. Determine if the documentation is lagging behind the implementation, or visa versa. If the former, suggest updates to the documentation to bring it up to date. If the latter and there are no future phases on the docket to address these discrepancies, suggest tasks or phases for [Task Board](#view-task-board).
 
       **Guidelines**
 

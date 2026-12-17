@@ -9,7 +9,7 @@ task:
     title: "Ontology: Patch"
     # -------------------------------------------
     content: |
-      Analyze the bug reported on the [Task Board](#view-ontology-task-board). Determine the root cause and propose a solution.
+      Analyze the bug reported on the [Task Board](#view-task-board). Determine the root cause and propose a solution.
 
       If a solution has already been proposed, analyze the efficacy of said solution and determine if its implementation will result in the removal of the reported bug.
 
