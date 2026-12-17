@@ -6,6 +6,7 @@ sphinx_design
 sphinx-sitemap
 sphinx-autobuild
 sphinxcontrib-mermaid
+myst-parser
 
 # Pedagogy Dependencies
 matplotlib-venn

@@ -33,6 +33,7 @@ extensions = [
     'sphinx_design',
     'sphinx_sitemap',
     'sphinxcontrib.mermaid',
+    'myst_parser',
     # Custom Directives Extensions
     'panels',
     'toc',
@@ -56,6 +57,11 @@ plot_html_show_source_link = True
 rst_prolog = """
 .. include:: /.static/rst/links.rst
 """
+
+source_suffix = {
+    '.rst': 'restructuredtext',
+    '.md': 'markdown',
+}
 
 # -- HTML Configuration -------------------------------------------------
 
@@ -156,6 +162,15 @@ plot_html_show_source_link = True
 
 mermaid_d3_zoom = True
 mermaid_fullscreen = True
+
+# -- Myst configuration ---------------------------------------------------------------
+
+myst_enable_extensions = [
+    'colon_fence',
+    'dollarmath',
+    'amsmath',
+]
+myst_fence_as_directive = ['mermaid']
 
 # -- Sphinx Application configuration -----------------------------------------------------
 
