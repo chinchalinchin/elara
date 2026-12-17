@@ -12,7 +12,6 @@
    .content/fabula/index
    .content/opera/index
    .content/pedagogy/index
-   .content/peregrinatio/index
    .content/theurgia/index
    
 .. rss::
