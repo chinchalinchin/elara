@@ -1,0 +1,179 @@
+# ----------------------------------------------------
+context: true
+# ----------------------------------------------------
+# ----------------------------------------------------
+# ----------------------------------------------- TASK
+# ----------------------------------------------------
+# ----------------------------------------------------
+task:
+# ----------------------------------------------------
+  template: iterate/cover.md.j2
+# ----------------------------------------------------
+  parameters:
+    description: |
+     TODO
+    title: TODO
+# ----------------------------------------------------
+# ----------------------------------------------------
+# ---------------------------------------------- TOOLS
+# ----------------------------------------------------
+# ----------------------------------------------------
+tools:
+# ----------------------------------------------------
+  views:
+    # --------------------------------------------
+    # ------------------------ TOOL VIEWS: MANAGER
+    # --------------------------------------------
+    manager:
+      board: true
+      bugs: false
+      docs: true
+      templates: true
+    # --------------------------------------------
+    # ------------------------ TOOL VIEWS: METRICS
+    # --------------------------------------------
+    metrics:
+      pstats: false
+    # --------------------------------------------
+    # ------------------------ TOOL VIEWS: METRICS
+    # --------------------------------------------
+    package:
+      cloud: false
+      pipeline: false
+    # --------------------------------------------
+    # ------------------------ TOOL VIEWS: SOURCE
+    # --------------------------------------------
+    source:
+      data: true
+      filter: true
+    # --------------------------------------------
+    # ------------------------ TOOL VIEWS: SHELL
+    # --------------------------------------------
+    shell:
+      directory: true
+      commands: false
+    # --------------------------------------------
+    # ------------------------ TOOL VIEWS: TESTS
+    # --------------------------------------------
+    tests:  
+      configuration: true
+      pipeline: true
+      session: false
+# ----------------------------------------------------
+  parameters:
+    # --------------------------------------------
+    # ------------------- TOOL PARAMETERS: MANAGER
+    # --------------------------------------------
+    manager:
+      board:
+        phase: '11-03'
+        action: refactor
+      bugs: []
+      docs:
+        include:
+          - 00-overview
+          - 01-assets
+          - 05-mechanics
+          - 09-world
+          - 12-architecture
+      templates:
+        # - template-docs
+        # - template-backlog
+        - template-bug
+        # - template-design
+        # - template-merge
+        # - template-review
+        # - template-spec
+    metrics:
+      pstats: 
+        run: |
+          python -m cProfile -o $ROOT/docs/static/pstats/latest.pstats src/main.py start world-01
+        dot: |
+          gprof2dot -f pstats --node-thres=1.0 --edge-thres=0.5 $ROOT/docs/static/pstats/latest.pstats
+    # --------------------------------------------
+    # -------------------- TOOL PARAMETERS: SOURCE
+    # --------------------------------------------
+    source:
+      filter:
+        default: AND
+        queries:
+          - title: 'Application - Core'
+            scan:
+              domain: [ system ]
+              app: [ core, component ]
+          - title: 'Application - Abstract: Asset'
+            scan:
+              domain: [ abstract ]
+              app: [ asset ]
+          - title: 'Application - Abstract: Mechanics'
+            scan: 
+              domain: [ abstract ]
+              app: [ mechanic ]
+          - title: 'Asset - Cursor: Frame'
+            scan: 
+              domain: [ concrete ]
+              app: [ asset ]
+              asset: [ frame ]
+              category: [ cursors ]
+          - title: 'Asset - Cursor: Hitbox'
+            scan:
+              domain: [ concrete ]
+              app: [ asset ]
+              asset: [ hitbox ]
+              category: [ cursors ]
+          - title: 'Mechanics - Spatial'
+            scan:
+              domain: [ concrete ]
+              app: [ mechanic, base ]
+              workflows: [ collisions ]
+          - title: 'Mechanics - Projectiles'
+            scan:
+              domain: [ concrete ]
+              app: [ mechanic ]
+              workflows: [ projectiles ]            
+          - title: 'Relations - Projectiles'
+            scan:
+              domain: [ logic ]
+              app: [ relation ]
+              workflows: [ projectiles ] 
+          - title: 'Semantics - Predicates'
+            scan:
+              domain: [ logic ]
+              app: [ module, semantics ]
+          - title: 'Library - Physics: Collisions'
+            scan:
+              domain: [ system ]
+              app: [ library ]
+              workflows: [ collisions ]
+          # --------------------------------
+          - title: 'Tests - Fixtures'
+            scan:
+              domain: [ test ]
+              test: [ fixtures ]
+          - title: 'Tests - Projectiles'
+            scan:
+              domain: [ test ]
+              physics: [ projectiles ]
+      data:
+        properties: [ cursors ]
+        state: [ ]
+        # properties: [ effects/fluids, tiles, geography ]
+        # state: [ world-testbed/fluids, world-testbed/tiles ]
+        configurations: [ assets/materials ]
+        templates: [ ]
+    # --------------------------------------------
+    # --------------------- TOOL PARAMETERS: SHELL
+    # --------------------------------------------
+    shell:
+      directory: |
+        tree -L 3 --gitignore -I "build|*.so|*.png|__pycache__|__init__.py"
+      commands: 
+        - python /Users/gmoore/Home/projects/ontology/src/main.py start
+    # --------------------------------------------
+    # --------------------- TOOL PARAMETERS: TESTS
+    # --------------------------------------------
+    tests:
+      pipeline:
+        command: pytest -m
+        marker: 'physics_fields'
+        # scope: '**/test_{actuator,cartographer}.py'

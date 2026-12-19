@@ -1,0 +1,50 @@
+task:
+# ------------------------------------------------
+  context: true
+# ------------------------------------------------
+  system: null
+# ------------------------------------------------
+  ticket: 
+    # -------------------------------------------
+    title: "Ontology: Root Cause Analysis"
+    # -------------------------------------------
+    content: |
+      **Overview**
+
+      Assist in debugging the incident and create an RCA. Suggest ways of approaching the problem. Provide concrete debugging steps. If information is not present, implement ways of scraping and dumping the data. The goal is to perform an exhaustive forensic autopsy of the application and its environment to isolate the cause of the behavior. Do not alter code unless it is to inject debugging output.
+
+      **Guidelines**
+
+      - All reasoning must be *deductive*, not *inductive*. 
+      - Do not make inferences. Do not assume values. 
+      - Empirical evidence is paramount. Any theory without data will be rejected without further review. 
+      - Do not waste cycles trying to trace code stacks. Add logs and move on. 
+    # -------------------------------------------
+    shell: []
+# ------------------------------------------------
+  tools:
+    # -------------------------------------------
+    github: 
+      - parameters:
+          repo: ontology
+          group: chinchalinchin
+          board: 
+            phase: '08'
+            action: implement
+          docs:
+            exclude: 
+              - index.md
+              - 03-compositions.md
+              - 06-widgets.md
+              - 07-sounds.md
+              - 08-plots.md
+              - 09-emergence.md
+        views:
+          # ------------------------------
+          # ----------------- GITHUB VIEWS
+          directory: true
+          board: true
+          docs: true
+          # ------------------------------
+          # ------------------ SOURCE CODE
+          ontology/workflows/intentions: true

@@ -1,0 +1,41 @@
+task:
+# ------------------------------------------------
+  system: 
+    guidelines: 
+      coding: true
+      latex: false
+      pronouns: false
+      notation: false
+      interaction: false
+    functions:
+      linguistic: false
+    procedures:
+      poetics: false
+# ------------------------------------------------
+  ticket: 
+    # -------------------------------------------
+    title: "Scrilla: <title>"
+    # -------------------------------------------
+    content: |
+      <task>
+    # -------------------------------------------
+    shell: [ ]
+      # - LOG_LEVEL=debug scrilla risk-profile ALLY GD
+      # - LOG_LEVEL=verbose scrilla optimize-portfolio ALLY SONY AMZN
+# ------------------------------------------------
+  tools:
+    # -------------------------------------------
+    github: 
+      - parameters:
+          repo: scrilla
+          group: chinchalinchin
+        views:
+          directory: true
+          docs: true
+          scrilla/build: true
+          scrilla/main: true
+          scrilla/analysis: true
+          scrilla/objects: true
+          scrilla/models: true
+          scrilla/util: true
+          scrilla/static: true

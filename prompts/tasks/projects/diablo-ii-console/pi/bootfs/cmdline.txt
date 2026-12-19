@@ -1,0 +1,1 @@
+video=HDMI-A-1:1024x600@60D quiet loglevel=3 logo.nologo vt.global_cursor_default=0

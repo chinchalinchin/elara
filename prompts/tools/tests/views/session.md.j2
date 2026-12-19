@@ -1,0 +1,15 @@
+### View: Session
+
+The Session View provides a snapshot of the last [Application](#application) execution.
+
+#### Session: Application Logs
+
+```bash
+{{ logs(properties.paths.root + properties.paths.logs) }}
+```
+
+#### Session: State Dump
+
+```markdown
+{{ dumps(properties.paths.root + properties.paths.dumps) }}
+```

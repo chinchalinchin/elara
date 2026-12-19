@@ -1,0 +1,6 @@
+# Required for Box64 + Wine on Raspberry Pi 5 (4KB page size)
+kernel=kernel8.img
+
+# Suppress rainbow/splash screen and allow full 1.6A USB power budget
+disable_splash=1
+usb_max_current_enable=1

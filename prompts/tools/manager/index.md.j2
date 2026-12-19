@@ -1,0 +1,24 @@
+{% if tools.views.manager is defined and tools.views.manager.values() | select | list | length > 0 %}
+# Tool: Manager
+
+The **Manager Tool** provides **Views** into project planning, architectural designs and other high-level **Documentation**.
+
+## Manager: Views
+
+{% if tools.views.manager.board %}
+{% include 'tools/manager/views/board.md.j2' %}
+{% endif %}
+
+{% if tools.views.manager.docs %}
+{% include 'tools/manager/views/docs.md.j2' %}
+{% endif %}
+
+{% if tools.views.manager.bugs %}
+{% include 'tools/manager/views/bugs.md.j2' %}
+{% endif %}
+
+{% if tools.views.manager.templates %}
+{% include 'tools/manager/views/templates/index.md.j2' %}
+{% endif %}
+
+{% endif %}

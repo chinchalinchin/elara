@@ -1,0 +1,38 @@
+task:
+# ------------------------------------------------
+  context: true
+  system: 
+    guidelines: 
+      coding: true
+      latex: false
+      pronouns: false
+      notation: false
+      interaction: false
+    functions:
+      linguistic: false
+    procedures:
+      poetics: false
+# ------------------------------------------------
+  ticket: 
+    # -------------------------------------------
+    title: "Elara: <title>"
+    # -------------------------------------------
+    content: |
+      <text>
+    # -------------------------------------------
+    shell: []
+      # - cat /Users/gmoore/Home/projects/elara/build/html/index.html
+# ------------------------------------------------
+  tools:
+    # -------------------------------------------
+    github: 
+      - parameters:
+          repo: elara
+          group: chinchalinchin
+        views:
+          directory: true
+          elara/build: true
+          elara/linguistics: false
+          elara/extensions: true
+          elara/styles: true
+          elara/templates: true

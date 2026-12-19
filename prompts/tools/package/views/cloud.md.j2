@@ -1,0 +1,275 @@
+{% set cloud = [
+    'locals.tf',
+    'main.tf',
+    'modules.tf',
+    'outputs.tf',
+    'resources.tf',
+    'variables.tf',
+    'user-data/mcp-bootstrap.sh'
+] %}
+{% set ddb_module = [
+    'data.tf',
+    'locals.tf',
+    'modules.tf',
+    'outputs.tf',
+    'resources.tf',
+    'variables.tf'
+] %}
+{% set ec2_module = [
+    'data.tf',
+    'outputs.tf',
+    'locals.tf',
+    'modules.tf',
+    'resources.tf',
+    'variables.tf',
+    'terraform.tf',
+    'user-data/user-data.sh'
+]%}
+{% set ecr_module = [
+    'data.tf',
+    'locals.tf',
+    'modules.tf',
+    'outputs.tf',
+    'resources.tf',
+    'terraform.tf',
+    'variables.tf'
+] %}
+{% set plat_module = [
+    'data.tf',
+    'outputs.tf',
+    'locals.tf',
+    'variables.tf',
+    'terraform.tf',
+    'metadata/clients.json',
+    'metadata/environments.json',
+    'metadata/regions.json',
+    'metadata/subnets.json'
+]%}
+{% set kms_module = [
+    'data.tf',
+    'outputs.tf',
+    'locals.tf',
+    'modules.tf',
+    'resources.tf',
+    'variables.tf',
+    'terraform.tf'
+]%}
+{% set sg_module = [
+    'outputs.tf',
+    'locals.tf',
+    'modules.tf',
+    'resources.tf',
+    'variables.tf',
+    'terraform.tf'
+]%}
+{% set sm_module = [
+    'data.tf',
+    'outputs.tf',
+    'locals.tf',
+    'modules.tf',
+    'resources.tf',
+    'variables.tf',
+    'terraform.tf'
+]%}
+{% set s3_module = [
+    'data.tf',
+    'locals.tf',
+    'modules.tf',
+    'outputs.tf',
+    'resources_buckets.tf',
+    'resources_logs.tf',
+    'resources_support.tf',
+    'terraform.tf',
+    'variables.tf'
+] %}
+{% set iam_module = [
+    'data.tf',
+    'locals_policies.tf',
+    'locals_roles.tf',
+    'locals.tf',
+    'modules.tf',
+    'outputs.tf',
+    'resources_policies.tf',
+    'resources_roles.tf',
+    'terraform.tf',
+    'variables.tf',
+    'policies/platform/logging.tftpl',
+    'policies/platform/tagging.tftpl',
+    'policies/sts/assume-role.tftpl'
+]%}
+{% set lb_module = [
+    'data.tf',
+    'locals.tf',
+    'modules.tf',
+    'outputs.tf',
+    'resources.tf',
+    'terraform.tf',
+    'variables.tf'
+] %}
+{% set api_module = [
+    'data.tf',
+    'locals.tf',
+    'modules.tf',
+    'outputs.tf',
+    'resources.tf',
+    'terraform.tf',
+    'variables.tf'
+] %}
+{% set lambda_module = [
+    'data.tf',
+    'locals.tf',
+    'modules.tf',
+    'outputs.tf',
+    'resources.tf',
+    'terraform.tf',
+    'variables.tf'
+] %}
+### Views: Deployment
+
+The **Deployment View** displays the currently deployed Cloud resources.
+
+#### Deployment: State
+
+{% for c in cloud  %}
+
+**ontology/cloud/{{ c }}**
+
+```{{ typehint(c) }}
+{{ file(properties.paths.root + 'cloud/' + c)}}
+```
+
+{% endfor %}
+
+#### Deployment: Modules
+
+##### Module: platform
+
+{% for plat in plat_module %}
+
+**terraform/platform/{{ plat }}**
+
+```{{ typehint(plat)}}
+{{ file(properties.paths.terraform + '/platform/' + plat) }}
+```
+
+{% endfor %}
+
+##### Module: compute/ec2
+
+{% for ec2 in ec2_module %}
+
+**terraform/compute-ec2/{{ ec2 }}**
+
+```{{ typehint(ec2) }}
+{{ file(properties.paths.terraform + '/compute-ec2/' + ec2) }}
+```
+
+{% endfor %}
+
+##### Module: compute/lambda
+
+{% for lambda in lambda_module %}
+
+**terraform/compute-lambda/{{ lambda }}**
+
+```{{ typehint(lambda) }}
+{{ file(properties.paths.terraform + '/compute-lambda/' + lambda) }}
+```
+
+{% endfor %}
+
+##### Module: network/api
+
+{% for api in api_module %}
+
+**terraform/network-api/{{ api }}**
+
+```{{ typehint(api) }}
+{{ file(properties.paths.terraform + '/network-api/' + api) }}
+```
+
+{% endfor %}
+
+##### Module: security/kms
+
+{% for kms in kms_module %}
+
+**terraform/security-kms/{{ kms }}**
+
+```{{ typehint(kms) }}
+{{ file(properties.paths.terraform + '/security-kms/' + kms) }}
+```
+
+{% endfor %}
+
+##### Module: security/sg
+
+{% for sg in sg_module %}
+
+**terraform/security-sg/{{ sg }}**
+
+```{{ typehint(sg) }}
+{{ file(properties.paths.terraform + '/security-sg/' + sg) }}
+```
+
+{% endfor %}
+
+##### Module: security/sm
+
+{% for sm in sm_module %}
+
+**terraform/security-sm/{{ sm }}**
+
+```{{ typehint(sm) }}
+{{ file(properties.paths.terraform + '/security-sm/' + sm) }}
+```
+
+{% endfor %}
+
+##### Module: security/iam
+
+{% for iam in iam_module %}
+
+**terraform/security-iam/{{ iam }}**
+
+```{{ typehint(iam) }}
+{{ file(properties.paths.terraform + '/security-iam/' + iam) }}
+```
+
+{% endfor %}
+
+##### Module: storage/ecr
+
+{% for ecr in ecr_module %}
+
+**terraform/storage-ecr/{{ ecr }}**
+
+```{{ typehint(ecr) }}
+{{ file(properties.paths.terraform + '/storage-ecr/' + ecr) }}
+```
+
+{% endfor %}
+
+##### Module: storage/s3
+
+{% for s3 in s3_module %}
+
+**terraform/storage-s3/{{ s3 }}**
+
+```{{ typehint(s3) }}
+{{ file(properties.paths.terraform + '/storage-s3/' + s3) }}
+```
+
+{% endfor %}
+
+##### Module: storage/ddb
+
+{% for ddb in ddb_module %}
+
+**terraform/storage-ddb/{{ ddb }}**
+
+```{{ typehint(ddb) }}
+{{ file(properties.paths.terraform + '/storage-ddb/' + ddb) }}
+```
+
+{% endfor %}

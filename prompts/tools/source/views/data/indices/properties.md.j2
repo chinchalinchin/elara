@@ -1,0 +1,17 @@
+
+{# ------------------------------------------------------------- #}
+{% for property in tools.parameters.source.data.properties %}
+#### Properties: {{ property }}
+
+* Location: `src/assets/{{ property }}`
+
+{% for prop in yamls('src/assets/' ~ property, recursive=True) | sort %}
+
+**{{ prop }}**
+
+```yaml
+{{ file(properties.paths.root ~ 'src/assets/' ~ property ~ '/' ~ prop) }}
+```
+
+{% endfor %}
+{% endfor %}

@@ -1,0 +1,35 @@
+task:
+# ------------------------------------------------
+  system: 
+    guidelines: 
+      coding: true
+      latex: false
+      pronouns: false
+      notation: false
+      interaction: false
+    functions:
+      linguistic: false
+    procedures:
+      poetics: false
+# ------------------------------------------------
+  ticket: 
+    # -------------------------------------------
+    title: "Elara: Linguistic Scripts"
+    # -------------------------------------------
+    content: |
+      <task>
+    # -------------------------------------------
+    shell: 
+      -  /Users/gmoore/Home/projects/elara/source/.scripts/py/linguistics/syllabify.py immortalized
+      - /Users/gmoore/Home/projects/elara/source/.scripts/py/linguistics/syllabify.py concrete
+# ------------------------------------------------
+  tools:
+    # -------------------------------------------
+    github: 
+      - parameters:
+          repo: elara
+          group: chinchalinchin
+        views:
+          directory: true
+          elara/build: true
+          elara/linguistics: true

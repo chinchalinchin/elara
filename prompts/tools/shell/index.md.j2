@@ -1,0 +1,15 @@
+{% if tools.views.shell is defined and tools.views.shell.values() | select | list | length > 0 %}
+# Tool: Shell
+
+The **Shell Tool** provides **Views** into the local execution environment of the **User**.
+
+## Shell: Views
+
+{% if tools.views.shell.directory %}
+{% include 'tools/shell/views/directory.md.j2' %}
+{% endif %}
+{% if tools.views.shell.commands %}
+{% include 'tools/shell/views/commands.md.j2' %}
+{% endif %}
+
+{% endif %}

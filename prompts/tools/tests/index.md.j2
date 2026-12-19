@@ -1,0 +1,20 @@
+{% if tools.views.tests is defined and tools.views.tests.values() | select | list | length > 0 %}
+# Tool: Tests
+
+The **Tests Tool** provides **Views** into the [Application](#application) testing bed. 
+
+## Tests: Views
+
+{% if tools.views.tests.configuration %}
+{% include 'tools/tests/views/configuration.md.j2' %}
+{% endif %}
+
+{% if tools.views.tests.pipeline %}
+{% include 'tools/tests/views/pipeline.md.j2' %}
+{% endif %}
+
+{% if tools.views.tests.session %}
+{% include 'tools/tests/views/session.md.j2' %}
+{% endif %}
+
+{% endif %}
