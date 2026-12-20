@@ -1,4 +1,4 @@
-
+{% if tools is defined and tools.views is defined %}
 {% include 'tools/manager/index.md.j2' %}
 
 {% include 'tools/package/index.md.j2' %}
@@ -10,3 +10,4 @@
 {% include 'tools/tests/index.md.j2' %}
 
 {% include 'tools/shell/index.md.j2' %}
+{% endif %}

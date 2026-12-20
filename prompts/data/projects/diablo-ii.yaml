@@ -8,25 +8,4 @@ task:
   parameters:
     title: Debug
     description: |
-     Device is setup and bootstrapped. However, when powering on, the device screen initializes, boots up, displays loading data and then goes to a black screen. Device is open for SSH connections.
-# ----------------------------------------------------
-tools:
-# ----------------------------------------------------
-  views:
-    shell:
-      directory: false
-      commands: true
-# ----------------------------------------------------
-  parameters:
-    # --------------------------------------------
-    # --------------------- TOOL PARAMETERS: SHELL
-    # --------------------------------------------
-    shell:
-      directory: |
-        tree -L 3 --gitignore -I "build|*.so|*.png|__pycache__|__init__.py"
-      commands: 
-        - ssh jasilynn@zappy.local lsblk
-        - ssh jasilynn@zappy.local df -h .
-        - ssh jasilynn@zappy.local ls -al
-        - ssh jasilynn@zappy.local cat .bashrc
-    # --------------------------------------------
+     Upon powering on, the screen turns on, displays the loading screens and then boots onto a black screen. As a consequence, I am unable to run the install script from the device.

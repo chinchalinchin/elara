@@ -4,10 +4,10 @@
 {% set bootfs = path + '/pi/bootfs' %}
 {% set root = path + '/pi/root' %}
 {% set static = path + '/static' %}
-
+{% set ssh  = 'ssh jasilynn@zappy.local ' %}
 # Task: Diablo II Console
 
-* Project Root: {{ project }}
+* Git Root: `elara/{{ project }}`
 
 ## Task: Priority - {{ task.parameters.title }}
 
@@ -19,9 +19,8 @@ A portable console that exclusively plays Diablo II.
 
 **Description**
 
-* Junction box sits on its 6.7' x 4.3 base so that its 8.7' dimension is normal to the surface on which it is sitting.
-* Inset will be cut from top of junction box for the Touchscreen Monitor stand. The stand will then be epoxied and sealed into the area. Monitor will be angled parallel to the 8.7' dimension. Junction box door will open normal to the plane of the screen surface.
-* Junction box cover will have a custom decal of the Diablo II cover applied to it by a local print shop.
+* Junction box sits on horizontally so that its 8.7' dimension is parallel to the surface on which it is sitting, with the hinges of the box facing up.
+* Touch screen is mounted to the front of the junction box and swings up when the box is opened. Slack in the wire accomodates the full range of motion without applying undue pressure on the physical connections.
 
 **Constraints**
 
@@ -33,13 +32,17 @@ A portable console that exclusively plays Diablo II.
 * Do not modify the specification. 
 * Do not add parts. 
 * Do not modify the wiring diagram.
-* Do not make inferences. The User is uninterested in hearing your opinion or guesses. If your assertions cannot be backed up with evidence, do not bother making them. If you lack evidence, propose diagnostics for gathering it.
-* Do not suggest modifications unless you have conclusively determined that modification to be the solution. No changes will be applied until you have sufficiently demonstrated your case. The User will reject all changes that are not backed by evidence.
+* Do not make inferences. If your assertions cannot be backed up with evidence, do not make them. If you lack evidence, propose diagnostics for gathering it.
+* Do not suggest modifications unless you have conclusively determined that modification to be the solution. 
 
 **Nice-to-Haves**
 
 * If Diablo II crashes, it should automatically attempt to restart. If it fails again, it should exponentially back off.
 * Device should auto-patch itself.
+
+**Guidelines**
+
+* Use the `main.py` script as a view into the environment. Any diagnostics that need scraped should be added by added to this script.
 
 ## Task: Parts
 
@@ -56,20 +59,6 @@ A portable console that exclusively plays Diablo II.
 * [x] Gardner Bender 10A Toggle Switch Silver 1 pk (Model GSW-18, SPST, 125/250V AC, 1/2" mounting hole, 6" 18 AWG wire leads)
 * [x] Jandorf 15A 125V Black Outlet 1 pk (Model 61014/61016 snap-in appliance receptacle)
 
-## Task: Diagnostics
-
-**/home/jasilynn/diagnose-i.sh**
-
-```bash
-{{ file(root + '/home/diagnose-v1.sh') }}
-```
-
-**/home/jasilynn/diagnose-ii.sh**
-
-```bash
-{{ file(root + '/home/diagnose-v2.sh') }}
-```
-
 ## Task: Diagrams
 
 ### Diagram: Wiring
@@ -84,16 +73,11 @@ A portable console that exclusively plays Diablo II.
 
 ### [x] Setup: Device
 
-**Step 1: Flash**
-
-* **Raspberry Pi OS Lite (64-bit)**
 * [Raspberry Pi Imager](https://raspberrypi.com/software).
-
-**Step 2: Configure**
 
 **bootfs/config.txt**
 
-- Note: Under `[all]`.
+* Note: Under `[all]`.
 
 ```ini
 {{ file(bootfs + '/config.txt')}}
@@ -101,16 +85,10 @@ A portable console that exclusively plays Diablo II.
 
 **bootfs/cmdline.txt**
 
-- Note: Prepend
+* Note: Prepend
 
 ```text
 {{ file(bootfs + '/cmdline.txt') }}
-```
-
-**Step 3: Boot & Verification**
-
-```bash
-{{ file(logs + '/boot.log') }}
 ```
 
 ### [x] Setup: Libraries
@@ -123,13 +101,7 @@ A portable console that exclusively plays Diablo II.
 {{ file(root + '/home/bootstrap.sh') }}
 ```
 
-**logs**
-
-```bash
-{{ file(logs + '/bootstrap.log') }}
-```
-
-### Setup: Diablo II Installation
+### [ ] Setup: Diablo II Installation
 
 **/home/jasilynn/install.sh**
 
@@ -139,15 +111,13 @@ A portable console that exclusively plays Diablo II.
 {{ file(root + '/home/install.sh') }}
 ```
 
-**logs**
+## Task: Source
 
-not yet executed
+* Git: `elara/{{ project  }}/pi/root/`
 
-### Setup: Files
+### Source: /boot/
 
 **/boot/firmware/config.txt** 
-
-*(under `[all]`)*
 
 ```ini
 {{ file(root + '/boot/firmware/config.txt') }}
@@ -155,45 +125,16 @@ not yet executed
 
 **/boot/firmware/cmdline.txt** 
 
-*(prepend to the existing single line, separated by a space)*
-
 ```text
-video=HDMI-A-1:1024x600@60D quiet loglevel=3 logo.nologo vt.global_cursor_default=0
+{{ file(root + '/boot/firmware/cmdline.txt')}}
 ```
+
+### Source: /etc/
 
 **/etc/systemd/system/getty@tty1.service.d/override.conf**
 
 ```ini
 {{ file(root + '/etc/systemd/system/getty@tty1.service.d/override.conf') }}
-```
-
-**/home/jasilynn/.bash_profile**
-
-```bash
-{{ file(root + '/home/.bash_profile') }}
-
-```
-
-**/home/jasilynn/.xinitrc** 
-
-* `chmod +x ~/.xinitrc`
-
-```bash
-{{ file(root + '/home/.xinitrc') }}
-```
-
-**/home/jasilynn/launch.sh** 
-
-* `chmod +x ~/launch.sh`
-
-```bash
-{{ file(root + '/home/launch.sh') }}
-```
-
-**/home/jasilynn/.wine-d2/drive_c/Diablo II/ddraw.ini**
-
-```ini
-{{ file(root + '/home/.wine-d2/drive_c/Diablo II/ddraw.ini') }}
 ```
 
 **/etc/keyd/default.conf** 
@@ -202,16 +143,6 @@ video=HDMI-A-1:1024x600@60D quiet loglevel=3 logo.nologo vt.global_cursor_defaul
 
 ```ini
 {{file(root + '/etc/keyd/default.conf')}}
-```
-
-### Setup: Auto-Patching
-
-**/home/jasilynn/update.sh**
-
-* `chmod +x /home/jasilynn/update.sh`
-
-```bash
-{{ file(root + '/home/update.sh') }}
 ```
 
 **/etc/systemd/system/d2-patch.service**
@@ -226,4 +157,64 @@ video=HDMI-A-1:1024x600@60D quiet loglevel=3 logo.nologo vt.global_cursor_defaul
 
 ```ini
 {{ file(root + '/etc/systemd/system/d2-patch.timer') }}
+```
+
+### Source: /home/
+
+**/home/jasilynn/.xinitrc** 
+
+* `chmod +x ~/.xinitrc`
+
+```bash
+{{ file(root + '/home/.xinitrc') }}
+```
+
+**/home/jasilynn/.bash_profile**
+
+```bash
+{{ file(root + '/home/.bash_profile') }}
+```
+
+**/home/jasilynn/.bashrc**
+
+```bash
+{{ file(root + '/home/.bashrc') }}
+```
+
+**/home/jasilynn/.wine-d2/drive_c/Diablo II/ddraw.ini**
+
+```ini
+{{ file(root + '/home/.wine-d2/drive_c/Diablo II/ddraw.ini') }}
+```
+
+**/home/jasilynn/launch.sh** 
+
+* `chmod +x ~/launch.sh`
+
+```bash
+{{ file(root + '/home/launch.sh') }}
+```
+
+**/home/jasilynn/update.sh**
+
+* `chmod +x ~/update.sh`
+
+```bash
+{{ file(root + '/home/update.sh') }}
+```
+
+**/home/jasilynn/main.py**
+
+```bash
+{{ file(root + '/home/main.py') }}
+```
+
+## Task: Device 
+
+### Device: Console
+
+```bash
+root@zappy:/home/jasilynn# python main.py
+
+{{ command(ssh + 'python main.py') }}
 ```

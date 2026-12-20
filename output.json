@@ -1,0 +1,1782 @@
+{
+  "system": {
+    "uname": {
+      "system": "Linux",
+      "node": "zappy",
+      "release": "6.18.65+rpt-rpi-v8",
+      "version": "#1 SMP PREEMPT Debian 1:6.18.65-1+rpt1 (2026-11-27)",
+      "machine": "aarch64",
+      "processor": ""
+    },
+    "os_release": {
+      "NAME": "Debian GNU/Linux",
+      "ID": "debian",
+      "PRETTY_NAME": "Debian GNU/Linux 13 (trixie)",
+      "VERSION_ID": "13",
+      "VERSION": "13 (trixie)",
+      "VERSION_CODENAME": "trixie",
+      "DEBIAN_VERSION_FULL": "13.8",
+      "HOME_URL": "https://www.debian.org/",
+      "SUPPORT_URL": "https://www.debian.org/support",
+      "BUG_REPORT_URL": "https://bugs.debian.org/"
+    },
+    "python_version": "3.13.5",
+    "current_euid": 1000,
+    "target_user": {
+      "username": "jasilynn",
+      "exists": true,
+      "uid": 1000,
+      "gid": 1000,
+      "home": "/home/jasilynn",
+      "shell": "/bin/bash",
+      "groups": [
+        "adm",
+        "audio",
+        "cdrom",
+        "dialout",
+        "games",
+        "gpio",
+        "i2c",
+        "input",
+        "jasilynn",
+        "lpadmin",
+        "netdev",
+        "plugdev",
+        "render",
+        "spi",
+        "sudo",
+        "users",
+        "video"
+      ]
+    },
+    "proc_cmdline": "reboot=w coherent_pool=1M 8250.nr_uarts=1 pci=pcie_bus_safe cgroup_disable=memory numa_policy=interleave nvme.max_host_mem_size_mb=32  numa=fake=4 system_heap.max_order=0 iommu_dma_numa_policy=interleave smsc95xx.macaddr=98:FE:54:4E:DA:81 vc_mem.mem_base=0x3fc00000 vc_mem.mem_size=0x40000000  video=HDMI-A-1:1024x600@60D quiet loglevel=3 logo.nologo vt.global_cursor_default=0 console=ttyAMA10,115200 console=tty1 root=PARTUUID=6ec651c8-02 rootfstype=ext4 fsck.repair=yes rootwait quiet splash plymouth.ignore-serial-consoles ds=nocloud;i=rpi-imager-1797621892112 cfg80211.ieee80211_regdom=US",
+    "uptime": "1444.64 5744.16",
+    "default_target": "multi-user.target",
+    "system_state": "running",
+    "disk_root": {
+      "total_bytes": 503336484864,
+      "used_bytes": 9197789184,
+      "free_bytes": 473620418560
+    }
+  },
+  "display": {
+    "active_vt": "tty1",
+    "drm_connectors": [
+      {
+        "name": "card1-HDMI-A-1",
+        "status": "connected",
+        "enabled": "enabled",
+        "dpms": "Off",
+        "modes": [
+          "1024x768",
+          "1024x600",
+          "800x600",
+          "800x600",
+          "848x480",
+          "640x480"
+        ],
+        "edid_bytes": 0
+      },
+      {
+        "name": "card1-HDMI-A-2",
+        "status": "connected",
+        "enabled": "enabled",
+        "dpms": "Off",
+        "modes": [
+          "1024x600",
+          "1920x1080",
+          "1920x1080",
+          "1920x1080",
+          "1920x1080i",
+          "1920x1080i",
+          "1280x1024",
+          "1280x960",
+          "1152x864",
+          "1280x720",
+          "1280x720",
+          "1280x720",
+          "1024x768",
+          "1440x480",
+          "1440x480",
+          "1024x640",
+          "800x600",
+          "720x480",
+          "720x480",
+          "720x480",
+          "720x480",
+          "720x480i",
+          "720x480i",
+          "640x480",
+          "640x480"
+        ],
+        "edid_bytes": 256
+      },
+      {
+        "name": "card1-Writeback-1",
+        "status": "unknown",
+        "enabled": "disabled",
+        "dpms": "On",
+        "modes": [],
+        "edid_bytes": 0
+      },
+      {
+        "name": "card1-Writeback-2",
+        "status": "unknown",
+        "enabled": "disabled",
+        "dpms": "On",
+        "modes": [],
+        "edid_bytes": 0
+      }
+    ],
+    "framebuffers": [
+      {
+        "name": "fb0",
+        "driver": "vc4drmfb",
+        "virtual_size": "1024,600",
+        "modes": [
+          "U:1024x600p-0"
+        ],
+        "blank": "4"
+      },
+      {
+        "name": "fbcon",
+        "driver": null,
+        "virtual_size": null,
+        "modes": [],
+        "blank": null
+      }
+    ],
+    "x11_sockets": [
+      "X0"
+    ]
+  },
+  "systemd": {
+    "failed_units": {
+      "command": [
+        "systemctl",
+        "list-units",
+        "--failed",
+        "--output=json",
+        "--no-pager"
+      ],
+      "returncode": 0,
+      "data": [],
+      "stderr": "",
+      "error": null
+    },
+    "watched_units": {
+      "getty@tty1.service": {
+        "MainPID": "986",
+        "Result": "success",
+        "NRestarts": "0",
+        "ExecMainCode": "0",
+        "ExecMainStatus": "0",
+        "Id": "getty@tty1.service",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running",
+        "FragmentPath": "/usr/lib/systemd/system/getty@.service",
+        "DropInPaths": "/etc/systemd/system/getty@tty1.service.d/autologin.conf /etc/systemd/system/getty@tty1.service.d/override.conf",
+        "UnitFileState": "enabled"
+      },
+      "display-manager.service": {
+        "MainPID": "0",
+        "Result": "success",
+        "NRestarts": "0",
+        "ExecMainCode": "0",
+        "ExecMainStatus": "0",
+        "Id": "display-manager.service",
+        "LoadState": "not-found",
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "FragmentPath": "",
+        "DropInPaths": "",
+        "UnitFileState": ""
+      },
+      "lightdm.service": {
+        "MainPID": "0",
+        "Result": "success",
+        "NRestarts": "0",
+        "ExecMainCode": "0",
+        "ExecMainStatus": "0",
+        "Id": "lightdm.service",
+        "LoadState": "loaded",
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "FragmentPath": "/usr/lib/systemd/system/lightdm.service",
+        "DropInPaths": "",
+        "UnitFileState": "disabled"
+      },
+      "plymouth-start.service": {
+        "MainPID": "0",
+        "Result": "success",
+        "NRestarts": "0",
+        "ExecMainCode": "0",
+        "ExecMainStatus": "0",
+        "Id": "plymouth-start.service",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "exited",
+        "FragmentPath": "/usr/lib/systemd/system/plymouth-start.service",
+        "DropInPaths": "",
+        "UnitFileState": "static"
+      },
+      "plymouth-quit.service": {
+        "MainPID": "0",
+        "Result": "success",
+        "NRestarts": "0",
+        "ExecMainCode": "1",
+        "ExecMainStatus": "0",
+        "Id": "plymouth-quit.service",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "exited",
+        "FragmentPath": "/usr/lib/systemd/system/plymouth-quit.service",
+        "DropInPaths": "",
+        "UnitFileState": "static"
+      },
+      "plymouth-quit-wait.service": {
+        "MainPID": "0",
+        "Result": "success",
+        "NRestarts": "0",
+        "ExecMainCode": "1",
+        "ExecMainStatus": "0",
+        "Id": "plymouth-quit-wait.service",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "exited",
+        "FragmentPath": "/usr/lib/systemd/system/plymouth-quit-wait.service",
+        "DropInPaths": "",
+        "UnitFileState": "static"
+      },
+      "keyd.service": {
+        "MainPID": "726",
+        "Result": "success",
+        "NRestarts": "0",
+        "ExecMainCode": "0",
+        "ExecMainStatus": "0",
+        "Id": "keyd.service",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running",
+        "FragmentPath": "/usr/local/lib/systemd/system/keyd.service",
+        "DropInPaths": "",
+        "UnitFileState": "enabled"
+      },
+      "d2-patch.timer": {
+        "Result": "success",
+        "Id": "d2-patch.timer",
+        "LoadState": "loaded",
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "FragmentPath": "/etc/systemd/system/d2-patch.timer",
+        "DropInPaths": "",
+        "UnitFileState": "disabled"
+      },
+      "d2-patch.service": {
+        "MainPID": "0",
+        "Result": "success",
+        "NRestarts": "0",
+        "ExecMainCode": "0",
+        "ExecMainStatus": "0",
+        "Id": "d2-patch.service",
+        "LoadState": "loaded",
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "FragmentPath": "/etc/systemd/system/d2-patch.service",
+        "DropInPaths": "",
+        "UnitFileState": "static"
+      },
+      "systemd-binfmt.service": {
+        "MainPID": "0",
+        "Result": "success",
+        "NRestarts": "0",
+        "ExecMainCode": "1",
+        "ExecMainStatus": "0",
+        "Id": "systemd-binfmt.service",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "exited",
+        "FragmentPath": "/usr/lib/systemd/system/systemd-binfmt.service",
+        "DropInPaths": "",
+        "UnitFileState": "static"
+      }
+    },
+    "sessions": {
+      "command": [
+        "loginctl",
+        "list-sessions",
+        "--output=json",
+        "--no-pager"
+      ],
+      "returncode": 0,
+      "data": null,
+      "stderr": "",
+      "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+    }
+  },
+  "processes": {
+    "total_process_count": 156,
+    "matched": [
+      {
+        "pid": 726,
+        "uid": 0,
+        "user": "root",
+        "comm": "keyd",
+        "argv": [
+          "/usr/local/bin/keyd"
+        ]
+      },
+      {
+        "pid": 731,
+        "uid": 0,
+        "user": "root",
+        "comm": "systemd-logind",
+        "argv": [
+          "/usr/lib/systemd/systemd-logind"
+        ]
+      },
+      {
+        "pid": 980,
+        "uid": 0,
+        "user": "root",
+        "comm": "sshd",
+        "argv": [
+          "sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups"
+        ]
+      },
+      {
+        "pid": 986,
+        "uid": 0,
+        "user": "root",
+        "comm": "login",
+        "argv": [
+          "login -- jasilynn"
+        ]
+      },
+      {
+        "pid": 987,
+        "uid": 0,
+        "user": "root",
+        "comm": "agetty",
+        "argv": [
+          "/sbin/agetty",
+          "-o",
+          "-- \\u",
+          "--noreset",
+          "--noclear",
+          "--keep-baud",
+          "115200,57600,38400,9600",
+          "-",
+          "vt220"
+        ]
+      },
+      {
+        "pid": 1037,
+        "uid": 1000,
+        "user": "jasilynn",
+        "comm": "pipewire",
+        "argv": [
+          "/usr/bin/pipewire"
+        ]
+      },
+      {
+        "pid": 1038,
+        "uid": 1000,
+        "user": "jasilynn",
+        "comm": "startx",
+        "argv": [
+          "/bin/sh",
+          "/usr/bin/startx",
+          "--",
+          "-nocursor"
+        ]
+      },
+      {
+        "pid": 1039,
+        "uid": 1000,
+        "user": "jasilynn",
+        "comm": "pipewire",
+        "argv": [
+          "/usr/bin/pipewire",
+          "-c",
+          "filter-chain.conf"
+        ]
+      },
+      {
+        "pid": 1040,
+        "uid": 1000,
+        "user": "jasilynn",
+        "comm": "wireplumber",
+        "argv": [
+          "/usr/bin/wireplumber"
+        ]
+      },
+      {
+        "pid": 1041,
+        "uid": 1000,
+        "user": "jasilynn",
+        "comm": "pipewire-pulse",
+        "argv": [
+          "/usr/bin/pipewire-pulse"
+        ]
+      },
+      {
+        "pid": 1079,
+        "uid": 1000,
+        "user": "jasilynn",
+        "comm": "xinit",
+        "argv": [
+          "xinit",
+          "/home/jasilynn/.xinitrc",
+          "--",
+          "/usr/bin/X",
+          ":0",
+          "-nocursor",
+          "vt1",
+          "-keeptty",
+          "-auth",
+          "/tmp/serverauth.pDVqAt6d3C"
+        ]
+      },
+      {
+        "pid": 1080,
+        "uid": 1000,
+        "user": "jasilynn",
+        "comm": "Xorg",
+        "argv": [
+          "/usr/lib/xorg/Xorg",
+          ":0",
+          "-nocursor",
+          "vt1",
+          "-keeptty",
+          "-auth",
+          "/tmp/serverauth.pDVqAt6d3C"
+        ]
+      },
+      {
+        "pid": 1386,
+        "uid": 0,
+        "user": "root",
+        "comm": "sshd-session",
+        "argv": [
+          "sshd-session: jasilynn [priv]"
+        ]
+      },
+      {
+        "pid": 1395,
+        "uid": 1000,
+        "user": "jasilynn",
+        "comm": "sshd-session",
+        "argv": [
+          "sshd-session: jasilynn@notty"
+        ]
+      }
+    ]
+  },
+  "files": {
+    "configs": [
+      {
+        "path": "/boot/firmware/config.txt",
+        "exists": true,
+        "is_symlink": false,
+        "symlink_target": null,
+        "target_exists": true,
+        "is_dir": false,
+        "owner": "root",
+        "group": "root",
+        "mode": "0o755",
+        "size_bytes": 1333,
+        "mtime_epoch": 1797621958.0,
+        "sha256": "e46977e917ec78061967298cf30388fa2a76ee13120a274f43449b06ebd3577a",
+        "has_crlf": false,
+        "content_lines": [
+          "# For more options and information see",
+          "# http://rptl.io/configtxt",
+          "# Some settings may impact device functionality. See link above for details",
+          "",
+          "# Uncomment some or all of these to enable the optional hardware interfaces",
+          "#dtparam=i2c_arm=on",
+          "#dtparam=i2s=on",
+          "#dtparam=spi=on",
+          "",
+          "# Enable audio (loads snd_bcm2835)",
+          "dtparam=audio=on",
+          "",
+          "# Additional overlays and parameters are documented",
+          "# /boot/firmware/overlays/README",
+          "",
+          "# Automatically load overlays for detected cameras",
+          "camera_auto_detect=1",
+          "",
+          "# Automatically load overlays for detected DSI displays",
+          "display_auto_detect=1",
+          "",
+          "# Automatically load initramfs files, if found",
+          "auto_initramfs=1",
+          "",
+          "# Enable DRM VC4 V3D driver",
+          "dtoverlay=vc4-kms-v3d",
+          "max_framebuffers=2",
+          "",
+          "# Don't have the firmware create an initial video= setting in cmdline.txt.",
+          "# Use the kernel's default instead.",
+          "disable_fw_kms_setup=1",
+          "",
+          "# Run in 64-bit mode",
+          "arm_64bit=1",
+          "",
+          "# Disable compensation for displays with overscan",
+          "disable_overscan=1",
+          "",
+          "# Run as fast as firmware / board allows",
+          "arm_boost=1",
+          "",
+          "[cm4]",
+          "# Enable host mode on the 2711 built-in XHCI USB controller.",
+          "# This line should be removed if the legacy DWC2 controller is required",
+          "# (e.g. for USB device mode) or if USB support is not required.",
+          "otg_mode=1",
+          "",
+          "[cm5]",
+          "dtoverlay=dwc2,dr_mode=host",
+          "",
+          "[pi5]",
+          "dtoverlay=nospi10",
+          "",
+          "[all]",
+          "kernel=kernel8.img",
+          "disable_splash=1",
+          "usb_max_current_enable=1"
+        ]
+      },
+      {
+        "path": "/boot/firmware/cmdline.txt",
+        "exists": true,
+        "is_symlink": false,
+        "symlink_target": null,
+        "target_exists": true,
+        "is_dir": false,
+        "owner": "root",
+        "group": "root",
+        "mode": "0o755",
+        "size_bytes": 299,
+        "mtime_epoch": 1797567568.0,
+        "sha256": "16007bb6ff2fb26fbf8aafa654607f0190bfb5732e82e5324dedcf1b624c6f83",
+        "has_crlf": false,
+        "content_lines": [
+          "video=HDMI-A-1:1024x600@60D quiet loglevel=3 logo.nologo vt.global_cursor_default=0 console=serial0,115200 console=tty1 root=PARTUUID=6ec651c8-02 rootfstype=ext4 fsck.repair=yes rootwait quiet splash plymouth.ignore-serial-consoles ds=nocloud;i=rpi-imager-1797621892112 cfg80211.ieee80211_regdom=US"
+        ]
+      },
+      {
+        "path": "/etc/systemd/system/getty@tty1.service.d/override.conf",
+        "exists": true,
+        "is_symlink": false,
+        "symlink_target": null,
+        "target_exists": true,
+        "is_dir": false,
+        "owner": "root",
+        "group": "root",
+        "mode": "0o644",
+        "size_bytes": 85,
+        "mtime_epoch": 1797730675.4611413,
+        "sha256": "f97d6669c6a4438a2c3fbfae8fe8ad93d25bbb7ab200f82ad56c93fa32078f13",
+        "has_crlf": false,
+        "content_lines": [
+          "[Service]",
+          "ExecStart=",
+          "ExecStart=-/sbin/agetty --autologin jasilynn --noclear %I $TERM"
+        ]
+      },
+      {
+        "path": "/etc/keyd/default.conf",
+        "exists": true,
+        "is_symlink": false,
+        "symlink_target": null,
+        "target_exists": true,
+        "is_dir": false,
+        "owner": "root",
+        "group": "root",
+        "mode": "0o644",
+        "size_bytes": 413,
+        "mtime_epoch": 1797729510.4761221,
+        "sha256": "80777375ef123b7b67d9fe1b45c144632cf34ae226a67dbbf6aba7c3e8785a90",
+        "has_crlf": false,
+        "content_lines": [
+          "[ids]",
+          "*",
+          "",
+          "[main]",
+          "# Skill hotkeys (QWER / ASDF -> F1-F8)",
+          "q = f1",
+          "w = f2",
+          "e = f3",
+          "r = f4",
+          "a = f5",
+          "s = f6",
+          "d = f7",
+          "f = f8",
+          "",
+          "# Core actions",
+          "space = leftalt",
+          "capslock = tab",
+          "z = i",
+          "x = c",
+          "v = t",
+          "",
+          "# Hold or toggle normal typing mode (RightAlt + T)",
+          "rightalt = layer(meta_toggle)",
+          "",
+          "[meta_toggle]",
+          "t = toggle(typing)",
+          "",
+          "[typing]",
+          "# Standard QWERTY for character names; press RightAlt+T to return to D2 controls",
+          "rightalt = layer(meta_toggle)"
+        ]
+      },
+      {
+        "path": "/etc/systemd/system/d2-patch.service",
+        "exists": true,
+        "is_symlink": false,
+        "symlink_target": null,
+        "target_exists": true,
+        "is_dir": false,
+        "owner": "root",
+        "group": "root",
+        "mode": "0o644",
+        "size_bytes": 189,
+        "mtime_epoch": 1797732852.4152665,
+        "sha256": "0f4f53dc268752aaf1a6f02326371448e8ea033204f2da655092c2ab2c1c1829",
+        "has_crlf": false,
+        "content_lines": [
+          "[Unit]",
+          "Description=Diablo II Console cnc-ddraw Auto-Updater",
+          "After=network-online.target",
+          "Wants=network-online.target",
+          "",
+          "[Service]",
+          "Type=oneshot",
+          "User=jasilynn",
+          "ExecStart=/home/jasilynn/update.sh"
+        ]
+      },
+      {
+        "path": "/etc/systemd/system/d2-patch.timer",
+        "exists": true,
+        "is_symlink": false,
+        "symlink_target": null,
+        "target_exists": true,
+        "is_dir": false,
+        "owner": "root",
+        "group": "root",
+        "mode": "0o644",
+        "size_bytes": 153,
+        "mtime_epoch": 1797729582.1379788,
+        "sha256": "f55e816db93bc46205b742576cb575cf13f4e6e10ef560ad8f2754689c56626b",
+        "has_crlf": false,
+        "content_lines": [
+          "[Unit]",
+          "Description=Weekly check for cnc-ddraw updates",
+          "",
+          "[Timer]",
+          "OnCalendar=weekly",
+          "Persistent=true",
+          "RandomizedDelaySec=1h",
+          "",
+          "[Install]",
+          "WantedBy=timers.target"
+        ]
+      },
+      {
+        "path": "/etc/sudoers.d/jasilynn-poweroff",
+        "exists": true,
+        "is_symlink": false,
+        "symlink_target": null,
+        "target_exists": true,
+        "is_dir": false,
+        "owner": "root",
+        "group": "root",
+        "mode": "0o440",
+        "size_bytes": 73,
+        "mtime_epoch": 1797730865.8873112,
+        "read_error": "PermissionError: [Errno 13] Permission denied: '/etc/sudoers.d/jasilynn-poweroff'"
+      },
+      {
+        "path": "/home/jasilynn/.bash_profile",
+        "exists": true,
+        "is_symlink": false,
+        "symlink_target": null,
+        "target_exists": true,
+        "is_dir": false,
+        "owner": "jasilynn",
+        "group": "jasilynn",
+        "mode": "0o644",
+        "size_bytes": 121,
+        "mtime_epoch": 1797730713.6841247,
+        "sha256": "6eaac3ca72be14a6b6ccf32c5ca8a267b7b150fa1bef5e0286d3111ec4d8e973",
+        "has_crlf": false,
+        "content_lines": [
+          "if [ -z \"${DISPLAY:-}\" ] && [ \"$(tty)\" = \"/dev/tty1\" ]; then",
+          "  exec startx -- -nocursor >/home/jasilynn/xorg.log 2>&1",
+          "fi"
+        ]
+      },
+      {
+        "path": "/home/jasilynn/.xinitrc",
+        "exists": true,
+        "is_symlink": false,
+        "symlink_target": null,
+        "target_exists": true,
+        "is_dir": false,
+        "owner": "jasilynn",
+        "group": "jasilynn",
+        "mode": "0o755",
+        "size_bytes": 32,
+        "mtime_epoch": 1797733166.9029875,
+        "sha256": "4556ae4ffc2116831b1d66115b942cff0a44c973407387a05b0465ac0a066d05",
+        "has_crlf": false,
+        "content_lines": [
+          "#!/bin/bash",
+          "exec sleep infinity"
+        ]
+      },
+      {
+        "path": "/home/jasilynn/launch.sh",
+        "exists": true,
+        "is_symlink": false,
+        "symlink_target": null,
+        "target_exists": true,
+        "is_dir": false,
+        "owner": "jasilynn",
+        "group": "jasilynn",
+        "mode": "0o755",
+        "size_bytes": 1395,
+        "mtime_epoch": 1797727561.7333539,
+        "sha256": "437f5edfc4b948fc4fe5cc73bbd07e9d7f1fe7c8b28781a0d490ccf432a75f44",
+        "has_crlf": false,
+        "content_lines": [
+          "#!/bin/bash",
+          "export PATH=\"$HOME/wine/bin:$PATH\"",
+          "export WINEPREFIX=\"$HOME/.wine-d2\"",
+          "export WINEDLLOVERRIDES=\"ddraw=n,b\"",
+          "export BOX64_DYNAREC_BIGBLOCK=1",
+          "export BOX64_DYNAREC_STRONGMEM=1",
+          "export BOX64_LOG=0",
+          "",
+          "D2_DIR=\"$WINEPREFIX/drive_c/Diablo II\"",
+          "CRASH_LOG=\"$HOME/d2-crash.log\"",
+          "BACKOFF=2",
+          "MAX_BACKOFF=64",
+          "MIN_STABLE_SECS=60",
+          "MAX_CONSECUTIVE_CRASHES=6",
+          "CRASH_COUNT=0",
+          "",
+          "cd \"$D2_DIR\" || exit 1",
+          "",
+          "while true; do",
+          "  START_TS=$(date +%s)",
+          "  box64 wine \"Diablo II.exe\" -nofixaspect",
+          "  EXIT_CODE=$?",
+          "  ELAPSED=$(( $(date +%s) - START_TS ))",
+          "",
+          "  if [ \"$EXIT_CODE\" -eq 0 ]; then",
+          "    echo \"$(date -Is) Diablo II exited cleanly after ${ELAPSED}s.\" >> \"$CRASH_LOG\"",
+          "    exit 0",
+          "  fi",
+          "",
+          "  if [ \"$ELAPSED\" -ge \"$MIN_STABLE_SECS\" ]; then",
+          "    BACKOFF=2",
+          "    CRASH_COUNT=0",
+          "  fi",
+          "",
+          "  CRASH_COUNT=$(( CRASH_COUNT + 1 ))",
+          "  echo \"$(date -Is) Crash #${CRASH_COUNT} (exit ${EXIT_CODE} after ${ELAPSED}s).\" >> \"$CRASH_LOG\"",
+          "",
+          "  if [ \"$CRASH_COUNT\" -ge \"$MAX_CONSECUTIVE_CRASHES\" ]; then",
+          "    echo \"$(date -Is) Reached ${MAX_CONSECUTIVE_CRASHES} consecutive crashes; aborting restart loop.\" >> \"$CRASH_LOG\"",
+          "    exit \"$EXIT_CODE\"",
+          "  fi",
+          "",
+          "  # Terminate any orphaned Wine processes before relaunching",
+          "  box64 wineserver -k 2>/dev/null || true",
+          "  echo \"$(date -Is) Backing off ${BACKOFF}s before restart...\" >> \"$CRASH_LOG\"",
+          "  sleep \"$BACKOFF\"",
+          "",
+          "  BACKOFF=$(( BACKOFF * 2 ))",
+          "  if [ \"$BACKOFF\" -gt \"$MAX_BACKOFF\" ]; then",
+          "    BACKOFF=\"$MAX_BACKOFF\"",
+          "  fi",
+          "done"
+        ]
+      },
+      {
+        "path": "/home/jasilynn/.wine-d2/drive_c/Diablo II/ddraw.ini",
+        "exists": true,
+        "is_symlink": false,
+        "symlink_target": null,
+        "target_exists": true,
+        "is_dir": false,
+        "owner": "root",
+        "group": "root",
+        "mode": "0o644",
+        "size_bytes": 315,
+        "mtime_epoch": 1797801940.6010513,
+        "sha256": "91c49cf555448e0ae47d2ccdade00b4bc3356e5140e632e3625cb935aa1a8a67",
+        "has_crlf": false,
+        "content_lines": [
+          "[ddraw]",
+          "width=1024",
+          "height=600",
+          "fullscreen=true",
+          "windowed=false",
+          "; maintas=true preserves crisp 4:3 (800x600 pillarboxed); set false to stretch full 1024x600",
+          "maintas=true",
+          "boxing=false",
+          "renderer=opengl",
+          "vsync=true",
+          "maxfps=60",
+          "adjmouse=true",
+          "devmode=false",
+          "singlecpu=true",
+          "shader=Shaders\\interpolation\\catmull-rom-bilinear.glsl"
+        ]
+      }
+    ],
+    "scripts_and_binaries": [
+      {
+        "path": "/home/jasilynn/.bashrc",
+        "exists": true,
+        "is_symlink": false,
+        "symlink_target": null,
+        "target_exists": true,
+        "is_dir": false,
+        "owner": "jasilynn",
+        "group": "jasilynn",
+        "mode": "0o644",
+        "size_bytes": 3558,
+        "mtime_epoch": 1797731126.5796776,
+        "sha256": "bf494f117ef7c341edff64fe1d3a176b799c7f25b4738bebe4ce902a441bbbd9",
+        "has_crlf": false
+      },
+      {
+        "path": "/home/jasilynn/bootstrap.sh",
+        "exists": true,
+        "is_symlink": false,
+        "symlink_target": null,
+        "target_exists": true,
+        "is_dir": false,
+        "owner": "jasilynn",
+        "group": "jasilynn",
+        "mode": "0o755",
+        "size_bytes": 2271,
+        "mtime_epoch": 1797715817.3060956,
+        "sha256": "e97dfa6e4d7955df3d33b2028e703f1fdc42e7e51ebe3924418e5e54f38194ef",
+        "has_crlf": false
+      },
+      {
+        "path": "/home/jasilynn/install.sh",
+        "exists": true,
+        "is_symlink": false,
+        "symlink_target": null,
+        "target_exists": true,
+        "is_dir": false,
+        "owner": "root",
+        "group": "root",
+        "mode": "0o755",
+        "size_bytes": 2727,
+        "mtime_epoch": 1797732885.8951182,
+        "sha256": "c673ba01799953aa15f364bec4d961a63efa41c5e3904bc7fac40fa0c11d6c79",
+        "has_crlf": false
+      },
+      {
+        "path": "/home/jasilynn/update.sh",
+        "exists": true,
+        "is_symlink": false,
+        "symlink_target": null,
+        "target_exists": true,
+        "is_dir": false,
+        "owner": "jasilynn",
+        "group": "jasilynn",
+        "mode": "0o755",
+        "size_bytes": 892,
+        "mtime_epoch": 1797728794.87206,
+        "sha256": "6a236b34ca3aedfb5a322134b38e80ce28461252df27ca68f488c88073806464",
+        "has_crlf": false
+      },
+      {
+        "path": "/home/jasilynn/.wine-d2/drive_c/Diablo II/Diablo II.exe",
+        "exists": false
+      }
+    ],
+    "directories": [
+      {
+        "path": "/home/jasilynn",
+        "exists": true,
+        "is_symlink": false,
+        "symlink_target": null,
+        "target_exists": true,
+        "is_dir": true,
+        "owner": "jasilynn",
+        "group": "jasilynn",
+        "mode": "0o700",
+        "size_bytes": 4096,
+        "mtime_epoch": 1797802482.0691922,
+        "entries": [
+          ".Xauthority",
+          ".bash_history",
+          ".bash_logout",
+          ".bash_profile",
+          ".bashrc",
+          ".cache",
+          ".config",
+          ".local",
+          ".profile",
+          ".ssh",
+          ".sudo_as_admin_successful",
+          ".wine-d2",
+          ".xinitrc",
+          ".xinitrc.bak",
+          ".xsession-errors",
+          ".xsession-errors.old",
+          "Desktop",
+          "bootstrap.sh",
+          "install.sh",
+          "launch.sh",
+          "main.py",
+          "update.sh",
+          "wine",
+          "xorg.log"
+        ]
+      },
+      {
+        "path": "/home/jasilynn/.wine-d2",
+        "exists": true,
+        "is_symlink": false,
+        "symlink_target": null,
+        "target_exists": true,
+        "is_dir": true,
+        "owner": "jasilynn",
+        "group": "jasilynn",
+        "mode": "0o775",
+        "size_bytes": 4096,
+        "mtime_epoch": 1797735748.9326427,
+        "entries": [
+          ".update-timestamp",
+          "dosdevices",
+          "drive_c",
+          "system.reg",
+          "user.reg",
+          "userdef.reg"
+        ]
+      },
+      {
+        "path": "/home/jasilynn/.wine-d2/drive_c/Diablo II",
+        "exists": true,
+        "is_symlink": false,
+        "symlink_target": null,
+        "target_exists": true,
+        "is_dir": true,
+        "owner": "root",
+        "group": "root",
+        "mode": "0o755",
+        "size_bytes": 4096,
+        "mtime_epoch": 1797801940.6010513,
+        "entries": [
+          "ddraw.ini"
+        ]
+      }
+    ]
+  },
+  "logs": {
+    "files": [
+      {
+        "path": "/home/jasilynn/xorg.log",
+        "exists": true,
+        "lines": [
+          "",
+          "",
+          "X.Org X Server 1.21.1.16",
+          "X Protocol Version 11, Revision 0",
+          "Current Operating System: Linux zappy 6.18.65+rpt-rpi-v8 #1 SMP PREEMPT Debian 1:6.18.65-1+rpt1 (2026-11-27) aarch64",
+          "Kernel command line: reboot=w coherent_pool=1M 8250.nr_uarts=1 pci=pcie_bus_safe cgroup_disable=memory numa_policy=interleave nvme.max_host_mem_size_mb=32  numa=fake=4 system_heap.max_order=0 iommu_dma_numa_policy=interleave smsc95xx.macaddr=98:FE:54:4E:DA:81 vc_mem.mem_base=0x3fc00000 vc_mem.mem_size=0x40000000  video=HDMI-A-1:1024x600@60D quiet loglevel=3 logo.nologo vt.global_cursor_default=0 console=ttyAMA10,115200 console=tty1 root=PARTUUID=6ec651c8-02 rootfstype=ext4 fsck.repair=yes rootwait quiet splash plymouth.ignore-serial-consoles ds=nocloud;i=rpi-imager-1797621892112 cfg80211.ieee80211_regdom=US",
+          "xorg-server 2:21.1.16-1.3+rpt1+deb13u4 (https://www.debian.org/support) ",
+          "Current version of pixman: 0.46.4",
+          "\tBefore reporting problems, check http://wiki.x.org",
+          "\tto make sure that you have the latest version.",
+          "Markers: (--) probed, (**) from config file, (==) default setting,",
+          "\t(++) from command line, (!!) notice, (II) informational,",
+          "\t(WW) warning, (EE) error, (NI) not implemented, (??) unknown.",
+          "(==) Log file: \"/home/jasilynn/.local/share/xorg/Xorg.0.log\", Time: Sat Dec 19 22:46:02 2026",
+          "(==) Using config directory: \"/etc/X11/xorg.conf.d\"",
+          "(==) Using system config directory \"/usr/share/X11/xorg.conf.d\""
+        ],
+        "error": null
+      },
+      {
+        "path": "/home/jasilynn/d2-crash.log",
+        "exists": false,
+        "lines": [],
+        "error": null
+      },
+      {
+        "path": "/var/log/Xorg.0.log",
+        "exists": false,
+        "lines": [],
+        "error": null
+      },
+      {
+        "path": "/home/jasilynn/.local/share/xorg/Xorg.0.log",
+        "exists": true,
+        "lines": [
+          "[    24.020] (II) event3  - vc4-hdmi-1: device is a keyboard",
+          "[    24.020] (II) event3  - vc4-hdmi-1: device removed",
+          "[    24.020] (II) libinput: vc4-hdmi-1: Step value 0 was provided, libinput Fallback acceleration function is used.",
+          "[    24.020] (II) libinput: vc4-hdmi-1: Step value 0 was provided, libinput Fallback acceleration function is used.",
+          "[    24.020] (II) libinput: vc4-hdmi-1: Step value 0 was provided, libinput Fallback acceleration function is used.",
+          "[    24.020] (II) libinput: vc4-hdmi-1: needs a virtual subdevice",
+          "[    24.021] (**) Option \"config_info\" \"udev:/sys/devices/platform/soc@107c000000/107c706400.hdmi/rc/rc1/input3/event3\"",
+          "[    24.021] (II) XINPUT: Adding extended input device \"vc4-hdmi-1\" (type: MOUSE, id 9)",
+          "[    24.021] (**) Option \"AccelerationScheme\" \"none\"",
+          "[    24.021] (**) vc4-hdmi-1: (accel) selected scheme none/0",
+          "[    24.021] (**) vc4-hdmi-1: (accel) acceleration factor: 2.000",
+          "[    24.021] (**) vc4-hdmi-1: (accel) acceleration threshold: 4",
+          "[    24.021] (II) event3  - vc4-hdmi-1: is tagged by udev as: Keyboard Pointingstick",
+          "[    24.021] (II) event3  - vc4-hdmi-1: device is a pointer",
+          "[    24.021] (II) event3  - vc4-hdmi-1: device is a keyboard",
+          "[    24.022] (II) config/udev: Adding input device vc4-hdmi-1 HDMI Jack (/dev/input/event4)",
+          "[    24.022] (II) No input driver specified, ignoring this device.",
+          "[    24.022] (II) This device may have been added with another device file.",
+          "[    24.022] (II) config/udev: Adding input device keyd virtual keyboard (/dev/input/event6)",
+          "[    24.022] (**) keyd virtual keyboard: Applying InputClass \"libinput keyboard catchall\"",
+          "[    24.022] (II) Using input driver 'libinput' for 'keyd virtual keyboard'",
+          "[    24.023] (II) systemd-logind: got fd for /dev/input/event6 13:70 fd 32 paused 0",
+          "[    24.023] (**) keyd virtual keyboard: always reports core events",
+          "[    24.023] (**) Option \"Device\" \"/dev/input/event6\"",
+          "[    24.023] (II) event6  - keyd virtual keyboard: is tagged by udev as: Keyboard",
+          "[    24.023] (II) event6  - keyd virtual keyboard: device is a keyboard",
+          "[    24.023] (II) event6  - keyd virtual keyboard: device removed",
+          "[    24.023] (**) Option \"config_info\" \"udev:/sys/devices/virtual/input/input16/event6\"",
+          "[    24.023] (II) XINPUT: Adding extended input device \"keyd virtual keyboard\" (type: KEYBOARD, id 10)",
+          "[    24.023] (**) Option \"xkb_model\" \"pc105\"",
+          "[    24.023] (**) Option \"xkb_layout\" \"us\"",
+          "[    24.024] (II) event6  - keyd virtual keyboard: is tagged by udev as: Keyboard",
+          "[    24.024] (II) event6  - keyd virtual keyboard: device is a keyboard",
+          "[    24.024] (II) config/udev: Adding input device keyd virtual pointer (/dev/input/event7)",
+          "[    24.024] (**) keyd virtual pointer: Applying InputClass \"libinput pointer catchall\"",
+          "[    24.024] (II) Using input driver 'libinput' for 'keyd virtual pointer'",
+          "[    24.024] (II) systemd-logind: got fd for /dev/input/event7 13:71 fd 33 paused 0",
+          "[    24.024] (**) keyd virtual pointer: always reports core events",
+          "[    24.024] (**) Option \"Device\" \"/dev/input/event7\"",
+          "[    24.025] (II) event7  - keyd virtual pointer: is tagged by udev as: Mouse",
+          "[    24.025] (II) event7  - keyd virtual pointer: device is a pointer",
+          "[    24.025] (II) event7  - keyd virtual pointer: device removed",
+          "[    24.025] (II) libinput: keyd virtual pointer: Step value 0 was provided, libinput Fallback acceleration function is used.",
+          "[    24.025] (II) libinput: keyd virtual pointer: Step value 0 was provided, libinput Fallback acceleration function is used.",
+          "[    24.025] (II) libinput: keyd virtual pointer: Step value 0 was provided, libinput Fallback acceleration function is used.",
+          "[    24.025] (**) Option \"config_info\" \"udev:/sys/devices/virtual/input/input17/event7\"",
+          "[    24.025] (II) XINPUT: Adding extended input device \"keyd virtual pointer\" (type: MOUSE, id 11)",
+          "[    24.025] (**) Option \"AccelerationScheme\" \"none\"",
+          "[    24.025] (**) keyd virtual pointer: (accel) selected scheme none/0",
+          "[    24.025] (**) keyd virtual pointer: (accel) acceleration factor: 2.000",
+          "[    24.025] (**) keyd virtual pointer: (accel) acceleration threshold: 4",
+          "[    24.025] (II) event7  - keyd virtual pointer: is tagged by udev as: Mouse",
+          "[    24.026] (II) event7  - keyd virtual pointer: device is a pointer",
+          "[    24.026] (II) config/udev: Adding input device keyd virtual pointer (/dev/input/js0)",
+          "[    24.026] (II) No input driver specified, ignoring this device.",
+          "[    24.026] (II) This device may have been added with another device file.",
+          "[    24.026] (II) config/udev: Adding input device keyd virtual pointer (/dev/input/mouse1)",
+          "[    24.026] (II) No input driver specified, ignoring this device.",
+          "[    24.026] (II) This device may have been added with another device file.",
+          "[    24.029] (**) Logitech K400 Plus: Applying InputClass \"libinput pointer catchall\"",
+          "[    24.029] (**) Logitech K400 Plus: Applying InputClass \"libinput keyboard catchall\"",
+          "[    24.029] (II) Using input driver 'libinput' for 'Logitech K400 Plus'",
+          "[    24.029] (II) systemd-logind: returning pre-existing fd for /dev/input/event5 13:69",
+          "[    24.029] (**) Logitech K400 Plus: always reports core events",
+          "[    24.029] (**) Option \"Device\" \"/dev/input/event5\"",
+          "[    24.029] (II) libinput: Logitech K400 Plus: is a virtual subdevice",
+          "[    24.029] (II) libinput: Logitech K400 Plus: Step value 0 was provided, libinput Fallback acceleration function is used.",
+          "[    24.029] (II) libinput: Logitech K400 Plus: Step value 0 was provided, libinput Fallback acceleration function is used.",
+          "[    24.029] (II) libinput: Logitech K400 Plus: Step value 0 was provided, libinput Fallback acceleration function is used.",
+          "[    24.029] (**) Option \"config_info\" \"udev:/sys/devices/platform/axi/1000120000.pcie/1f00300000.usb/xhci-hcd.1/usb3/3-2/3-2:1.2/0003:046D:C52B.0003/0003:046D:404D.0004/input/input15/event5\"",
+          "[    24.029] (II) XINPUT: Adding extended input device \"Logitech K400 Plus\" (type: KEYBOARD, id 12)",
+          "[    24.029] (**) Option \"xkb_model\" \"pc105\"",
+          "[    24.029] (**) Option \"xkb_layout\" \"us\"",
+          "[    24.029] (**) vc4-hdmi-0: Applying InputClass \"libinput keyboard catchall\"",
+          "[    24.029] (II) Using input driver 'libinput' for 'vc4-hdmi-0'",
+          "[    24.029] (II) systemd-logind: returning pre-existing fd for /dev/input/event1 13:65",
+          "[    24.029] (**) vc4-hdmi-0: always reports core events",
+          "[    24.029] (**) Option \"Device\" \"/dev/input/event1\"",
+          "[    24.029] (II) libinput: vc4-hdmi-0: is a virtual subdevice",
+          "[    24.029] (II) libinput: vc4-hdmi-0: Step value 0 was provided, libinput Fallback acceleration function is used.",
+          "[    24.029] (II) libinput: vc4-hdmi-0: Step value 0 was provided, libinput Fallback acceleration function is used.",
+          "[    24.029] (II) libinput: vc4-hdmi-0: Step value 0 was provided, libinput Fallback acceleration function is used.",
+          "[    24.029] (**) Option \"config_info\" \"udev:/sys/devices/platform/soc@107c000000/107c701400.hdmi/rc/rc0/input1/event1\"",
+          "[    24.029] (II) XINPUT: Adding extended input device \"vc4-hdmi-0\" (type: KEYBOARD, id 13)",
+          "[    24.029] (**) Option \"xkb_model\" \"pc105\"",
+          "[    24.029] (**) Option \"xkb_layout\" \"us\"",
+          "[    24.029] (**) vc4-hdmi-1: Applying InputClass \"libinput keyboard catchall\"",
+          "[    24.029] (II) Using input driver 'libinput' for 'vc4-hdmi-1'",
+          "[    24.029] (II) systemd-logind: returning pre-existing fd for /dev/input/event3 13:67",
+          "[    24.029] (**) vc4-hdmi-1: always reports core events",
+          "[    24.029] (**) Option \"Device\" \"/dev/input/event3\"",
+          "[    24.029] (II) libinput: vc4-hdmi-1: is a virtual subdevice",
+          "[    24.029] (II) libinput: vc4-hdmi-1: Step value 0 was provided, libinput Fallback acceleration function is used.",
+          "[    24.029] (II) libinput: vc4-hdmi-1: Step value 0 was provided, libinput Fallback acceleration function is used.",
+          "[    24.029] (II) libinput: vc4-hdmi-1: Step value 0 was provided, libinput Fallback acceleration function is used.",
+          "[    24.029] (**) Option \"config_info\" \"udev:/sys/devices/platform/soc@107c000000/107c706400.hdmi/rc/rc1/input3/event3\"",
+          "[    24.029] (II) XINPUT: Adding extended input device \"vc4-hdmi-1\" (type: KEYBOARD, id 14)",
+          "[    24.029] (**) Option \"xkb_model\" \"pc105\"",
+          "[    24.029] (**) Option \"xkb_layout\" \"us\"",
+          "[    24.033] (II) modeset(0): Disabling kernel dirty updates, not required."
+        ],
+        "error": null
+      }
+    ],
+    "journals": {
+      "getty_tty1": {
+        "command": [
+          "journalctl",
+          "-b",
+          "--unit=getty@tty1.service",
+          "--lines=50",
+          "-o",
+          "json",
+          "--no-pager"
+        ],
+        "returncode": 0,
+        "entries": [
+          {
+            "__REALTIME_TIMESTAMP": "1797738355764681",
+            "_SYSTEMD_UNIT": "init.scope",
+            "SYSLOG_IDENTIFIER": "systemd",
+            "PRIORITY": "6",
+            "MESSAGE": "Started getty@tty1.service - Getty on tty1."
+          },
+          {
+            "__REALTIME_TIMESTAMP": "1797738361517031",
+            "_SYSTEMD_UNIT": "getty@tty1.service",
+            "SYSLOG_IDENTIFIER": "login",
+            "PRIORITY": "6",
+            "MESSAGE": "pam_unix(login:session): session opened for user jasilynn(uid=1000) by jasilynn(uid=0)"
+          }
+        ],
+        "stderr": "",
+        "error": null
+      },
+      "display_manager": {
+        "command": [
+          "journalctl",
+          "-b",
+          "--unit=display-manager.service",
+          "--unit=lightdm.service",
+          "--lines=30",
+          "-o",
+          "json",
+          "--no-pager"
+        ],
+        "returncode": 0,
+        "entries": [],
+        "stderr": "",
+        "error": null
+      },
+      "plymouth": {
+        "command": [
+          "journalctl",
+          "-b",
+          "--unit=plymouth-start.service",
+          "--unit=plymouth-quit.service",
+          "--unit=plymouth-quit-wait.service",
+          "--lines=30",
+          "-o",
+          "json",
+          "--no-pager"
+        ],
+        "returncode": 0,
+        "entries": [
+          {
+            "__REALTIME_TIMESTAMP": "1797738352200212",
+            "_SYSTEMD_UNIT": "init.scope",
+            "SYSLOG_IDENTIFIER": "systemd",
+            "PRIORITY": "6",
+            "MESSAGE": "Starting plymouth-start.service - Show Plymouth Boot Screen..."
+          },
+          {
+            "__REALTIME_TIMESTAMP": "1797738352387380",
+            "_SYSTEMD_UNIT": "init.scope",
+            "SYSLOG_IDENTIFIER": "systemd",
+            "PRIORITY": "6",
+            "MESSAGE": "Started plymouth-start.service - Show Plymouth Boot Screen."
+          },
+          {
+            "__REALTIME_TIMESTAMP": "1797738355666463",
+            "_SYSTEMD_UNIT": "init.scope",
+            "SYSLOG_IDENTIFIER": "systemd",
+            "PRIORITY": "6",
+            "MESSAGE": "Starting plymouth-quit-wait.service - Hold until boot process finishes up..."
+          },
+          {
+            "__REALTIME_TIMESTAMP": "1797738355670318",
+            "_SYSTEMD_UNIT": "init.scope",
+            "SYSLOG_IDENTIFIER": "systemd",
+            "PRIORITY": "6",
+            "MESSAGE": "Starting plymouth-quit.service - Terminate Plymouth Boot Screen..."
+          },
+          {
+            "__REALTIME_TIMESTAMP": "1797738355760343",
+            "_SYSTEMD_UNIT": "init.scope",
+            "SYSLOG_IDENTIFIER": "systemd",
+            "PRIORITY": "6",
+            "MESSAGE": "Finished plymouth-quit.service - Terminate Plymouth Boot Screen."
+          },
+          {
+            "__REALTIME_TIMESTAMP": "1797738355763381",
+            "_SYSTEMD_UNIT": "init.scope",
+            "SYSLOG_IDENTIFIER": "systemd",
+            "PRIORITY": "6",
+            "MESSAGE": "Finished plymouth-quit-wait.service - Hold until boot process finishes up."
+          }
+        ],
+        "stderr": "",
+        "error": null
+      },
+      "keyd": {
+        "command": [
+          "journalctl",
+          "-b",
+          "--unit=keyd.service",
+          "--lines=20",
+          "-o",
+          "json",
+          "--no-pager"
+        ],
+        "returncode": 0,
+        "entries": [
+          {
+            "__REALTIME_TIMESTAMP": "1797738354262579",
+            "_SYSTEMD_UNIT": "init.scope",
+            "SYSLOG_IDENTIFIER": "systemd",
+            "PRIORITY": "6",
+            "MESSAGE": "Started keyd.service - key remapping daemon."
+          },
+          {
+            "__REALTIME_TIMESTAMP": "1797738354380640",
+            "_SYSTEMD_UNIT": "keyd.service",
+            "SYSLOG_IDENTIFIER": "keyd",
+            "PRIORITY": "6",
+            "MESSAGE": "CONFIG: parsing /etc/keyd/default.conf"
+          },
+          {
+            "__REALTIME_TIMESTAMP": "1797738354381325",
+            "_SYSTEMD_UNIT": "keyd.service",
+            "SYSLOG_IDENTIFIER": "keyd",
+            "PRIORITY": "6",
+            "MESSAGE": "\tWARNING: /etc/keyd/default.conf:16: You should use layer(alt) instead of assigning to leftalt directly."
+          },
+          {
+            "__REALTIME_TIMESTAMP": "1797738354381767",
+            "_SYSTEMD_UNIT": "keyd.service",
+            "SYSLOG_IDENTIFIER": "keyd",
+            "PRIORITY": "6",
+            "MESSAGE": "Starting keyd v2.6.0 (f564288)"
+          },
+          {
+            "__REALTIME_TIMESTAMP": "1797738354458651",
+            "_SYSTEMD_UNIT": "keyd.service",
+            "SYSLOG_IDENTIFIER": "keyd",
+            "PRIORITY": "6",
+            "MESSAGE": "DEVICE: match    046d:404d:57daff1c  /etc/keyd/default.conf\t(Logitech K400 Plus)"
+          },
+          {
+            "__REALTIME_TIMESTAMP": "1797738354458651",
+            "_SYSTEMD_UNIT": "keyd.service",
+            "SYSLOG_IDENTIFIER": "keyd",
+            "PRIORITY": "6",
+            "MESSAGE": "DEVICE: match    0000:0000:9ff2e2cb  /etc/keyd/default.conf\t(vc4-hdmi-1)"
+          },
+          {
+            "__REALTIME_TIMESTAMP": "1797738354458651",
+            "_SYSTEMD_UNIT": "keyd.service",
+            "SYSLOG_IDENTIFIER": "keyd",
+            "PRIORITY": "6",
+            "MESSAGE": "DEVICE: match    0000:0000:9ff2e2ca  /etc/keyd/default.conf\t(vc4-hdmi-0)"
+          },
+          {
+            "__REALTIME_TIMESTAMP": "1797738354458651",
+            "_SYSTEMD_UNIT": "keyd.service",
+            "SYSLOG_IDENTIFIER": "keyd",
+            "PRIORITY": "6",
+            "MESSAGE": "DEVICE: ignoring 0001:0001:166b7234  (pwr_button)"
+          }
+        ],
+        "stderr": "",
+        "error": null
+      },
+      "kernel_drm": {
+        "command": [
+          "journalctl",
+          "-k",
+          "-b",
+          "-g",
+          "drm|vc4|hdmi|edid|kms|fb0",
+          "--lines=50",
+          "-o",
+          "json",
+          "--no-pager"
+        ],
+        "returncode": 0,
+        "entries": [
+          {
+            "__REALTIME_TIMESTAMP": "1797738363275966",
+            "SYSLOG_IDENTIFIER": "kernel",
+            "PRIORITY": "6",
+            "MESSAGE": "hdmi-audio-codec hdmi-audio-codec.2.auto: HDMI: Unknown ELD version 0"
+          },
+          {
+            "__REALTIME_TIMESTAMP": "1797738363247980",
+            "SYSLOG_IDENTIFIER": "kernel",
+            "PRIORITY": "6",
+            "MESSAGE": "hdmi-audio-codec hdmi-audio-codec.2.auto: HDMI: Unknown ELD version 0"
+          },
+          {
+            "__REALTIME_TIMESTAMP": "1797738351993596",
+            "SYSLOG_IDENTIFIER": "systemd",
+            "PRIORITY": "6",
+            "MESSAGE": "Finished modprobe@drm.service - Load Kernel Module drm."
+          },
+          {
+            "__REALTIME_TIMESTAMP": "1797738351993586",
+            "SYSLOG_IDENTIFIER": "systemd",
+            "PRIORITY": "6",
+            "MESSAGE": "modprobe@drm.service: Deactivated successfully."
+          },
+          {
+            "__REALTIME_TIMESTAMP": "1797738351993358",
+            "SYSLOG_IDENTIFIER": "systemd",
+            "PRIORITY": "6",
+            "MESSAGE": "Starting modprobe@drm.service - Load Kernel Module drm..."
+          },
+          {
+            "__REALTIME_TIMESTAMP": "1797738351990904",
+            "SYSLOG_IDENTIFIER": "kernel",
+            "PRIORITY": "6",
+            "MESSAGE": "hdmi-audio-codec hdmi-audio-codec.2.auto: HDMI: Unknown ELD version 0"
+          },
+          {
+            "__REALTIME_TIMESTAMP": "1797738351990603",
+            "SYSLOG_IDENTIFIER": "kernel",
+            "PRIORITY": "6",
+            "MESSAGE": "hdmi-audio-codec hdmi-audio-codec.2.auto: HDMI: Unknown ELD version 0"
+          },
+          {
+            "__REALTIME_TIMESTAMP": "1797738351990497",
+            "SYSLOG_IDENTIFIER": "kernel",
+            "PRIORITY": "6",
+            "MESSAGE": "vc4-drm gpu: [drm] fb0: vc4drmfb frame buffer device"
+          },
+          {
+            "__REALTIME_TIMESTAMP": "1797738351990382",
+            "SYSLOG_IDENTIFIER": "kernel",
+            "PRIORITY": "6",
+            "MESSAGE": "hdmi-audio-codec hdmi-audio-codec.2.auto: HDMI: Unknown ELD version 0"
+          },
+          {
+            "__REALTIME_TIMESTAMP": "1797738351990275",
+            "SYSLOG_IDENTIFIER": "kernel",
+            "PRIORITY": "6",
+            "MESSAGE": "[drm] Initialized vc4 0.0.0 for gpu on minor 1"
+          },
+          {
+            "__REALTIME_TIMESTAMP": "1797738351989314",
+            "SYSLOG_IDENTIFIER": "kernel",
+            "PRIORITY": "6",
+            "MESSAGE": "vc4-drm gpu: bound 107c411000.pixelvalve (ops vc4_crtc_ops [vc4])"
+          },
+          {
+            "__REALTIME_TIMESTAMP": "1797738351989213",
+            "SYSLOG_IDENTIFIER": "kernel",
+            "PRIORITY": "6",
+            "MESSAGE": "vc4-drm gpu: bound 107c410000.pixelvalve (ops vc4_crtc_ops [vc4])"
+          },
+          {
+            "__REALTIME_TIMESTAMP": "1797738351989112",
+            "SYSLOG_IDENTIFIER": "kernel",
+            "PRIORITY": "6",
+            "MESSAGE": "vc4-drm gpu: bound 107c501000.moplet (ops vc4_txp_ops [vc4])"
+          },
+          {
+            "__REALTIME_TIMESTAMP": "1797738351989011",
+            "SYSLOG_IDENTIFIER": "kernel",
+            "PRIORITY": "6",
+            "MESSAGE": "vc4-drm gpu: bound 107c500000.mop (ops vc4_txp_ops [vc4])"
+          },
+          {
+            "__REALTIME_TIMESTAMP": "1797738351988912",
+            "SYSLOG_IDENTIFIER": "kernel",
+            "PRIORITY": "6",
+            "MESSAGE": "vc4-drm gpu: bound 107c706400.hdmi (ops vc4_hdmi_ops [vc4])"
+          },
+          {
+            "__REALTIME_TIMESTAMP": "1797738351988814",
+            "SYSLOG_IDENTIFIER": "kernel",
+            "PRIORITY": "6",
+            "MESSAGE": "input: vc4-hdmi-1 HDMI Jack as /devices/platform/soc@107c000000/107c706400.hdmi/sound/card1/input4"
+          },
+          {
+            "__REALTIME_TIMESTAMP": "1797738351988806",
+            "SYSLOG_IDENTIFIER": "kernel",
+            "PRIORITY": "6",
+            "MESSAGE": "input: vc4-hdmi-1 as /devices/platform/soc@107c000000/107c706400.hdmi/rc/rc1/input3"
+          },
+          {
+            "__REALTIME_TIMESTAMP": "1797738351988793",
+            "SYSLOG_IDENTIFIER": "kernel",
+            "PRIORITY": "6",
+            "MESSAGE": "rc rc1: vc4-hdmi-1 as /devices/platform/soc@107c000000/107c706400.hdmi/rc/rc1"
+          },
+          {
+            "__REALTIME_TIMESTAMP": "1797738351988685",
+            "SYSLOG_IDENTIFIER": "kernel",
+            "PRIORITY": "6",
+            "MESSAGE": "vc4-drm gpu: bound 107c701400.hdmi (ops vc4_hdmi_ops [vc4])"
+          },
+          {
+            "__REALTIME_TIMESTAMP": "1797738351988584",
+            "SYSLOG_IDENTIFIER": "kernel",
+            "PRIORITY": "6",
+            "MESSAGE": "input: vc4-hdmi-0 HDMI Jack as /devices/platform/soc@107c000000/107c701400.hdmi/sound/card0/input2"
+          },
+          {
+            "__REALTIME_TIMESTAMP": "1797738351988572",
+            "SYSLOG_IDENTIFIER": "kernel",
+            "PRIORITY": "6",
+            "MESSAGE": "input: vc4-hdmi-0 as /devices/platform/soc@107c000000/107c701400.hdmi/rc/rc0/input1"
+          },
+          {
+            "__REALTIME_TIMESTAMP": "1797738351988558",
+            "SYSLOG_IDENTIFIER": "kernel",
+            "PRIORITY": "6",
+            "MESSAGE": "rc rc0: vc4-hdmi-0 as /devices/platform/soc@107c000000/107c701400.hdmi/rc/rc0"
+          },
+          {
+            "__REALTIME_TIMESTAMP": "1797738351988442",
+            "SYSLOG_IDENTIFIER": "kernel",
+            "PRIORITY": "6",
+            "MESSAGE": "[drm] forcing HDMI-A-1 connector on"
+          },
+          {
+            "__REALTIME_TIMESTAMP": "1797738351988430",
+            "SYSLOG_IDENTIFIER": "kernel",
+            "PRIORITY": "6",
+            "MESSAGE": "vc4-drm gpu: bound 107c580000.hvs (ops vc4_hvs_ops [vc4])"
+          },
+          {
+            "__REALTIME_TIMESTAMP": "1797738351988311",
+            "SYSLOG_IDENTIFIER": "kernel",
+            "PRIORITY": "6",
+            "MESSAGE": "[drm] Initialized v3d 1.0.0 for 1002000000.v3d on minor 0"
+          },
+          {
+            "__REALTIME_TIMESTAMP": "1797738351988297",
+            "SYSLOG_IDENTIFIER": "kernel",
+            "PRIORITY": "5",
+            "MESSAGE": "v3d 1002000000.v3d: [drm] Transparent Hugepage support is recommended for optimal performance on this platform!"
+          },
+          {
+            "__REALTIME_TIMESTAMP": "1797738351961293",
+            "SYSLOG_IDENTIFIER": "kernel",
+            "PRIORITY": "6",
+            "MESSAGE": "simple-framebuffer 3f800000.framebuffer: fb0: simplefb registered!"
+          },
+          {
+            "__REALTIME_TIMESTAMP": "1797738351954129",
+            "SYSLOG_IDENTIFIER": "kernel",
+            "PRIORITY": "5",
+            "MESSAGE": "Kernel command line: reboot=w coherent_pool=1M 8250.nr_uarts=1 pci=pcie_bus_safe cgroup_disable=memory numa_policy=interleave nvme.max_host_mem_size_mb=32  numa=fake=4 system_heap.max_order=0 iommu_dma_numa_policy=interleave smsc95xx.macaddr=98:FE:54:4E:DA:81 vc_mem.mem_base=0x3fc00000 vc_mem.mem_size=0x40000000  video=HDMI-A-1:1024x600@60D quiet loglevel=3 logo.nologo vt.global_cursor_default=0 console=ttyAMA10,115200 console=tty1 root=PARTUUID=6ec651c8-02 rootfstype=ext4 fsck.repair=yes rootwait quiet splash plymouth.ignore-serial-consoles ds=nocloud;i=rpi-imager-1797621892112 cfg80211.ieee80211_regdom=US"
+          }
+        ],
+        "stderr": "",
+        "error": null
+      },
+      "kernel_warnings": {
+        "command": [
+          "journalctl",
+          "-k",
+          "-b",
+          "-p",
+          "warning",
+          "--lines=50",
+          "-o",
+          "json",
+          "--no-pager"
+        ],
+        "returncode": 0,
+        "entries": [
+          {
+            "__REALTIME_TIMESTAMP": "1797738351992650",
+            "SYSLOG_IDENTIFIER": "kernel",
+            "PRIORITY": "4",
+            "MESSAGE": "sr 0:0:0:0: Power-on or device reset occurred"
+          },
+          {
+            "__REALTIME_TIMESTAMP": "1797738352644678",
+            "SYSLOG_IDENTIFIER": "kernel",
+            "PRIORITY": "4",
+            "MESSAGE": "hci_uart_bcm serial0-0: supply vbat not found, using dummy regulator"
+          },
+          {
+            "__REALTIME_TIMESTAMP": "1797738352645093",
+            "SYSLOG_IDENTIFIER": "kernel",
+            "PRIORITY": "4",
+            "MESSAGE": "hci_uart_bcm serial0-0: supply vddio not found, using dummy regulator"
+          },
+          {
+            "__REALTIME_TIMESTAMP": "1797738354359985",
+            "SYSLOG_IDENTIFIER": "kernel",
+            "PRIORITY": "3",
+            "MESSAGE": "raspberrypi-firmware soc@107c000000:firmware: Request 0x00030097 returned status 0x80000001"
+          }
+        ],
+        "stderr": "",
+        "error": null
+      }
+    }
+  },
+  "tooling": {
+    "binaries": {
+      "startx": "/usr/bin/startx",
+      "Xorg": "/usr/bin/Xorg",
+      "xinit": "/usr/bin/xinit",
+      "box64": "/usr/local/bin/box64",
+      "keyd": "/usr/local/bin/keyd",
+      "curl": "/usr/bin/curl",
+      "unzip": "/usr/bin/unzip",
+      "glxinfo": "/usr/bin/glxinfo",
+      "vcgencmd": "/usr/bin/vcgencmd"
+    },
+    "wine_binary": {
+      "path": "/home/jasilynn/wine/bin/wine",
+      "exists": true,
+      "is_symlink": false,
+      "symlink_target": null,
+      "target_exists": true,
+      "is_dir": false,
+      "owner": "jasilynn",
+      "group": "jasilynn",
+      "mode": "0o755",
+      "size_bytes": 13424,
+      "mtime_epoch": 1789822080.0,
+      "sha256": "40d5d0f45702a66d1837f3cf44673bfd970901ea52d06aaa1ba39a3a478d6a79",
+      "has_crlf": false
+    },
+    "versions": {
+      "box64": {
+        "command": [
+          "/usr/local/bin/box64",
+          "--version"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "Box64 arm64 v0.4.5 2354cb47c with Dynarec built on Dec 19 2026 16:38:07\n",
+        "error": null
+      },
+      "Xorg": {
+        "command": [
+          "/usr/bin/Xorg",
+          "-version"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "\nX.Org X Server 1.21.1.16\nX Protocol Version 11, Revision 0\nCurrent Operating System: Linux zappy 6.18.65+rpt-rpi-v8 #1 SMP PREEMPT Debian 1:6.18.65-1+rpt1 (2026-11-27) aarch64\nKernel command line: reboot=w coherent_pool=1M 8250.nr_uarts=1 pci=pcie_bus_safe cgroup_disable=memory numa_policy=interleave nvme.max_host_mem_size_mb=32  numa=fake=4 system_heap.max_order=0 iommu_dma_numa_policy=interleave smsc95xx.macaddr=98:FE:54:4E:DA:81 vc_mem.mem_base=0x3fc00000 vc_mem.mem_size=0x40000000  video=HDMI-A-1:1024x600@60D quiet loglevel=3 logo.nologo vt.global_cursor_default=0 console=ttyAMA10,115200 console=tty1 root=PARTUUID=6ec651c8-02 rootfstype=ext4 fsck.repair=yes rootwait quiet splash plymouth.ignore-serial-consoles ds=nocloud;i=rpi-imager-1797621892112 cfg80211.ieee80211_regdom=US\nxorg-server 2:21.1.16-1.3+rpt1+deb13u4 (https://www.debian.org/support) \nCurrent version of pixman: 0.46.4\n\tBefore reporting problems, check http://wiki.x.org\n\tto make sure that you have the latest version.\n",
+        "error": null
+      },
+      "keyd": {
+        "command": [
+          "/usr/local/bin/keyd",
+          "--version"
+        ],
+        "returncode": 0,
+        "stdout": "keyd v2.6.0 (f564288)\n",
+        "stderr": "",
+        "error": null
+      }
+    },
+    "binfmt_misc": [
+      "box32",
+      "box64",
+      "python3.13",
+      "register",
+      "status"
+    ]
+  },
+  "hardware": {
+    "block_devices": {
+      "command": [
+        "lsblk",
+        "-J"
+      ],
+      "returncode": 0,
+      "data": {
+        "blockdevices": [
+          {
+            "name": "loop0",
+            "maj:min": "7:0",
+            "rm": false,
+            "size": "2G",
+            "ro": false,
+            "type": "loop",
+            "mountpoints": []
+          },
+          {
+            "name": "sr0",
+            "maj:min": "11:0",
+            "rm": true,
+            "size": "624.5M",
+            "ro": false,
+            "type": "rom",
+            "mountpoints": []
+          },
+          {
+            "name": "mmcblk0",
+            "maj:min": "179:0",
+            "rm": false,
+            "size": "476.7G",
+            "ro": false,
+            "type": "disk",
+            "mountpoints": [],
+            "children": [
+              {
+                "name": "mmcblk0p1",
+                "maj:min": "179:1",
+                "rm": false,
+                "size": "512M",
+                "ro": false,
+                "type": "part",
+                "mountpoints": [
+                  "/boot/firmware"
+                ]
+              },
+              {
+                "name": "mmcblk0p2",
+                "maj:min": "179:2",
+                "rm": false,
+                "size": "476.2G",
+                "ro": false,
+                "type": "part",
+                "mountpoints": [
+                  "/"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "zram0",
+            "maj:min": "254:0",
+            "rm": false,
+            "size": "2G",
+            "ro": false,
+            "type": "disk",
+            "mountpoints": [
+              "[SWAP]"
+            ]
+          }
+        ]
+      },
+      "stderr": "",
+      "error": null
+    },
+    "usb_devices": [
+      {
+        "bus_id": "3-1",
+        "id_vendor": "0e8d",
+        "id_product": "1887",
+        "manufacturer": "Hitachi-LG Data Storage Inc",
+        "product": "Portable Super Multi Drive",
+        "device_class": "00"
+      },
+      {
+        "bus_id": "3-2",
+        "id_vendor": "046d",
+        "id_product": "c52b",
+        "manufacturer": "Logitech",
+        "product": "USB Receiver",
+        "device_class": "00"
+      },
+      {
+        "bus_id": "usb1",
+        "id_vendor": "1d6b",
+        "id_product": "0002",
+        "manufacturer": "Linux 6.18.65+rpt-rpi-v8 xhci-hcd",
+        "product": "xHCI Host Controller",
+        "device_class": "09"
+      },
+      {
+        "bus_id": "usb2",
+        "id_vendor": "1d6b",
+        "id_product": "0003",
+        "manufacturer": "Linux 6.18.65+rpt-rpi-v8 xhci-hcd",
+        "product": "xHCI Host Controller",
+        "device_class": "09"
+      },
+      {
+        "bus_id": "usb3",
+        "id_vendor": "1d6b",
+        "id_product": "0002",
+        "manufacturer": "Linux 6.18.65+rpt-rpi-v8 xhci-hcd",
+        "product": "xHCI Host Controller",
+        "device_class": "09"
+      },
+      {
+        "bus_id": "usb4",
+        "id_vendor": "1d6b",
+        "id_product": "0003",
+        "manufacturer": "Linux 6.18.65+rpt-rpi-v8 xhci-hcd",
+        "product": "xHCI Host Controller",
+        "device_class": "09"
+      }
+    ],
+    "audio_cards": {
+      "path": "/proc/asound/cards",
+      "exists": true,
+      "lines": [
+        " 0 [vc4hdmi0       ]: vc4-hdmi - vc4-hdmi-0",
+        "                      vc4-hdmi-0",
+        " 1 [vc4hdmi1       ]: vc4-hdmi - vc4-hdmi-1",
+        "                      vc4-hdmi-1"
+      ],
+      "error": null
+    },
+    "vcgencmd": {
+      "get_throttled": {
+        "command": [
+          "/usr/bin/vcgencmd",
+          "get_throttled"
+        ],
+        "returncode": 0,
+        "stdout": "throttled=0x0\n",
+        "stderr": "",
+        "error": null
+      },
+      "measure_temp": {
+        "command": [
+          "/usr/bin/vcgencmd",
+          "measure_temp"
+        ],
+        "returncode": 0,
+        "stdout": "temp=39.5'C\n",
+        "stderr": "",
+        "error": null
+      },
+      "measure_volts": {
+        "command": [
+          "/usr/bin/vcgencmd",
+          "measure_volts"
+        ],
+        "returncode": 0,
+        "stdout": "volt=0.8589V\n",
+        "stderr": "",
+        "error": null
+      }
+    }
+  }
+}
