@@ -1,5 +1,5 @@
 # ----------------------------------------------------
-context: true
+context: false
 # ----------------------------------------------------
 # ----------------------------------------------------
 # ----------------------------------------------- TASK
@@ -7,7 +7,7 @@ context: true
 # ----------------------------------------------------
 task:
 # ----------------------------------------------------
-  template: iterate/cover.md.j2
+  template: projects/diablo-ii-console/main.md.j2
 # ----------------------------------------------------
   parameters:
     description: |
@@ -25,10 +25,10 @@ tools:
     # ------------------------ TOOL VIEWS: MANAGER
     # --------------------------------------------
     manager:
-      board: true
+      board: false
       bugs: false
-      docs: true
-      templates: true
+      docs: false
+      templates: false
     # --------------------------------------------
     # ------------------------ TOOL VIEWS: METRICS
     # --------------------------------------------
@@ -44,20 +44,20 @@ tools:
     # ------------------------ TOOL VIEWS: SOURCE
     # --------------------------------------------
     source:
-      data: true
-      filter: true
+      data: false
+      filter: false
     # --------------------------------------------
     # ------------------------ TOOL VIEWS: SHELL
     # --------------------------------------------
     shell:
-      directory: true
+      directory: false
       commands: false
     # --------------------------------------------
     # ------------------------ TOOL VIEWS: TESTS
     # --------------------------------------------
     tests:  
-      configuration: true
-      pipeline: true
+      configuration: false
+      pipeline: false
       session: false
 # ----------------------------------------------------
   parameters:
@@ -70,12 +70,7 @@ tools:
         action: refactor
       bugs: []
       docs:
-        include:
-          - 00-overview
-          - 01-assets
-          - 05-mechanics
-          - 09-world
-          - 12-architecture
+        include: []
       templates:
         # - template-docs
         # - template-backlog
@@ -96,71 +91,7 @@ tools:
     source:
       filter:
         default: AND
-        queries:
-          - title: 'Application - Core'
-            scan:
-              domain: [ system ]
-              app: [ core, component ]
-          - title: 'Application - Abstract: Asset'
-            scan:
-              domain: [ abstract ]
-              app: [ asset ]
-          - title: 'Application - Abstract: Mechanics'
-            scan: 
-              domain: [ abstract ]
-              app: [ mechanic ]
-          - title: 'Asset - Cursor: Frame'
-            scan: 
-              domain: [ concrete ]
-              app: [ asset ]
-              asset: [ frame ]
-              category: [ cursors ]
-          - title: 'Asset - Cursor: Hitbox'
-            scan:
-              domain: [ concrete ]
-              app: [ asset ]
-              asset: [ hitbox ]
-              category: [ cursors ]
-          - title: 'Mechanics - Spatial'
-            scan:
-              domain: [ concrete ]
-              app: [ mechanic, base ]
-              workflows: [ collisions ]
-          - title: 'Mechanics - Projectiles'
-            scan:
-              domain: [ concrete ]
-              app: [ mechanic ]
-              workflows: [ projectiles ]            
-          - title: 'Relations - Projectiles'
-            scan:
-              domain: [ logic ]
-              app: [ relation ]
-              workflows: [ projectiles ] 
-          - title: 'Semantics - Predicates'
-            scan:
-              domain: [ logic ]
-              app: [ module, semantics ]
-          - title: 'Library - Physics: Collisions'
-            scan:
-              domain: [ system ]
-              app: [ library ]
-              workflows: [ collisions ]
-          # --------------------------------
-          - title: 'Tests - Fixtures'
-            scan:
-              domain: [ test ]
-              test: [ fixtures ]
-          - title: 'Tests - Projectiles'
-            scan:
-              domain: [ test ]
-              physics: [ projectiles ]
-      data:
-        properties: [ cursors ]
-        state: [ ]
-        # properties: [ effects/fluids, tiles, geography ]
-        # state: [ world-testbed/fluids, world-testbed/tiles ]
-        configurations: [ assets/materials ]
-        templates: [ ]
+        queries: []
     # --------------------------------------------
     # --------------------- TOOL PARAMETERS: SHELL
     # --------------------------------------------

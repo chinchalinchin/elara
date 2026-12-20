@@ -1,0 +1,32 @@
+# ----------------------------------------------------
+context: true
+# ----------------------------------------------------
+task:
+# ----------------------------------------------------
+  template: projects/diablo-ii-console/main.md.j2
+# ----------------------------------------------------
+  parameters:
+    title: Debug
+    description: |
+     Device is setup and bootstrapped. However, when powering on, the device screen initializes, boots up, displays loading data and then goes to a black screen. Device is open for SSH connections.
+# ----------------------------------------------------
+tools:
+# ----------------------------------------------------
+  views:
+    shell:
+      directory: false
+      commands: true
+# ----------------------------------------------------
+  parameters:
+    # --------------------------------------------
+    # --------------------- TOOL PARAMETERS: SHELL
+    # --------------------------------------------
+    shell:
+      directory: |
+        tree -L 3 --gitignore -I "build|*.so|*.png|__pycache__|__init__.py"
+      commands: 
+        - ssh jasilynn@zappy.local lsblk
+        - ssh jasilynn@zappy.local df -h .
+        - ssh jasilynn@zappy.local ls -al
+        - ssh jasilynn@zappy.local cat .bashrc
+    # --------------------------------------------

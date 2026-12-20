@@ -1,51 +1,49 @@
-{% set project = 'elara/tasks/projects/diablo-ii-console' %}
-{% set path = properties.tools.github.groups.chinchalinchin + project %}
-{% set bootfs = path + 'pi/bootfs' %}
-{% set root = path + '/pi/boot' %}
+{% set project = 'prompts/tasks/projects/diablo-ii-console' %}
+{% set path = properties.paths.root + project %}
+{% set logs = path + '/pi/logs' %}
+{% set bootfs = path + '/pi/bootfs' %}
+{% set root = path + '/pi/root' %}
 {% set static = path + '/static' %}
 
-# Task: Raspberry Pi
+# Task: Diablo II Console
 
 * Project Root: {{ project }}
 
-## Goal
+## Task: Priority - {{ task.parameters.title }}
+
+{{  task.parameters.description }}
+
+## Task: Goal
 
 A portable console that exclusively plays Diablo II.
 
 **Description**
 
-* Junction box sits on its 6.7" x 4.3" base so that its 8.7" dimension is normal to the surface on which it is sitting.
-* Inset will be cut from the top of the junction box for the Touchscreen Monitor stand. The stand will then be epoxied and sealed into the area. Monitor will be angled parallel to the 8.7" dimension. Junction box door will open normal to the plane of the screen surface.
-* Cable pass-through grommet will be cut near the stand inset for the monitor's HDMI, USB touch, and 5V power cables.
-* Filtered intake (low) and 40mm fan exhaust (high) vents will be cut into opposite side walls of the enclosure to prevent the Pi 5 and internal power supplies (~42W combined load) from thermal throttling inside a sealed ABS box.
+* Junction box sits on its 6.7' x 4.3 base so that its 8.7' dimension is normal to the surface on which it is sitting.
+* Inset will be cut from top of junction box for the Touchscreen Monitor stand. The stand will then be epoxied and sealed into the area. Monitor will be angled parallel to the 8.7' dimension. Junction box door will open normal to the plane of the screen surface.
 * Junction box cover will have a custom decal of the Diablo II cover applied to it by a local print shop.
 
 **Constraints**
 
-* CD-ROM is for loading the game only. Files are copied to the Pi's microSD storage for No-CD operation.
-* Upon powering on, boots directly to the Diablo II game menu without user input.
-* Premapped, configurable key bindings (editable via `/etc/keyd/default.conf` and live-reloaded with `sudo keyd reload`).
-* Toggle switch controls AC power to everything: screen and Pi.
+* CD-ROM is for loading the game only. Files should be flashed/copied to the Pi storage itself.
+* Upon powering on, boots to the Diablo II game menu without user input.
+* Premapped, but configurable key bindings.
+* Switch should control power to everything: screen and Pi.
+* Do not add empty, meaningless filler language, e.g. "cleanly", "exactly", etc. Say what you mean, without verbose adjectives or adverbs. 
+* Do not modify the specification. 
+* Do not add parts. 
+* Do not modify the wiring diagram.
+* Do not make inferences. The User is uninterested in hearing your opinion or guesses. If your assertions cannot be backed up with evidence, do not bother making them. If you lack evidence, propose diagnostics for gathering it.
+* Do not suggest modifications unless you have conclusively determined that modification to be the solution. No changes will be applied until you have sufficiently demonstrated your case. The User will reject all changes that are not backed by evidence.
 
 **Nice-to-Haves**
 
-* If Diablo II crashes, it automatically attempts to restart with exponential backoff (`2s → 4s → 8s → 16s → 32s → 64s`) and resets the backoff if a session runs stably.
-* Device auto-patches OS security packages via `unattended-upgrades` and checks for `cnc-ddraw` updates weekly via a `systemd` timer (while keeping Wine and Box64 pinned to tested versions to avoid regressions).
+* If Diablo II crashes, it should automatically attempt to restart. If it fails again, it should exponentially back off.
+* Device should auto-patch itself.
 
-**Output**
-
-This document, with the necessary adjustments.
-
-## Parts
-
-**Legend**
-
-* `[!]`: Needed
-* `[x]`: Acquired (including assumed-supply hardware/consumables with exact specifications)
+## Task: Parts
 
 ### Parts: Inventory
-
-**Core Components**
 
 * [x] Junction Box ABS Plastic Dustproof Waterproof IP65 Electrical Boxes Hinged Shell Outdoor Universal Project Enclosure 8.7 x 6.7 x 4.3 inch
 * [x] ROADOM 10.1" Touchscreen Monitor, 1024x600 IPS Raspberry Pi Screen, HDMI (includes 5V/3A power adapter, Micro-HDMI to HDMI cable, USB-A to Type-C touch cable, and dual built-in speakers)
@@ -56,43 +54,46 @@ This document, with the necessary adjustments.
 * [x] Diablo 2: Version 1.0 PC Action Game CD-ROMs (Install, Play, and Cinematics discs + CD key)
 * [x] Slim Portable DVD Writer, Model GP55EX70, 5V, 1.6A (temporary setup use only)
 * [x] Gardner Bender 10A Toggle Switch Silver 1 pk (Model GSW-18, SPST, 125/250V AC, 1/2" mounting hole, 6" 18 AWG wire leads)
-* [x] Jandorf 15A 125V Black Outlet 1 pk (Model 61014/61016 snap-in appliance receptacle
+* [x] Jandorf 15A 125V Black Outlet 1 pk (Model 61014/61016 snap-in appliance receptacle)
 
-## Diagrams
+## Task: Diagnostics
+
+**/home/jasilynn/diagnose-i.sh**
+
+```bash
+{{ file(root + '/home/diagnose-v1.sh') }}
+```
+
+**/home/jasilynn/diagnose-ii.sh**
+
+```bash
+{{ file(root + '/home/diagnose-v2.sh') }}
+```
+
+## Task: Diagrams
 
 ### Diagram: Wiring
 
-**static/mmd/diagram.mmd**
+**/static/mmd/diagram.mmd**
 
 ```mermaid
-{{ file(static + '/mmd/diagram-wiring.mmd')}}
+{{ file(static + '/mmd/diagram.mmd')}}
 ```
 
-## Setup
+## Task: Setup
 
-### Setup: OS
+### [x] Setup: Device
+
+**Step 1: Flash**
 
 * **Raspberry Pi OS Lite (64-bit)**
+* [Raspberry Pi Imager](https://raspberrypi.com/software).
 
-**Step 1: Flash the OS Image**
-
-1. Download **Raspberry Pi Imager**: [raspberrypi.com/software](https://raspberrypi.com/software).
-2. Insert a microSD card (Class 10 A1/A2, 32GB+ recommended) into card reader and launch Imager.
-3. Walk through Imager's wizard:
-  * **Device:** Select **Raspberry Pi 5**.
-  * **OS:** Select **Raspberry Pi OS (other)** → **Raspberry Pi OS Lite (64-bit)**.
-  * **Storage:** Select microSD card.
-  * **Customisation:** Configure these so the Pi joins network automatically on first boot:
-    * **Hostname:** `d2console` (reachable on LAN as `d2console.local`).
-    * **User:** Create username `d2` and a password.
-    * **Wi-Fi:** Enter Wi-Fi SSID and password.
-    * **Remote access:** Toggle **Enable SSH** on (password or public-key auth).
-  * **Raspberry Pi Connect:** Skip (not needed for a local console).
-4. Click **Write**.
-
-**Step 2: Switch to the 4KB Kernel & Set KMS Resolution Before First Boot**
+**Step 2: Configure**
 
 **bootfs/config.txt**
+
+- Note: Under `[all]`.
 
 ```ini
 {{ file(bootfs + '/config.txt')}}
@@ -100,59 +101,47 @@ This document, with the necessary adjustments.
 
 **bootfs/cmdline.txt**
 
+- Note: Prepend
+
 ```text
 {{ file(bootfs + '/cmdline.txt') }}
 ```
 
-**Step 3: First Boot & Verification**
-
-1. Insert the microSD card into the Pi 5's bottom slot, connect the ROADOM monitor to **HDMI0**, and connect the RasTech 27W USB-C power supply.
-2. Wait 1-2 minutes for first-boot initialization to complete.
-3. Connect over SSH from  PC:
-  ```bash
-  ssh d2@d2console.local
-  ```
-
-  * If `.local` doesn't resolve, look up the Pi's IP in your router's connected devices list and run `ssh d2@<IP>`.
-4. Confirm architecture, 4KB page size, and internet access, then update the base system:
-  ```bash
-  uname -a                  # Should show aarch64
-  getconf PAGESIZE          # Must print 4096 (not 16384)
-  ping -c 3 1.1.1.1         # Confirms internet connectivity
-  sudo apt update && sudo apt full-upgrade -y
-  ```
-  * If `getconf PAGESIZE` still prints `16384`, verify `kernel=kernel8.img` sits under `[all]` in `/boot/firmware/config.txt`, run `sudo apt install --reinstall linux-image-rpi-v8`, and reboot.
-
-**Alternative**
-
-The Pi 5 bootloader has a built-in **Network Installer**: insert a blank microSD card, plug in an **Ethernet cable** (Wi-Fi isn't supported in the bootloader), attach a wired keyboard and ROADOM monitor, power on, and hold **Shift** when prompted to launch Raspberry Pi Imager directly on the Pi.
-
-### Setup: Prerequisites
-
-* Raspberry Pi 5 is booted into Raspberry Pi OS Lite (64-bit) with `getconf PAGESIZE` returning `4096` and active internet access.
-* ROADOM 10.1" monitor is connected to **HDMI0** (for video and audio) and powered via its own 5V/3A adapter, with its USB-C touch port connected to a Pi 5 USB 2.0 port.
-* USB keyboard and mouse are connected (needed during the interactive Diablo II GUI installer).
-* LG Slim Portable DVD Writer (`GP55EX70`, 5V 1.6A) is connected to a Pi 5 USB 3.0 port only during the installation step. 
-
-### Setup: Libraries
-
-**/home/d2/bootstrap.sh**
-
-* `chmod +x ~/boostrap.sh`
+**Step 3: Boot & Verification**
 
 ```bash
-{{ file(root + '/home/boostraps.sh') }}
+{{ file(logs + '/boot.log') }}
+```
+
+### [x] Setup: Libraries
+
+**/home/jasilynn/bootstrap.sh**
+
+* `chmod +x ~/bootstrap.sh`
+
+```bash
+{{ file(root + '/home/bootstrap.sh') }}
+```
+
+**logs**
+
+```bash
+{{ file(logs + '/bootstrap.log') }}
 ```
 
 ### Setup: Diablo II Installation
 
-**/home/d2/install-d2.sh**
+**/home/jasilynn/install.sh**
 
-* `chmod +x ~/install-d2.sh`
+* `chmod +x ~/install.sh`
 
 ```bash
-{{ file(root + '/home/install-d2.sh') }}
+{{ file(root + '/home/install.sh') }}
 ```
+
+**logs**
+
+not yet executed
 
 ### Setup: Files
 
@@ -178,30 +167,30 @@ video=HDMI-A-1:1024x600@60D quiet loglevel=3 logo.nologo vt.global_cursor_defaul
 {{ file(root + '/etc/systemd/system/getty@tty1.service.d/override.conf') }}
 ```
 
-**/home/d2/.bash_profile**
+**/home/jasilynn/.bash_profile**
 
 ```bash
 {{ file(root + '/home/.bash_profile') }}
 
 ```
 
-**/home/d2/.xinitrc** 
+**/home/jasilynn/.xinitrc** 
 
-* `chmod +x /home/d2/.xinitrc`
+* `chmod +x ~/.xinitrc`
 
 ```bash
 {{ file(root + '/home/.xinitrc') }}
 ```
 
-**/home/d2/launch-d2.sh** 
+**/home/jasilynn/launch.sh** 
 
-* `chmod +x /home/d2/launch.sh`
+* `chmod +x ~/launch.sh`
 
 ```bash
 {{ file(root + '/home/launch.sh') }}
 ```
 
-**/home/d2/.wine-d2/drive_c/Diablo II/ddraw.ini**
+**/home/jasilynn/.wine-d2/drive_c/Diablo II/ddraw.ini**
 
 ```ini
 {{ file(root + '/home/.wine-d2/drive_c/Diablo II/ddraw.ini') }}
@@ -217,64 +206,24 @@ video=HDMI-A-1:1024x600@60D quiet loglevel=3 logo.nologo vt.global_cursor_defaul
 
 ### Setup: Auto-Patching
 
-**/home/d2/update-console.sh**
+**/home/jasilynn/update.sh**
 
-* `chmod +x /home/d2/update-console.sh`
+* `chmod +x /home/jasilynn/update.sh`
 
 ```bash
-#!/bin/bash
-set -euo pipefail
-
-D2_DIR="$HOME/.wine-d2/drive_c/Diablo II"
-VER_FILE="$HOME/.cnc-ddraw-version"
-
-# Never patch while Diablo II is running
-if pgrep -f "Diablo II.exe" >/dev/null 2>&1; then
-  exit 0
-fi
-
-LATEST_TAG="$(curl -fsSL "https://api.github.com/repos/FunkyFr3sh/cnc-ddraw/releases/latest" \
-  | sed -n 's/.*"tag_name"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p')"
-CURRENT_TAG="$(cat "$VER_FILE" 2>/dev/null || true)"
-
-if [ -n "$LATEST_TAG" ] && [ "$LATEST_TAG" != "$CURRENT_TAG" ] && [ -d "$D2_DIR" ]; then
-  TMP_DIR="$(mktemp -d)"
-  trap 'rm -rf "$TMP_DIR"' EXIT
-  curl -fL -o "$TMP_DIR/cnc-ddraw.zip" \
-    "https://github.com/FunkyFr3sh/cnc-ddraw/releases/latest/download/cnc-ddraw.zip"
-  cp -f "$D2_DIR/ddraw.dll" "$D2_DIR/ddraw.dll.bak" 2>/dev/null || true
-  unzip -o "$TMP_DIR/cnc-ddraw.zip" "ddraw.dll" "Shaders/*" -d "$D2_DIR/"
-  echo "$LATEST_TAG" > "$VER_FILE"
-fi
+{{ file(root + '/home/update.sh') }}
 ```
 
-**/etc/systemd/system/d2-updater.service**
+**/etc/systemd/system/d2-patch.service**
 
 ```ini
-[Unit]
-Description=Diablo II Console cnc-ddraw Auto-Updater
-After=network-online.target
-Wants=network-online.target
-
-[Service]
-Type=oneshot
-User=d2
-ExecStart=/home/d2/update-console.sh
+{{ file(root + '/etc/systemd/system/d2-patch.service') }}
 ```
 
-**/etc/systemd/system/d2-updater.timer** 
+**/etc/systemd/system/d2-patch.timer** 
 
-* `sudo systemctl enable --now d2-updater.timer`
+* `sudo systemctl enable --now d2-patch.timer`
 
 ```ini
-[Unit]
-Description=Weekly check for cnc-ddraw updates
-
-[Timer]
-OnCalendar=weekly
-Persistent=true
-RandomizedDelaySec=1h
-
-[Install]
-WantedBy=timers.target
+{{ file(root + '/etc/systemd/system/d2-patch.timer') }}
 ```

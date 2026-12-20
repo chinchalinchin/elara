@@ -1,41 +1,34 @@
 flowchart LR
-    subgraph EXT["Outside Enclosure"]
-        PLUG["Wall Plug<br/>(NEMA 5-15P, 120V AC)"]
-        MON["ROADOM 10.1 in Monitor<br/>(1024x600 IPS + Speakers)"]
-        KB["USB Keyboard / Mouse<br/>(and Setup DVD Drive)"]
+    subgraph OUTSIDE["Outside Enclosure"]
+        PLUG["Wall Plug<br/>(NEMA 5-15P)"]
+        SCREEN["ROADOM 10.1 in Touchscreen Monitor<br/>(1024x600 IPS, HDMI)"]
+        USB_EXT["External USB Devices<br/>(Panel Mount Ports x2)"]
     end
 
-    subgraph AC["Inside ABS Enclosure: 120V AC Power"]
-        GRIP["1/2 in NPT Cord Grip<br/>(7/8 in Hole)"]
-        WG_G["WAGO 221-412<br/>(Ground)"]
-        WG_N["WAGO 221-412<br/>(Neutral)"]
-        WG_H1["WAGO 221-412<br/>(Hot In)"]
-        FUSE["In-Line Fuse<br/>(5A 250V Fast-Blow)"]
-        SW["Toggle Switch<br/>(GSW-18 SPST, 1/2 in Hole)"]
-        WG_H2["WAGO 221-412<br/>(Switched Hot)"]
-        CUBE["Belkin Power Cube<br/>(3x AC, 3x USB-A)"]
-        PSU_PI["AC1: RasTech 27W PSU<br/>(5.1V 5A USB-C)"]
-        PSU_SCR["AC2: ROADOM 15W PSU<br/>(5V 3A)"]
-    end
-
-    subgraph DC["Inside ABS Enclosure: Low Voltage & Signal"]
+    subgraph INSIDE["Inside Enclosure (ABS Box)"]
+        GRIP["Cord Grip<br/>(7/8 in hole)"]
+        SP_G["Splice (Ground)"]
+        SP_N["Splice (Neutral)"]
+        SP_H1["Splice (Hot In)"]
+        SW["Toggle Switch<br/>(1/2 in hole, 125V AC SPST, 10A)"]
+        SP_H2["Splice (Switched Hot)"]
+        CUBE["Belkin 6-Outlet Power Cube"]
+        PSU_PI["AC1: RasTech Pi 5 PSU<br/>(27W, 5.1V 5A USB-C)"]
+        PSU_SCR["AC2: Screen PSU<br/>(15W)"]
         PI["Raspberry Pi 5 (4GB)<br/>+ Active Cooler"]
-        FAN["40mm 5V Exhaust Fan"]
-        PUSB["Panel-Mount USB 3.0<br/>Extensions (x2)"]
+        PUSB["Panel Mount USB A 3.0<br/>Extensions (1 ft x2)"]
     end
 
-    PLUG -->|"120V AC Cord"| GRIP
-    GRIP -->|"Green (Ground)"| WG_G --> CUBE
-    GRIP -->|"White (Neutral)"| WG_N --> CUBE
-    GRIP -->|"Black (Hot)"| WG_H1 --> FUSE --> SW --> WG_H2 --> CUBE
+    PLUG -->|"Outer Jacket (120V AC)"| GRIP
+    GRIP -->|"Green (Ground)"| SP_G --> CUBE
+    GRIP -->|"White (Neutral)"| SP_N --> CUBE
+    GRIP -->|"Black (Hot)"| SP_H1 --> SW --> SP_H2 --> CUBE
 
-    CUBE -->|"Switched AC"| PSU_PI
-    CUBE -->|"Switched AC"| PSU_SCR
-    CUBE -->|"5V USB-A"| FAN
+    CUBE -->|"AC1"| PSU_PI
+    CUBE -->|"AC2"| PSU_SCR
 
     PSU_PI -->|"5.1V 5A USB-C"| PI
-    PSU_SCR -.->|"5V DC via Grommet"| MON
-    PI -.->|"Micro-HDMI 0 (Video + Audio)"| MON
-    PI -.->|"USB 2.0 to USB-C (Touch)"| MON
-    PI <-->|"USB 3.0 (x2)"| PUSB
-    PUSB <-->|"External Ports"| KB
+    PSU_SCR -->|"5V DC Power"| SCREEN
+    PI -->|"HDMI (Video + Audio)"| SCREEN
+    PI <-->|"USB (Touch)"| SCREEN
+    PI <-->|"USB 3.0 (x2)"| PUSB <--> USB_EXT

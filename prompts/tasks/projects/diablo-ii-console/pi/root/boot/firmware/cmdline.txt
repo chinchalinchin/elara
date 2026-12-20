@@ -1,0 +1,1 @@
+video=HDMI-A-1:1024x600@60D quiet loglevel=3 logo.nologo vt.global_cursor_default=0 console=serial0,115200 console=tty1 root=PARTUUID=6ec651c8-02 rootfstype=ext4 fsck.repair=yes rootwait quiet splash plymouth.ignore-serial-consoles ds=nocloud;i=rpi-imager-1797621892112 cfg80211.ieee80211_regdom=US

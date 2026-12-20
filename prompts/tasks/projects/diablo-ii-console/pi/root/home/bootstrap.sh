@@ -51,10 +51,10 @@ sudo systemctl enable --now keyd
 cd "$HOME"
 
 echo "==> [5/6] Configuring passwordless poweroff for user d2..."
-echo 'd2 ALL=(ALL) NOPASSWD: /sbin/poweroff, /usr/bin/systemctl poweroff' \
-  | sudo tee /etc/sudoers.d/d2-poweroff >/dev/null
-sudo chmod 0440 /etc/sudoers.d/d2-poweroff
-sudo visudo -cf /etc/sudoers.d/d2-poweroff
+echo 'jasilynn ALL=(ALL) NOPASSWD: /sbin/poweroff, /usr/bin/systemctl poweroff' \
+  | sudo tee /etc/sudoers.d/jasilynn-poweroff >/dev/null
+sudo chmod 0440 /etc/sudoers.d/jasilynn-poweroff
+sudo visudo -cf /etc/sudoers.d/jasilynn-poweroff
 
 echo "==> [6/6] Enabling automatic OS security patching (unattended-upgrades)..."
 sudo tee /etc/apt/apt.conf.d/20auto-upgrades >/dev/null <<'EOF'

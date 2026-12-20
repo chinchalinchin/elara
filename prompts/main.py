@@ -45,7 +45,7 @@ import yaml as pyyaml
 # -------------------------------------------------- CONFIGURATION
 # ----------------------------------------------------------------
 
-OUTPUT_DIR                      = os.environ.get('OUTPUT_DIR', 'prompt')
+OUTPUT_DIR                      = os.environ.get('OUTPUT_DIR', 'build')
 DATA_DIR                        = os.environ.get('DATA_DIR', 'data')
 SHELL                           = os.environ.get('SHELL', '/bin/bash')
 

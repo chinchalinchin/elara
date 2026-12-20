@@ -7,8 +7,7 @@ properties:
   paths:
     terraform: /home/grant/Projects/terraform
     # ---------------------------------------
-    # root: /Users/gmoore/Home/projects/ontology/
-    root: /home/grant/Projects/ontology/
+    root: /home/grant/Projects/elara/
     # ---------------------------------------
     actions: .githubs/workflows/
     # ---------------------------------------
@@ -26,7 +25,7 @@ properties:
     tests: tests/unit/
   # --------------------------------------------
   project:
-    title: ontology
+    title: elara
   # --------------------------------------------
   user:
     username: grant
