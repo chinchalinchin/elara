@@ -1,7 +1,7 @@
 #!/bin/bash
 export PATH="$HOME/wine/bin:$PATH"
 export WINEPREFIX="$HOME/.wine-d2"
-export WINEDLLOVERRIDES="ddraw=n,b"
+export WINEDLLOVERRIDES="ddraw=n,b;winmm=n,b"
 export BOX64_DYNAREC_BIGBLOCK=1
 export BOX64_DYNAREC_STRONGMEM=1
 export BOX64_LOG=0
@@ -18,12 +18,12 @@ cd "$D2_DIR" || exit 1
 
 while true; do
   START_TS=$(date +%s)
-  box64 wine "Diablo II.exe" -nofixaspect
+  box64 wine "Game.exe" -nofixaspect
   EXIT_CODE=$?
   ELAPSED=$(( $(date +%s) - START_TS ))
 
   if [ "$EXIT_CODE" -eq 0 ]; then
-    echo "$(date -Is) Diablo II exited cleanly after ${ELAPSED}s." >> "$CRASH_LOG"
+    echo "$(date -Is) Diablo II exited after ${ELAPSED}s." >> "$CRASH_LOG"
     exit 0
   fi
 

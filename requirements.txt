@@ -1,4 +1,4 @@
-# Documentation dependencies
+# Dependency: Site
 sphinx
 sphinx-toolbox
 sphinx-book-theme
@@ -7,33 +7,32 @@ sphinx-sitemap
 sphinx-autobuild
 sphinxcontrib-mermaid
 myst-parser
-
-# Pedagogy Dependencies
+# Dependency: Pedagogy
 matplotlib-venn
-
-# Parsing Dependencies
+# Dependency: Parsing
 PyYAML
-
-# Research Dependencies
+# Dependency: Research
 matplotlib
 numpy
 scipy
 tk
-
-# Archival Dependencies
+# Dependency: Archival
 folium
-
-# Linguistic Dependencies
+# Dependency: Linguistic
 nltk
 eng-to-ipa
 pronouncing==0.2.0
-
-# LLM dependencies
+# Dependeny: LLM
 google-generativeai==0.8.3
 Jinja2==3.1.5
 requests==2.25.1
-
-# Build Packages
+# Dependency: Build
 rst2pdf
 build
-twine
+twin
+# Dependency: Analysis
+gprof2dot
+pydeps
+vulture
+# Dependency: Markdown
+panflute

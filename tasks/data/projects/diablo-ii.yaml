@@ -1,0 +1,23 @@
+# ----------------------------------------------------
+context: false
+# ----------------------------------------------------
+task:
+# ----------------------------------------------------
+  template: templates/projects/diablo-ii-console/main.md.j2
+# ----------------------------------------------------
+  parameters:
+    title: Finalize
+    description: |
+     **Priority**
+
+      - Provide the updated `update.sh` script for patching.
+      - Review this document and the current session. Integrate the setup information discovered in this current session, so if the console is ever duplicated, the User will be able to review the document for the entire end-to-end workflow. Ensure the setup can be recreated, step by step.
+      
+      **Context**
+
+      - `GAME_EXIT_CODE=0` was emitted by test after closing Diablo II.
+      - Reboot successfully launches Diablo..
+
+      **Output**
+
+      This document, with the necessary adjustments.

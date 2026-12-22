@@ -1,0 +1,307 @@
+{% set project = 'tasks/templates/projects/diablo-ii-console' %}
+{% set path = properties.paths.root + project %}
+{% set logs = path + '/pi/logs' %}
+{% set bootfs = path + '/pi/bootfs' %}
+{% set root = path + '/pi/root' %}
+{% set static = path + '/static' %}
+{% set ssh  = 'ssh jasilynn@zappy.local ' %}
+# Task: Diablo II Console
+
+* Git Root: `elara/{{ project }}`
+
+## Task: Priority - {{ task.parameters.title }}
+
+{{  task.parameters.description }}
+
+## Task: Goal
+
+A portable console that exclusively plays Diablo II.
+
+**Description**
+
+* Junction box sits horizontally so that its 8.7" dimension is parallel to the surface on which it is sitting, with the hinges of the box facing up.
+* Touch screen is mounted to the front of the junction box and swings up when the box is opened. Slack in the wire accommodates the full range of motion without applying undue pressure on the physical connections.
+* Upon powering on, device boots to the Diablo II game menu without user input.
+* If Diablo II crashes, device uses exponential backoff to restart the game.
+* Device auto-patches Diablo II dependencies (`cnc-ddraw` and its 1.14d `winmm.dll` proxy) and OS security updates.
+* Key bindings are configured inside Diablo II's in-game controls menu (`default.key`).
+
+**Guidelines**
+
+* `main.py` is executed every time this document is rendered. Use it for scraping diagnostics from the device.
+
+## Task: Parts
+
+### Parts: Inventory
+
+* [x] Junction Box ABS Plastic Dustproof Waterproof IP65 Electrical Boxes Hinged Shell Outdoor Universal Project Enclosure 8.7 x 6.7 x 4.3 inch
+* [x] ROADOM 10.1" Touchscreen Monitor, 1024x600 IPS Raspberry Pi Screen, HDMI (includes 5V/3A power adapter, Micro-HDMI to HDMI cable, USB-A to Type-C touch cable, and dual built-in speakers)
+* [x] Belkin 6-Outlet Power Cube w/ 3 AC Outlets, 3 USB-A Ports (4.5A combined), & 5ft Sturdy Extension Cord
+* [x] Panel Mount USB A 3.0 Extension Panel Mount Cable 5Gbps 1 ft (2 pcs)
+* [x] RasTech for Raspberry Pi 5 GaN PD 27W Power Supply 5.1V 5A USB-C Pi 5 Power Adapter
+* [x] Raspberry Pi 5 Kit 4GB RAM with Pi 5 Case, Active Cooler, Screwdriver, and Pi 5 4GB Board
+* [x] Diablo 2: Version 1.0 PC Action Game CD-ROMs (Install, Play, and Cinematics discs + CD key)
+* [x] Slim Portable DVD Writer, Model GP55EX70, 5V, 1.6A (temporary setup use only)
+* [x] Gardner Bender 10A Toggle Switch Silver 1 pk (Model GSW-18, SPST, 125/250V AC, 1/2" mounting hole, 6" 18 AWG wire leads)
+* [x] Jandorf 15A 125V Black Outlet 1 pk (Model 61014/61016 snap-in appliance receptacle)
+
+## Task: Diagrams
+
+### Diagram: Wiring
+
+**/static/mmd/diagram.mmd**
+
+```mermaid
+{{ file(static + '/mmd/diagram.mmd')}}
+```
+
+## Task: Setup
+
+### [x] 1. Device Imaging and Boot Configuration
+
+1. **device: SD card**
+
+Flash 64-bit Raspberry Pi OS (tested on Debian 13 Trixie, `aarch64`) using [Raspberry Pi Imager](https://raspberrypi.com/software).
+    
+* Set username to `jasilynn`, configure Wi-Fi, and enable SSH.
+
+2. **file: bootfs/cmdline.txt**
+
+Prepend the following under `[all]`,
+
+```text
+{{ file(bootfs + '/cmdline.txt')}}
+```
+
+* Connect the monitor micro-HDMI cable to **HDMI0 (`HDMI-A-1`, the micro-HDMI port closest to the USB-C power port)**
+* `cmdline.txt` forces `HDMI-A-1` at `1024x600@60D`. Connecting to `HDMI-A-2` produces two enabled DRM connectors (`HDMI-A-1` forced without EDID and `HDMI-A-2` physical).
+
+3. **file: /bootfs/config.txt**
+
+Edit `bootfs/config.txt` under `[all]`:
+
+```ini
+{{ file(bootfs + '/config.txt')}}
+```
+
+* `kernel=kernel8.img` boots the 4KB page-size ARM64 kernel (`pagesize: 4096`), required by Box64 + Wine WoW64 instead of the Pi 5 default 16KB kernel.
+
+5. **configure: lightdm**
+
+Boot the Pi, connect over SSH as `jasilynn`, and ensure the OS boots to console target rather than a desktop display manager:
+
+```bash
+{{ file(root + '/home/configure/01-display.sh') }}
+```
+
+### [x] 2. Bootstrap Libraries
+
+1. **file: /home/jasilynn/bootstrap.sh**
+
+* `chmod +x ~/bootstrap.sh`
+
+```bash
+{{ file(root + '/home/bootstrap.sh') }}
+```
+
+### [x] 3. Configure Autologin and Hold X11 Session for Installation
+
+Before Diablo II is installed, hold X11 open on `tty1` with DPMS disabled so the installer UI can render while controlled from SSH.
+
+1. **file: /etc/systemd/system/getty@tty1.service.d/override.conf**
+
+2. **file: /home/jasilynn/.bash_profile** 
+
+3. **tmp: /home/jasilynn/.xinitrc**
+
+```bash
+{{ file(root + '/tmp/.xinitrc') }}
+```
+
+4. **commands: daemons**
+
+```bash
+chmod +x /home/jasilynn/.xinitrc
+sudo systemctl daemon-reload
+sudo systemctl restart getty@tty1
+```
+
+### [x] 4. Image Discs and Install Diablo II v1.0
+
+* User: `jasilynn` (not `root`)
+
+1. **setup: environment**
+
+```bash
+{{ file(root + '/home/install/01-environment.sh')}}
+```
+
+2. **image: install**
+
+* Insert *Install Disc*
+
+```bash
+{{ file(root + '/home/install/02-image-install.sh') }}
+```
+
+3. **image: play**
+
+* Insert *Play Disc*
+
+```bash
+{{ file(root + '/home/install/03-image-play.sh') }}
+```
+
+4. **image: cinematics**
+
+* Insert *Cinematics Disc*
+
+```bash
+{{ file(root + '/home/install/04-image-cinematics.sh') }}
+```
+
+5. **mount: images**
+
+```bash
+{{ file(root + '/home/install/05-mount-images.sh') }}
+```
+
+6. **commands: installer**
+
+* Installation Path: `C:\Diablo II`.
+
+```bash
+{{ file(root + '/home/install/06-installer.sh') }}
+```
+
+### [x] 5. Patch to 1.14d, Copy MPQs, and Configure `cnc-ddraw`
+
+**file: /home/jasilynn/patch.sh**
+
+* `chmod +x ~/patch.sh`
+
+```bash
+{{ file(root + '/home/patch.sh') }}
+```
+
+### [x] 6. Deploy Runtime Configs, Verify, and Reboot
+
+1. **files: [Task: Source](#task-source)**
+
+2. **commands: permissions**
+
+```bash
+{{ file(root + '/home/install/07-permissions.sh') }}
+```
+
+3. **commands: validations**
+
+```bash
+{{ file(root + '/home/install/08-validations.sh') }}
+```
+
+4. **commands: reboot**
+
+```bash
+{{ file(root + '/home/install/09-reboot.sh') }}
+```
+
+## Task: Source
+
+* Git: `elara/{{ project  }}/pi/root/`
+
+### Source: /boot/
+
+**file: /boot/firmware/config.txt** 
+
+```ini
+{{ file(root + '/boot/firmware/config.txt') }}
+```
+
+**file: /boot/firmware/cmdline.txt** 
+
+```text
+{{ file(root + '/boot/firmware/cmdline.txt')}}
+```
+
+### Source: /etc/
+
+**file: /etc/systemd/system/getty@tty1.service.d/override.conf**
+
+```ini
+{{ file(root + '/etc/systemd/system/getty@tty1.service.d/override.conf') }}
+```
+
+**file: /etc/systemd/system/d2-patch.service**
+
+```ini
+{{ file(root + '/etc/systemd/system/d2-patch.service') }}
+```
+
+**file: /etc/systemd/system/d2-patch.timer** 
+
+* `sudo systemctl enable --now d2-patch.timer`
+
+```ini
+{{ file(root + '/etc/systemd/system/d2-patch.timer') }}
+```
+
+### Source: /home/
+
+**file: /home/jasilynn/.xinitrc** 
+
+* `chmod +x ~/.xinitrc`
+
+```bash
+{{ file(root + '/home/.xinitrc') }}
+```
+
+**file: /home/jasilynn/.bash_profile**
+
+```bash
+{{ file(root + '/home/.bash_profile') }}
+```
+
+**file: /home/jasilynn/.bashrc**
+
+```bash
+{{ file(root + '/home/.bashrc') }}
+```
+
+**file: /home/jasilynn/.wine-d2/drive_c/Diablo II/ddraw.ini**
+
+```ini
+{{ file(root + '/home/.wine-d2/drive_c/Diablo II/ddraw.ini') }}
+```
+
+**file: /home/jasilynn/launch.sh** 
+
+* `chmod +x ~/launch.sh`
+
+```bash
+{{ file(root + '/home/launch.sh') }}
+```
+
+**file: /home/jasilynn/update.sh**
+
+* `chmod +x ~/update.sh`
+
+```bash
+{{ file(root + '/home/update.sh') }}
+```
+
+**file: /home/jasilynn/main.py**
+
+```bash
+{{ file(root + '/home/main.py') }}
+```
+
+## Task: Device 
+
+### Device: Console
+
+```bash
+root@zappy:/home/jasilynn# python main.py
+
+{{ command(ssh + 'python main.py') }}
+```

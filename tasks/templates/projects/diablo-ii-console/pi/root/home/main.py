@@ -11,6 +11,7 @@ import os
 from pathlib import Path
 import platform
 import pwd
+import resource
 import shutil
 import stat
 from string import Template
@@ -47,10 +48,11 @@ WATCHED_UNITS = (
     "plymouth-start.service",
     "plymouth-quit.service",
     "plymouth-quit-wait.service",
-    "keyd.service",
     "d2-patch.timer",
     "d2-patch.service",
     "systemd-binfmt.service",
+    "systemd-oomd.service",
+    "earlyoom.service",
 )
 
 WATCHED_PROCS = frozenset(
@@ -63,19 +65,17 @@ WATCHED_PROCS = frozenset(
         "Xorg",
         "X",
         "launch.sh",
-        "install.sh",
+        "patch.sh",
+        "update.sh",
         "box64",
         "wine",
         "wineserver",
-        "keyd",
         "plymouthd",
         "lightdm",
-        "labwc",
-        "wayfire",
-        "openbox",
         "pipewire",
         "wireplumber",
         "sshd",
+        "Game.exe",
         "Diablo II.exe",
     }
 )
@@ -85,11 +85,47 @@ WATCHED_BINARIES = (
     "Xorg",
     "xinit",
     "box64",
-    "keyd",
     "curl",
     "unzip",
     "glxinfo",
     "vcgencmd",
+    "strace",
+)
+
+BOX64RC_SECTION_TOKENS = ("wine", "diablo")
+
+MEMINFO_KEYS = (
+    "MemTotal",
+    "MemFree",
+    "MemAvailable",
+    "Buffers",
+    "Cached",
+    "SwapCached",
+    "SwapTotal",
+    "SwapFree",
+    "CommitLimit",
+    "Committed_AS",
+    "Shmem",
+    "Slab",
+    "SReclaimable",
+)
+
+VMSTAT_KEYS = (
+    "oom_kill",
+    "pswpin",
+    "pswpout",
+    "pgmajfault",
+    "allocstall_normal",
+    "allocstall_movable",
+)
+
+WATCHED_RLIMITS = (
+    "RLIMIT_AS",
+    "RLIMIT_DATA",
+    "RLIMIT_STACK",
+    "RLIMIT_NOFILE",
+    "RLIMIT_NPROC",
+    "RLIMIT_MEMLOCK",
 )
 
 
@@ -185,9 +221,10 @@ def run_ndjson_command(
     }
 
 
-def parse_kv_text(text: str) -> dict:
+def parse_delimited_kv(text: str, delimiters: tuple[str, ...] = ("=",)) -> dict:
     parser = configparser.ConfigParser(
-        delimiters=("=",),
+        delimiters=delimiters,
+        comment_prefixes=(),
         interpolation=None,
         strict=False,
     )
@@ -197,6 +234,28 @@ def parse_kv_text(text: str) -> dict:
         return dict(parser["data"])
     except configparser.Error as exc:
         return {"error": format_error(exc), "raw": text}
+
+
+def read_kv_file(
+    path: Path,
+    delimiters: tuple[str, ...],
+    keys: tuple[str, ...],
+) -> dict:
+    if not path.exists():
+        return {"path": str(path), "exists": False, "values": {}, "error": None}
+    try:
+        text = path.read_text(encoding="utf-8", errors="replace")
+    except OSError as exc:
+        return {"path": str(path), "exists": True, "values": {}, "error": format_error(exc)}
+    parsed = parse_delimited_kv(text, delimiters=delimiters)
+    if "error" in parsed and "raw" in parsed:
+        return {"path": str(path), "exists": True, "values": {}, "error": parsed["error"]}
+    return {
+        "path": str(path),
+        "exists": True,
+        "values": {key: parsed[key] for key in keys if key in parsed},
+        "error": None,
+    }
 
 
 def read_lines(path: Path, max_lines: int | None = None) -> dict:
@@ -285,6 +344,30 @@ def inspect_path(
     return info
 
 
+def collect_ini_sections(path: Path, tokens: tuple[str, ...]) -> dict:
+    if not path.exists():
+        return {"path": str(path), "exists": False, "sections": {}, "error": None}
+    parser = configparser.ConfigParser(
+        delimiters=("=",),
+        comment_prefixes=("#", ";"),
+        interpolation=None,
+        strict=False,
+        allow_no_value=True,
+    )
+    parser.optionxform = str
+    try:
+        with path.open("r", encoding="utf-8", errors="replace") as handle:
+            parser.read_file(handle)
+        matched = {
+            section: dict(parser[section])
+            for section in parser.sections()
+            if any(token in section.lower() for token in tokens)
+        }
+        return {"path": str(path), "exists": True, "sections": matched, "error": None}
+    except (OSError, configparser.Error) as exc:
+        return {"path": str(path), "exists": True, "sections": {}, "error": format_error(exc)}
+
+
 def collect_user_info(username: str) -> dict:
     try:
         entry = pwd.getpwnam(username)
@@ -304,6 +387,33 @@ def collect_user_info(username: str) -> dict:
         "home": entry.pw_dir,
         "shell": entry.pw_shell,
         "groups": groups,
+    }
+
+
+def collect_rlimits() -> dict:
+    limits = {}
+    for name in WATCHED_RLIMITS:
+        limit_id = getattr(resource, name, None)
+        if limit_id is None:
+            continue
+        soft, hard = resource.getrlimit(limit_id)
+        limits[name] = {"soft": soft, "hard": hard}
+    return limits
+
+
+def collect_memory_info() -> dict:
+    zram_dir = Path("/sys/block/zram0")
+    return {
+        "meminfo": read_kv_file(Path("/proc/meminfo"), (":",), MEMINFO_KEYS),
+        "vmstat": read_kv_file(Path("/proc/vmstat"), (" ",), VMSTAT_KEYS),
+        "swaps": read_lines(Path("/proc/swaps")),
+        "zram0": {
+            "exists": zram_dir.exists(),
+            "disksize": read_scalar_file(zram_dir / "disksize"),
+            "mm_stat": read_scalar_file(zram_dir / "mm_stat"),
+            "comp_algorithm": read_scalar_file(zram_dir / "comp_algorithm"),
+        },
+        "rlimits": collect_rlimits(),
     }
 
 
@@ -408,7 +518,7 @@ def collect_unit_properties(unit: str) -> dict:
     result = run_command(["systemctl", "show", "--no-pager", prop_flag, unit])
     if result["error"] or not result["stdout"]:
         return {"unit": unit, "error": result["error"], "stderr": result["stderr"]}
-    return parse_kv_text(result["stdout"])
+    return parse_delimited_kv(result["stdout"], delimiters=("=",))
 
 
 def collect_systemd_info() -> dict:
@@ -459,6 +569,29 @@ def collect_processes() -> dict:
     return {"total_process_count": total_count, "matched": matched}
 
 
+def collect_wine_prefix_state(home_dir: Path) -> dict:
+    wine_prefix = home_dir / ".wine-d2"
+    dosdevices_dir = wine_prefix / "dosdevices"
+    dosdevices = (
+        [inspect_path(entry) for entry in sorted(dosdevices_dir.iterdir())]
+        if dosdevices_dir.is_dir()
+        else []
+    )
+    return {
+        "update_timestamp": inspect_path(
+            wine_prefix / ".update-timestamp",
+            include_content=True,
+        ),
+        "wine_inf": inspect_path(home_dir / "wine" / "share" / "wine" / "wine.inf"),
+        "wineboot_binary": inspect_path(home_dir / "wine" / "bin" / "wineboot"),
+        "dosdevices": dosdevices,
+        "box64rc_wine_sections": collect_ini_sections(
+            Path("/etc/box64.box64rc"),
+            BOX64RC_SECTION_TOKENS,
+        ),
+    }
+
+
 def collect_files_audit(home_dir: Path) -> dict:
     wine_prefix = home_dir / ".wine-d2"
     d2_dir = wine_prefix / "drive_c" / "Diablo II"
@@ -467,27 +600,34 @@ def collect_files_audit(home_dir: Path) -> dict:
         Path("/boot/firmware/config.txt"),
         Path("/boot/firmware/cmdline.txt"),
         Path("/etc/systemd/system/getty@tty1.service.d/override.conf"),
-        Path("/etc/keyd/default.conf"),
         Path("/etc/systemd/system/d2-patch.service"),
         Path("/etc/systemd/system/d2-patch.timer"),
         Path("/etc/sudoers.d/jasilynn-poweroff"),
         home_dir / ".bash_profile",
         home_dir / ".xinitrc",
         home_dir / "launch.sh",
+        home_dir / "update.sh",
+        home_dir / ".cnc-ddraw-version",
         d2_dir / "ddraw.ini",
     )
 
     metadata_paths = (
         home_dir / ".bashrc",
         home_dir / "bootstrap.sh",
-        home_dir / "install.sh",
-        home_dir / "update.sh",
+        d2_dir / "Game.exe",
         d2_dir / "Diablo II.exe",
+        d2_dir / "Patch_D2.mpq",
+        d2_dir / "ddraw.dll",
+        d2_dir / "winmm.dll",
+        Path("/etc/box64.box64rc"),
+        home_dir / ".box64rc",
     )
 
     dir_paths = (
         home_dir,
         wine_prefix,
+        wine_prefix / "dosdevices",
+        wine_prefix / "drive_c",
         d2_dir,
     )
 
@@ -507,6 +647,42 @@ def collect_logs(home_dir: Path) -> dict:
     )
 
     journals = {
+        "recent_journal_all": run_ndjson_command(
+            [
+                "journalctl",
+                "-b",
+                render(LINES_FLAG_TEMPLATE, count=100),
+                "-o",
+                "json",
+                "--no-pager",
+            ],
+            JOURNAL_FIELDS,
+        ),
+        "recent_kernel_all": run_ndjson_command(
+            [
+                "journalctl",
+                "-k",
+                "-b",
+                render(LINES_FLAG_TEMPLATE, count=50),
+                "-o",
+                "json",
+                "--no-pager",
+            ],
+            JOURNAL_FIELDS,
+        ),
+        "system_errors": run_ndjson_command(
+            [
+                "journalctl",
+                "-b",
+                "-p",
+                "err",
+                render(LINES_FLAG_TEMPLATE, count=50),
+                "-o",
+                "json",
+                "--no-pager",
+            ],
+            JOURNAL_FIELDS,
+        ),
         "getty_tty1": run_ndjson_command(
             [
                 "journalctl",
@@ -519,39 +695,13 @@ def collect_logs(home_dir: Path) -> dict:
             ],
             JOURNAL_FIELDS,
         ),
-        "display_manager": run_ndjson_command(
+        "d2_patch": run_ndjson_command(
             [
                 "journalctl",
                 "-b",
-                render(UNIT_FLAG_TEMPLATE, unit="display-manager.service"),
-                render(UNIT_FLAG_TEMPLATE, unit="lightdm.service"),
+                render(UNIT_FLAG_TEMPLATE, unit="d2-patch.service"),
+                render(UNIT_FLAG_TEMPLATE, unit="d2-patch.timer"),
                 render(LINES_FLAG_TEMPLATE, count=30),
-                "-o",
-                "json",
-                "--no-pager",
-            ],
-            JOURNAL_FIELDS,
-        ),
-        "plymouth": run_ndjson_command(
-            [
-                "journalctl",
-                "-b",
-                render(UNIT_FLAG_TEMPLATE, unit="plymouth-start.service"),
-                render(UNIT_FLAG_TEMPLATE, unit="plymouth-quit.service"),
-                render(UNIT_FLAG_TEMPLATE, unit="plymouth-quit-wait.service"),
-                render(LINES_FLAG_TEMPLATE, count=30),
-                "-o",
-                "json",
-                "--no-pager",
-            ],
-            JOURNAL_FIELDS,
-        ),
-        "keyd": run_ndjson_command(
-            [
-                "journalctl",
-                "-b",
-                render(UNIT_FLAG_TEMPLATE, unit="keyd.service"),
-                render(LINES_FLAG_TEMPLATE, count=20),
                 "-o",
                 "json",
                 "--no-pager",
@@ -579,7 +729,7 @@ def collect_logs(home_dir: Path) -> dict:
                 "-b",
                 "-p",
                 "warning",
-                render(LINES_FLAG_TEMPLATE, count=50),
+                render(LINES_FLAG_TEMPLATE, count=100),
                 "-o",
                 "json",
                 "--no-pager",
@@ -590,6 +740,7 @@ def collect_logs(home_dir: Path) -> dict:
 
     return {
         "files": [read_lines(path, max_lines=LOG_TAIL_LINES) for path in file_logs],
+        "coredumps": inspect_path(Path("/var/lib/systemd/coredump"), list_dir=True),
         "journals": journals,
     }
 
@@ -601,8 +752,6 @@ def collect_tooling(home_dir: Path) -> dict:
         versions["box64"] = run_command([resolved["box64"], "--version"])
     if resolved["Xorg"]:
         versions["Xorg"] = run_command([resolved["Xorg"], "-version"])
-    if resolved["keyd"]:
-        versions["keyd"] = run_command([resolved["keyd"], "--version"])
 
     binfmt_dir = Path("/proc/sys/fs/binfmt_misc")
     binfmt_entries = (
@@ -660,9 +809,11 @@ def build_report(target_user: str) -> dict:
     home_dir = Path(render(HOME_TEMPLATE, user=target_user))
     return {
         "system": collect_system_info(target_user),
+        "memory": collect_memory_info(),
         "display": collect_display_info(),
         "systemd": collect_systemd_info(),
         "processes": collect_processes(),
+        "wine_prefix": collect_wine_prefix_state(home_dir),
         "files": collect_files_audit(home_dir),
         "logs": collect_logs(home_dir),
         "tooling": collect_tooling(home_dir),

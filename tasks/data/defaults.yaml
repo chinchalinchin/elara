@@ -4,4 +4,5 @@ defaults:
   output: build
   file: prompt.md
   data: data
-  templates: tasks
+  tasks: templates
+  templates: templates

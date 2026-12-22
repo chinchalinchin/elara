@@ -45,6 +45,7 @@ import yaml as pyyaml
 # -------------------------------------------------- CONFIGURATION
 # ----------------------------------------------------------------
 
+SCRIPT_DIR                      = os.path.dirname(os.path.abspath(__file__))
 OUTPUT_DIR                      = os.environ.get('OUTPUT_DIR', 'build')
 DATA_DIR                        = os.environ.get('DATA_DIR', 'data')
 SHELL                           = os.environ.get('SHELL', '/bin/bash')
@@ -60,6 +61,7 @@ class AppContext(BaseModel):
     """
     model_config = ConfigDict(extra="allow")
 
+    pwd: str = SCRIPT_DIR
     defaults: Dict[str, Any] = Field(default_factory=dict)
     queries: Dict[str, Any] = Field(default_factory=dict)
     typehints: Dict[str, str] = Field(default_factory=dict)
@@ -148,6 +150,96 @@ MD_MODIFIERS = {
 # ----------------------------------------------------------------
 # -------------------------------------------- UTILITIES FUNCTIONS
 # ----------------------------------------------------------------
+
+def _value(raw_value: str) -> Any:
+    """
+    Parses an override value using YAML typing (bool, int, float, list, dict, null),
+    falling back to a raw string if YAML parsing fails.
+    """
+    if raw_value == "":
+        return ""
+    try:
+        return pyyaml.safe_load(raw_value)
+    except pyyaml.YAMLError:
+        return raw_value
+
+
+def _override(raw: str) -> tuple[List[str], Any]:
+    """
+    Splits a `path.to.key=value` string into key segments and a parsed value.
+    """
+    if "=" not in raw:
+        raise ValueError(f"Invalid override '{raw}': expected 'path.to.key=value'.")
+
+    key_path, raw_value = raw.split("=", 1)
+    keys = [segment.strip() for segment in key_path.split(".")]
+
+    if not key_path.strip() or any(not k for k in keys):
+        raise ValueError(f"Invalid override key path in '{raw}'.")
+
+    return keys, _value(raw_value)
+
+
+def _nest(data: Dict[str, Any], keys: List[str], value: Any) -> Dict[str, Any]:
+    """
+    Returns a new dictionary with `value` assigned at the nested `keys` path,
+    creating intermediate dictionaries as needed without mutating `data`.
+    """
+    head, *tail = keys
+    if not tail:
+        return {**data, head: value}
+
+    existing = data.get(head)
+    branch = existing if isinstance(existing, dict) else {}
+    return {**data, head: _nest(branch, tail, value)}
+
+
+def _overrides(data: Dict[str, Any], overrides: List[str]) -> Dict[str, Any]:
+    """
+    Applies a sequence of `path.to.key=value` overrides to `data`, returning a new dict.
+    Later overrides take precedence.
+    """
+    result = dict(data)
+    for raw in overrides:
+        keys, value = _override(raw)
+        result = _nest(result, keys, value)
+    return result
+
+
+def _vars(
+    vars_path: str,
+    properties: Dict[str, Any],
+    pwd: str,
+    overrides: List[str] | None = None,
+) -> Dict[str, Any]:
+    """
+    Assembles the Jinja2 template context from the variables file, application
+    properties, optional CLI overrides, and the injected `pwd` path.
+    """
+    data = {**_load(vars_path), **properties}
+    if overrides:
+        data = _overrides(data, overrides)
+    return {**data, "pwd": pwd}
+
+
+def _resolve(
+    template_arg: str | None,
+    default_template: str,
+    positional: List[str],
+    flagged: List[str],
+) -> tuple[str, List[str]]:
+    """
+    Separates an optional positional template from `path.to.key=value` overrides.
+    If `template_arg` contains '=', it is treated as an override and `default_template` is used.
+    """
+    if template_arg is None:
+        return default_template, [*positional, *flagged]
+
+    if "=" in template_arg:
+        return default_template, [template_arg, *positional, *flagged]
+
+    return template_arg, [*positional, *flagged]
+
 
 def _asterisks(text: str) -> str:
     """
@@ -469,6 +561,7 @@ def md(file_path: str, modifications: Union[dict, None] = None) -> str:
     except Exception as e:
         return f"Error processing markdown with panflute: {str(e)}"
 
+
 @macro
 def markdown(
     path: str,
@@ -582,7 +675,13 @@ def now(kind: str = None) -> str:
 # --------------------------------------------- RENDERING PIPELINE
 # ----------------------------------------------------------------
 
-def render(template_path: str, output_path: str, vars_path: str, context: AppContext) -> None:
+def render(
+    template_path: str,
+    output_path: str,
+    vars_path: str,
+    context: AppContext,
+    overrides: List[str] | None = None,
+) -> None:
     """
     Orchestrates the Jinja2 rendering workflow.
 
@@ -601,27 +700,30 @@ def render(template_path: str, output_path: str, vars_path: str, context: AppCon
         Exception: For generic IO or rendering errors.
     """
     default_templates = context.defaults.get('templates', 'tasks')
-    script_dir = os.path.dirname(os.path.abspath(__file__))
-    templates  = os.path.join(script_dir, default_templates)
+    templates  = os.path.join(SCRIPT_DIR, default_templates)
 
     token = _context.set(context)
 
     try:
         # Set up the Jinja2 environment
         env = jinja2.Environment(
-            loader=jinja2.FileSystemLoader([script_dir, templates]),
+            loader=jinja2.FileSystemLoader([SCRIPT_DIR, templates]),
             autoescape=False,
             trim_blocks=True,
             lstrip_blocks=True
         )
 
-        # Automatically register all @macro decorated functions
+        # Automatically register all @macro decorated functions and script directory
         env.globals.update(_REGISTRY)
+        env.globals["pwd"] = SCRIPT_DIR
 
-        # Load context files
-        vars_data = _load(vars_path)
-        vars_data.update(context.properties)
-        
+        # Load context files, apply CLI overrides, and inject built-in variables
+        try:
+            vars_data = _vars(vars_path, context.properties, SCRIPT_DIR, overrides)
+        except ValueError as e:
+            print(f"Error: {e}")
+            sys.exit(1)
+
         template = env.get_template(template_path)
         rendered_output = template.render(**vars_data)
         output_dir = os.path.dirname(output_path)
@@ -658,42 +760,63 @@ def render(template_path: str, output_path: str, vars_path: str, context: AppCon
 # ----------------------------------------------------------------
 # ----------------------------------------------------- ENTRYPOINT
 # ----------------------------------------------------------------
-
 if __name__ == "__main__":
-    script_dir = os.path.dirname(os.path.abspath(__file__))
-    data_dir   = os.path.join(script_dir, DATA_DIR)
+    data_dir = os.path.join(SCRIPT_DIR, DATA_DIR)
 
     # Load all YAMLs from data/ into AppContext
     context = AppContext(**_data(data_dir))
 
+    default_template = context.defaults.get('template', 'main.md.j2')
     vars_file = context.defaults.get('vars', 'main.yaml')
     output_file = context.defaults.get('output', 'prompt.md')
-    default_output = os.path.join(script_dir, OUTPUT_DIR, output_file)
-    
+    default_output = os.path.join(SCRIPT_DIR, OUTPUT_DIR, output_file)
+
     parser = argparse.ArgumentParser(
         description="Render Jinja2 templates into Markdown."
     )
 
     parser.add_argument(
         "template",
-        nargs="?", 
-        default=context.defaults.get('template', 'main.md.j2'),
-        help=f"The Jinja2 template file to render."
+        nargs="?",
+        default=None,
+        help="The Jinja2 template file to render."
     )
 
     parser.add_argument(
-        "-o", 
+        "positional_overrides",
+        nargs="*",
+        metavar="PATH=VALUE",
+        help="Variable overrides in path.to.key=value format."
+    )
+
+    parser.add_argument(
+        "-o",
         "--output",
-        help=f"The output filename."
+        help="The output filename."
     )
 
     parser.add_argument(
         "-v", "--vars",
-        help=f"Path to a YAML file containing variables.."
+        help="Path to a YAML file containing variables."
+    )
+
+    parser.add_argument(
+        "-s", "--set",
+        dest="flagged_overrides",
+        action="append",
+        default=[],
+        metavar="PATH=VALUE",
+        help="Override a Jinja2 variable (e.g., path.to.key=value). Repeatable."
     )
 
     args = parser.parse_args()
 
+    target_template, cli_overrides = _resolve(
+        args.template,
+        default_template,
+        args.positional_overrides,
+        args.flagged_overrides,
+    )
     target_output = args.output or default_output
 
     if args.vars:
@@ -702,6 +825,6 @@ if __name__ == "__main__":
             print(f"Error: The specified variables file '{target_vars}' does not exist.")
             sys.exit(1)
     else:
-        target_vars = os.path.join(script_dir, vars_file)
+        target_vars = os.path.join(SCRIPT_DIR, vars_file)
 
-    render(args.template, target_output, target_vars, context)
+    render(target_template, target_output, target_vars, context, cli_overrides)
